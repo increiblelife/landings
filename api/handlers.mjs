@@ -16,7 +16,9 @@ const ATTR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_te
 const GATEWAY_LABEL = { mercadopago: 'Mercado Pago', flow: 'Flow', stripe: 'Tarjeta internacional', paypal: 'PayPal', transfer: 'Transferencia bancaria', test: 'Prueba' };
 
 const siteUrl = (req) => env('SITE_URL') || new URL(req.url).origin;
-const isTestRequest = (req, body) => body.test === true || new URL(req.url).searchParams.get('prueba') === '1' || req.headers.get('x-test') === '1';
+// En modo real (PAYMENTS_MODE=live) el navegador no decide si una orden es de prueba: solo el producto marcado como prueba lo es.
+const isLive = () => env('PAYMENTS_MODE') === 'live';
+const isTestRequest = (req, body) => !isLive() && (body.test === true || new URL(req.url).searchParams.get('prueba') === '1' || req.headers.get('x-test') === '1');
 
 // Envía el correo que corresponde y lo deja en el historial de la orden. Nunca rompe el flujo de pago.
 async function notify(orderId, kind, req) {
@@ -115,13 +117,15 @@ export async function checkout(req) {
   if (!Number.isSafeInteger(total)) return bad('Total inválido', 500);
 
   // Las pasarelas distintas de transferencia aún redirigen a pago-demo.
-  const isTest = isTestRequest(req, b) || p.is_test || b.gateway !== 'transfer' || (env('PAYMENTS_MODE') !== 'live' && email.endsWith('@ejemplo.cl'));
+  // En local (sin modo real) lo que no es transferencia se paga en pago-demo, asi que es de prueba.
+  const isTest = p.is_test || (!isLive() && (isTestRequest(req, b) || b.gateway !== 'transfer' || email.endsWith('@ejemplo.cl')));
   // Un cliente por correo y entorno.
   const { data: existing } = await db.from('customers').select('id').ilike('email', email).eq('is_test', isTest).maybeSingle();
   let customerId = existing?.id;
   const custData = { name, phone: clean(b.phone, 40), country, tax_id: clean(b.tax_id, 20), accepts_marketing: !!b.accepts_marketing };
-  if (customerId) await db.from('customers').update(custData).eq('id', customerId);
-  else {
+  // Si el correo ya existe no se tocan sus datos: cualquiera puede escribir el correo de otra persona.
+  // Los datos de esta compra quedan guardados en la orden.
+  if (!customerId) {
     const { data: c, error } = await db.from('customers').insert({ email, is_test: isTest, ...custData }).select('id').single();
     if (error) return bad('No pudimos registrar tus datos', 500);
     customerId = c.id;
@@ -175,7 +179,7 @@ export async function orderStatus(req) {
 
 // POST /api/demo/pay — simula el aviso (webhook) que mandaría la pasarela real.
 export async function demoPay(req) {
-  if (env('PAYMENTS_MODE') === 'live') return bad('Modo demo desactivado', 403);
+  if (isLive()) return bad('Modo demo desactivado', 403);
   const b = await req.json().catch(() => ({}));
   const o = await orderByCode(b.o);
   if (!o) return bad('Orden no encontrada', 404);
