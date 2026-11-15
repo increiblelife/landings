@@ -57,7 +57,11 @@ Hecho y probado contra un Mercado Pago simulado (`npm run test:pago`) y con prue
 
 Falta: probar con credenciales de prueba reales de Mercado Pago (pasos 1 y 2 de la dueña), el aviso llegando a la API en línea, el reembolso desde el botón del panel contra el sandbox y la compra real controlada.
 
-Nota: las credenciales de prueba actuales de Mercado Pago también empiezan con `APP_USR-` (son las de un usuario vendedor de prueba). El sistema distingue prueba de real con `live_mode` del pago y `PAYMENTS_MODE` del servidor.
+Nota: las credenciales de prueba actuales de Mercado Pago también empiezan con `APP_USR-` (son las de un usuario vendedor de prueba). Comprobado en el sandbox (15-11-2026): con esas credenciales el pago llega con `live_mode = true`, así que `live_mode` no sirve para distinguir. Lo que separa prueba de real es el token (cada uno solo ve sus propios pagos) y `PAYMENTS_MODE` del servidor. Solo se rechaza el caso inverso: un pago con `live_mode = false` en un servidor en modo real.
+
+Otros dos aprendizajes del sandbox:
+- En modo de prueba no se envía `payer.email`: si el correo es de una cuenta real, Mercado Pago rechaza con "No puedes pagar con un e-mail corporativo de Mercado Libre".
+- Al pagar como invitado en el sandbox hay que usar un correo que no tenga cuenta real (por ejemplo `test_user_...@testuser.com`).
 
 ### Variables de entorno
 `MP_ACCESS_TOKEN` (TEST-… o APP_USR-…), `MP_WEBHOOK_SECRET`, `SITE_URL`/URL pública de la landing, `API_PUBLIC_URL` (https). Valídalas al arrancar en modo live. Nunca las envíes al navegador.

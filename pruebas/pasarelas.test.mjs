@@ -100,6 +100,6 @@ test('decisiones de estado según el pago', () => {
   assert.equal(d(orden, pago({ currency: 'USD' })), 'alert');
   assert.equal(d(orden, pago({ reference: 'otra-orden' })), 'alert');
   assert.equal(d(orden, pago({ live: false }), true), 'alert', 'pago de prueba en modo real');
-  assert.equal(d(orden, pago({ live: true }), false), 'alert', 'pago real en modo de prueba');
+  assert.equal(d(orden, pago({ live: true }), false), 'paid', 'las credenciales de prueba de Mercado Pago informan live_mode = true');
   assert.equal(d(orden, pago({ live: true }), true), 'paid');
 });
