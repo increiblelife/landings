@@ -184,6 +184,8 @@ async function openOrder(id) {
     ['Clic de anuncio', o.fbclid ? 'Meta' : o.gclid ? 'Google' : o.ttclid ? 'TikTok' : '—'],
     ['Creada', fdate(o.created_at)], ['Pagada', fdate(o.paid_at)],
   ];
+  // Pago hecho en Mercado Pago: el reembolso devuelve el dinero allá. En los demás casos solo cambia el estado.
+  const viaPasarela = o.gateway === 'mercadopago' && o.gateway_payment_id && !String(o.gateway_payment_id).startsWith('demo-');
   $('[data-detail-body]').innerHTML = `
     <h2>Orden n.º ${o.order_number}</h2>
     <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -192,13 +194,15 @@ async function openOrder(id) {
     <div class="actions">
       ${['pending', 'failed'].includes(o.payment_status) ? '<button class="btn btn--small" data-act="paid">Marcar como pagada y enviar acceso</button>' : ''}
       ${o.payment_status === 'paid' ? `<button class="btn btn--small" data-act="resend">Reenviar correo ${o.product_type === 'digital' ? 'de acceso' : 'de confirmación'}</button>` : ''}
-      ${o.payment_status === 'paid' ? '<button class="rowbtn" data-act="refunded">Marcar como reembolsada</button>' : ''}
+      ${o.payment_status === 'paid' ? `<button class="rowbtn" data-act="refunded">${viaPasarela ? 'Reembolsar ' + money(o.total, o.currency) : 'Marcar como reembolsada'}</button>` : ''}
       <button class="rowbtn" data-act="close">Cerrar</button>
     </div>
     <p class="error" data-act-msg role="status"></p>`;
   $$('[data-act]', dlg).forEach((b) => b.addEventListener('click', async () => {
     if (b.dataset.act === 'close') return dlg.close();
-    if (b.dataset.act === 'refunded' && !confirm('¿Marcar esta orden como reembolsada? Recuerda devolver el dinero en la pasarela.')) return;
+    if (b.dataset.act === 'refunded' && !confirm(viaPasarela
+      ? `¿Devolver ${money(o.total, o.currency)} al comprador por Mercado Pago?\n\nEl dinero se devuelve ahora y la persona pierde el acceso. No se puede deshacer.`
+      : '¿Marcar esta orden como reembolsada?\n\nLa persona pierde el acceso. El dinero lo devuelves tú a mano (por ejemplo, con una transferencia).')) return;
     b.disabled = true;
     const { data: { session } } = await sb.auth.getSession();
     const r = await fetch('/api/admin/order', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${session?.access_token}` },
