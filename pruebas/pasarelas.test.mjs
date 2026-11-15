@@ -66,6 +66,14 @@ test('en local no se pide vuelta automática ni aviso (Mercado Pago rechaza loca
   assert.equal('notification_url' in mp.preferenceBody({ order: orden, slug: 'x', returnUrl: 'http://localhost/x', notificationBase: 'https://localhost:4321' }), false);
 });
 
+test('el correo del comprador solo se envía a Mercado Pago en modo real', () => {
+  const args = { order: orden, slug: 'x', returnUrl: 'https://temple.ejemplo.cl/gracias.html?o=abc' };
+  assert.equal('payer' in mp.preferenceBody(args), false, 'en prueba no va');
+  process.env.PAYMENTS_MODE = 'live';
+  assert.equal(mp.preferenceBody(args).payer.email, orden.email);
+  delete process.env.PAYMENTS_MODE;
+});
+
 test('el pago normalizado no guarda datos de tarjeta', () => {
   const n = mp.normalize({ id: 55, status: 'in_process', external_reference: 'ref', transaction_amount: 1000, currency_id: 'CLP', live_mode: false, card: { last_four_digits: '1234', cardholder: { name: 'ANA' } }, payer: { email: 'x@y.cl' } });
   assert.equal(n.status, 'pending');

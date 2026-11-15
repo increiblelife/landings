@@ -38,7 +38,9 @@ export function preferenceBody({ order, slug, returnUrl, notificationBase, state
   const charged = (order.items || []).filter((i) => i.precio > 0);
   return {
     items: charged.map((i) => ({ id: String(i.id).slice(0, 60), title: String(i.nombre).slice(0, 250), quantity: 1, unit_price: i.precio, currency_id: order.currency })),
-    payer: { email: order.email, name: order.name },
+    // En modo de prueba no se envía el correo del comprador: Mercado Pago rechaza el pago
+    // ("e-mail corporativo") si ese correo es de una cuenta real y quien paga es un usuario de prueba.
+    ...(isLive() ? { payer: { email: order.email, name: order.name } } : {}),
     external_reference: order.access_code,
     back_urls: { success: returnUrl, pending: returnUrl, failure: returnUrl },
     // Mercado Pago rechaza auto_return cuando la vuelta es a localhost.
