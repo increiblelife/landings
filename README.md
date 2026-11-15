@@ -79,3 +79,10 @@ En el panel, «Precios y bonos» permite agregar archivos privados y enlaces al 
 En «Textos», «Correos al cliente» permite editar y previsualizar los tres mensajes. La prueba local se guarda siempre en `.outbox/` y se consulta en `/_correos/`. Los cambios se guardan con «Guardar textos».
 
 Para producción queda pendiente trasladar los archivos a un bucket privado de Supabase Storage y hacer que una Edge Function valide el token, el estado de pago y los artículos comprados antes de generar una URL firmada de corta duración. También se deberá ofrecer a la función la configuración de cada landing desde un almacenamiento privado o una fuente confiable. La entrega privada actual funciona solo en el servidor local; no se han implementado Storage ni la firma de URL.
+
+## Pruebas y control de versiones
+
+- `npm test` corre las pruebas automáticas (carpeta `pruebas/`). Hoy cubren la seguridad del servidor local y que git no guarde claves.
+- El proyecto está en git. Nunca se guardan: `.env*`, `config/ia.local.json`, `.outbox/`, `landings/*/privado/`, `landings/*/historial/` ni `node_modules/`.
+- En un computador nuevo, activa el control previo a cada commit con `git config core.hooksPath .githooks`. Detiene el commit si aparece una clave.
+- El servidor local solo escucha en este computador (`127.0.0.1`). Las reglas de qué archivos entrega están en `server/rutas.mjs`.
