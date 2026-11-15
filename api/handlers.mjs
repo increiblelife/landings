@@ -389,7 +389,16 @@ export async function adminOrder(req) {
       const realPayment = gw && o.gateway_payment_id && !String(o.gateway_payment_id).startsWith('demo-');
       if (realPayment) {
         if (!gw.configured()) return bad('Faltan las claves de la pasarela para devolver el dinero', 503);
-        await gw.refund(o.gateway_payment_id, `refund-${o.access_code}`);
+        // Si el dinero ya se devolvió directo en la pasarela, solo se actualiza la orden.
+        const pay = await gw.fetchPayment(o.gateway_payment_id);
+        if (pay.status !== 'refunded') {
+          try { await gw.refund(o.gateway_payment_id, `refund-${o.access_code}`); }
+          catch (e) {
+            if (e.status !== 401 && e.status !== 403) throw e;
+            await db.from('order_events').insert({ order_id: o.id, type: 'alert', message: 'La pasarela no permitió devolver el dinero desde el panel', data: { error: e.message } });
+            return bad('Mercado Pago no permitió devolver el dinero desde aquí. Devuélvelo en tu cuenta de Mercado Pago (en el detalle del pago, "Devolver dinero") y después vuelve a presionar este botón: la orden quedará reembolsada y el acceso cortado.', 502);
+          }
+        }
       }
       const changed = await transition(o.id, ['paid'], { payment_status: 'refunded', refunded_at: new Date().toISOString() });
       if (changed) await db.from('order_events').insert({ order_id: o.id, type: 'refunded', message: `Reembolsada por ${user.email}${realPayment ? ' (dinero devuelto en la pasarela)' : ' (devuelve el dinero a mano)'}. Acceso cortado.` });

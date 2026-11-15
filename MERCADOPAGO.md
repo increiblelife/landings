@@ -59,6 +59,8 @@ Falta: probar con credenciales de prueba reales de Mercado Pago (pasos 1 y 2 de 
 
 Nota: las credenciales de prueba actuales de Mercado Pago también empiezan con `APP_USR-` (son las de un usuario vendedor de prueba). Comprobado en el sandbox (15-11-2026): con esas credenciales el pago llega con `live_mode = true`, así que `live_mode` no sirve para distinguir. Lo que separa prueba de real es el token (cada uno solo ve sus propios pagos) y `PAYMENTS_MODE` del servidor. Solo se rechaza el caso inverso: un pago con `live_mode = false` en un servidor en modo real.
 
+**Reembolso por API en el sandbox (15-11-2026):** con las credenciales de prueba, `POST /v1/payments/{id}/refunds` responde `401 Unauthorized use of live credentials` (cause code 7), aunque crear la preferencia y leer el pago sí funcionan. El token es de un usuario con etiqueta `test_user`. No se pudo probar el reembolso por API contra Mercado Pago real: queda para la compra real controlada, con las credenciales de producción activadas. Mientras tanto, el botón del panel acepta un reembolso hecho directo en la cuenta de Mercado Pago: consulta el pago y, si ya está devuelto, marca la orden y corta el acceso.
+
 Otros dos aprendizajes del sandbox:
 - En modo de prueba no se envía `payer.email`: si el correo es de una cuenta real, Mercado Pago rechaza con "No puedes pagar con un e-mail corporativo de Mercado Libre".
 - Al pagar como invitado en el sandbox hay que usar un correo que no tenga cuenta real (por ejemplo `test_user_...@testuser.com`).
