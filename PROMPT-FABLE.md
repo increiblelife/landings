@@ -52,6 +52,10 @@ Todas las landings comparten **un solo backend**: Supabase (base de datos, auten
 
 ### Fase 1 — Lanzar Temple (crítico, este mes)
 1. **Mercado Pago real** (sigue `MERCADOPAGO.md`, que tiene la especificación y los pasos de la dueña; ella eligió Mercado Pago): crear la preferencia, recibir el webhook firmado (validar la firma) y llamar a `markPaid`. Cubrir los estados aprobado, pendiente, rechazado y reembolso. Hay que probarlo en sandbox y después con una compra real controlada.
+   - **Antes de empezar, instala y usa el plugin oficial de Mercado Pago** (Anthropic Directory, publicado por Mercado Pago Developer Experience). La dueña no logró instalarlo. Ejecuta `claude plugin install mercadopago`, o búscalo con las herramientas de plugins y muéstrale la tarjeta de instalación. Si no queda instalado, guíala paso a paso en su pantalla. Luego conéctalo a su cuenta: el inicio de sesión lo hace ella.
+   - Úsalo así: `mp-integrate` para crear la aplicación (Checkout Pro, Chile) y armar la integración, y `mp-test-setup` para los usuarios de prueba, las credenciales de prueba y las tarjetas de prueba. Con eso haces los pasos 1 y 2 de la Parte 1 de `MERCADOPAGO.md` junto con ella. `mp-webhooks` sirve de base para el receptor firmado y `mp-review` revisa todo al terminar.
+   - Adapta lo que genere el plugin a la arquitectura del proyecto: la API de `api/handlers.mjs`, `markPaid` y el cálculo de precios en el servidor. No lo uses para crear un proyecto paralelo.
+   - Las credenciales que entregue el plugin las escribe la dueña en `.env.local`. Nunca las muestres en el chat.
 2. **Corregir errores de negocio** encontrados en la auditoría:
    - las órdenes con tarjeta se marcan siempre como prueba (`api/handlers.mjs`, `b.gateway !== 'transfer'`);
    - en modo live, el navegador puede marcar una orden como prueba (`test:true`, `?prueba=1`); hay que ignorarlo;
