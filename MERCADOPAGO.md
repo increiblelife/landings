@@ -48,6 +48,17 @@ Nunca pegues claves en el chat. Escríbelas tú en el archivo `.env.local` de la
 
 ## Parte 2 — Especificación técnica para Fable
 
+### Estado de la integración (15-11-2026)
+
+Hecho y probado contra un Mercado Pago simulado (`npm run test:pago`) y con pruebas unitarias (`npm test`):
+- `api/pasarelas/mercadopago.mjs`: crear la preferencia, validar la firma, consultar y devolver pagos. `api/pasarelas/index.mjs`: registro de pasarelas y la decisión de estado (`decide`).
+- `api/handlers.mjs`: checkout idempotente, `POST /api/webhooks/mercadopago`, confirmación sin aviso al consultar `/api/order`, reembolso real desde el panel.
+- Variables nuevas: `LANDING_ORIGINS` (landings propias, para la vuelta del pago) y `MP_STATEMENT_DESCRIPTOR` (opcional). Lista completa en `.env.example`.
+
+Falta: probar con credenciales de prueba reales de Mercado Pago (pasos 1 y 2 de la dueña), el aviso llegando a la API en línea, el reembolso desde el botón del panel contra el sandbox y la compra real controlada.
+
+Nota: las credenciales de prueba actuales de Mercado Pago también empiezan con `APP_USR-` (son las de un usuario vendedor de prueba). El sistema distingue prueba de real con `live_mode` del pago y `PAYMENTS_MODE` del servidor.
+
 ### Variables de entorno
 `MP_ACCESS_TOKEN` (TEST-… o APP_USR-…), `MP_WEBHOOK_SECRET`, `SITE_URL`/URL pública de la landing, `API_PUBLIC_URL` (https). Valídalas al arrancar en modo live. Nunca las envíes al navegador.
 

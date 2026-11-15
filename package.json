@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node --env-file=.env.local server/dev.mjs",
     "test": "node --test \"pruebas/*.test.mjs\"",
+    "test:pago": "node --env-file=.env.local pruebas/integracion/pago-mercadopago.mjs",
     "construir": "node scripts/construir-landing.mjs",
     "nueva-landing": "node scripts/nueva-landing.mjs",
     "crear-admin": "node --env-file=.env.local scripts/crear-admin.mjs",

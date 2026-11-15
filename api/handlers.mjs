@@ -1,7 +1,9 @@
 // API del sistema central. Cada manejador recibe un Request estándar y devuelve un Response,
 // así el mismo código corre en el servidor local (Node) y después en Supabase Edge Functions (Deno).
 import { createClient } from '@supabase/supabase-js';
+import { createHash } from 'node:crypto';
 import { templates, sendEmail, loadLanding } from './email.mjs';
+import { gateways, decide } from './pasarelas/index.mjs';
 
 const env = (k) => (globalThis.Deno ? Deno.env.get(k) : process.env[k]);
 const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SECRET_KEY'), { auth: { persistSession: false } });
@@ -36,15 +38,62 @@ async function notify(orderId, kind, req) {
 }
 const paidEmail = (o) => (o.product_type === 'digital' ? 'access' : 'confirmation');
 
-// Marca una orden como pagada (pasarela, demo o panel) y envía el correo.
+// Cambia el estado del pago solo si la orden está en uno de los estados permitidos.
+// La base hace la comprobación y el cambio en un solo paso, así dos avisos simultáneos no pasan los dos.
+// Devuelve true si esta llamada hizo el cambio.
+async function transition(orderId, from, patch) {
+  const { data, error } = await db.from('orders').update(patch).eq('id', orderId).in('payment_status', from).select('id');
+  if (error) throw new Error(error.message);
+  return data.length === 1;
+}
+
+// Marca una orden como pagada (pasarela, demo o panel) y envía el correo una sola vez.
+// Una orden reembolsada nunca vuelve a quedar pagada. Devuelve false si ya estaba procesada.
 async function markPaid(o, patch, req) {
-  const { error } = await db.from('orders').update({
-    payment_status: 'paid',
+  const changed = await transition(o.id, ['pending', 'failed', 'cancelled'], {
+    payment_status: 'paid', paid_at: new Date().toISOString(),
     ...(o.product_type === 'digital' ? { fulfillment_status: 'delivered_digital', delivered_at: new Date().toISOString() } : {}),
     ...patch,
-  }).eq('id', o.id).neq('payment_status', 'paid');
-  if (error) throw new Error(error.message);
-  await notify(o.id, paidEmail(o), req);
+  });
+  if (changed) await notify(o.id, paidEmail(o), req);
+  return changed;
+}
+
+// Aplica a una orden lo que informa la pasarela sobre un pago. Se puede llamar muchas veces con el mismo pago.
+async function applyPayment(o, pay, req) {
+  const d = decide(o, pay, { live: isLive() });
+  const base = { gateway_payment_id: pay.id, gateway_raw: pay.raw };
+  if (d.action === 'paid') {
+    // El evento "Pago confirmado" lo registra la base al cambiar el estado (disparador on_order_paid).
+    await markPaid(o, base, req);
+  } else if (d.action === 'failed') {
+    if (await transition(o.id, ['pending'], { payment_status: 'failed', ...base })) await db.from('order_events').insert({ order_id: o.id, type: 'failed', public: true, message: 'Pago rechazado', data: { payment_id: pay.id, detail: pay.raw.status_detail } });
+  } else if (d.action === 'refunded') {
+    // Al quedar reembolsada, el acceso y las descargas dejan de funcionar (exigen estado "pagada").
+    if (await transition(o.id, ['paid'], { payment_status: 'refunded', refunded_at: new Date().toISOString(), gateway_raw: pay.raw })) await db.from('order_events').insert({ order_id: o.id, type: 'refunded', message: 'Reembolso confirmado por la pasarela. Acceso cortado.', data: { payment_id: pay.id } });
+  } else if (d.action === 'alert') {
+    // Una sola alerta por pago, aunque el aviso se repita.
+    const { data: prev } = await db.from('order_events').select('id').eq('order_id', o.id).eq('type', 'alert').contains('data', { payment_id: pay.id }).limit(1);
+    if (!prev?.length) await db.from('order_events').insert({ order_id: o.id, type: 'alert', message: `Pago no aceptado: ${d.reason}`, data: { payment_id: pay.id, status: pay.raw.status } });
+  }
+  return d.action;
+}
+
+// Consulta en la pasarela los pagos de una orden pendiente. Respaldo para cuando el aviso no llega (en local).
+const lastLookup = new Map();
+async function reconcile(o, req) {
+  const gw = gateways[o.gateway];
+  if (!gw?.configured() || o.payment_status !== 'pending' || !o.gateway_preference_id) return o;
+  if (Date.now() - (lastLookup.get(o.id) || 0) < 8000) return o;
+  lastLookup.set(o.id, Date.now());
+  if (lastLookup.size > 5000) lastLookup.clear();
+  try {
+    const pays = await gw.findPayments(o.access_code);
+    const pay = pays.find((p) => p.status === 'approved') || pays[0];
+    if (pay) await applyPayment(o, pay, req);
+  } catch (e) { console.error('No se pudo consultar el pago:', e.message); }
+  const { data } = await db.from('orders').select('*').eq('id', o.id).single();
+  return data || o;
 }
 
 async function getProduct(slug) {
@@ -131,7 +180,10 @@ export async function checkout(req) {
     customerId = c.id;
   }
 
+  // Mismo checkout repetido (doble clic, reintento) dentro de 10 minutos = misma orden.
+  const idempotencyKey = createHash('sha256').update([p.id, isTest, email, country, b.gateway, total, items.map((i) => i.id).join(','), Math.floor(Date.now() / 600000)].join('|')).digest('hex');
   const order = {
+    idempotency_key: idempotencyKey,
     is_test: isTest, product_id: p.id, customer_id: customerId, product_name: p.name, product_type: p.type,
     quantity: 1, currency: cur, subtotal: total, total, items, gateway: b.gateway,
     email, name, phone: custData.phone, country, tax_id: custData.tax_id, ...ship,
@@ -141,17 +193,73 @@ export async function checkout(req) {
   };
   for (const k of ATTR) order[k] = clean(b.attribution?.[k], 300);
 
-  const { data: o, error } = await db.from('orders').insert(order).select('id, order_number, access_code').single();
-  if (error) return bad('No pudimos crear tu orden', 500);
-  await db.from('order_events').insert({ order_id: o.id, type: 'created', public: true, message: 'Orden recibida', data: { gateway: b.gateway } });
-  if (b.gateway === 'transfer') await notify(o.id, 'transfer', req);
+  const gw = gateways[b.gateway];
+  if (isLive() && b.gateway !== 'transfer' && !gw?.configured()) return bad('Este medio de pago no está disponible por ahora. Elige otro.', 503);
 
-  // Aquí irá la pasarela real (Mercado Pago: crear "preferencia" y devolver su init_point).
-  // Mientras tanto, todas las pasarelas van a la página de pago de demostración.
-  const redirect = b.gateway === 'transfer'
-    ? `/gracias.html?o=${o.access_code}`
-    : `/pago-demo.html?o=${o.access_code}`;
-  return json({ order_number: o.order_number, redirect });
+  let { data: o, error } = await db.from('orders').insert(order).select('*').single();
+  const repeated = error?.code === '23505';
+  if (repeated) ({ data: o, error } = await db.from('orders').select('*').eq('idempotency_key', idempotencyKey).maybeSingle());
+  if (error || !o) return bad('No pudimos crear tu orden', 500);
+  const thanks = `/gracias.html?o=${o.access_code}`;
+  if (repeated) {
+    // La orden ya existía: no se crea otra ni se repite el correo.
+    if (o.payment_status !== 'pending' || o.gateway === 'transfer') return json({ order_number: o.order_number, redirect: thanks });
+    if (o.gateway_checkout_url) return json({ order_number: o.order_number, redirect: o.gateway_checkout_url });
+  } else {
+    await db.from('order_events').insert({ order_id: o.id, type: 'created', public: true, message: 'Orden recibida', data: { gateway: b.gateway } });
+    if (b.gateway === 'transfer') await notify(o.id, 'transfer', req);
+  }
+  if (b.gateway === 'transfer') return json({ order_number: o.order_number, redirect: thanks });
+
+  // Pasarela real: se crea el pago con el monto calculado aquí y la persona va a pagar allá.
+  if (gw?.configured()) {
+    const returnUrl = returnUrlFor(req, b.landing_url, o.access_code);
+    if (!returnUrl) return bad('No pudimos preparar el pago', 500);
+    try {
+      const pay = await gw.createPayment({ order: o, slug: p.slug, returnUrl, notificationBase: env('API_PUBLIC_URL'), statementDescriptor: env('MP_STATEMENT_DESCRIPTOR') });
+      await db.from('orders').update({ gateway_preference_id: pay.preferenceId, gateway_checkout_url: pay.redirect }).eq('id', o.id);
+      return json({ order_number: o.order_number, redirect: pay.redirect });
+    } catch (e) {
+      console.error('No se pudo crear el pago:', e.message);
+      await db.from('order_events').insert({ order_id: o.id, type: 'alert', message: 'No se pudo crear el pago en la pasarela', data: { error: e.message } });
+      return bad('No pudimos conectar con el medio de pago. Intenta de nuevo en un momento.', 502);
+    }
+  }
+  // Sin claves de pasarela (solo en local): página de pago de demostración.
+  return json({ order_number: o.order_number, redirect: `/pago-demo.html?o=${o.access_code}` });
+}
+
+// Dirección de la página de gracias de la landing donde se hizo la compra.
+// Solo se aceptan landings propias: las de LANDING_ORIGINS y, fuera del modo real, este computador.
+function returnUrlFor(req, landingUrl, code) {
+  const allowed = (env('LANDING_ORIGINS') || '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
+  let page;
+  try { page = new URL(landingUrl); } catch { page = null; }
+  const local = page && !isLive() && ['localhost', '127.0.0.1'].includes(page.hostname);
+  if (page && (allowed.includes(page.origin) || local)) return new URL(`gracias.html?o=${code}`, new URL('.', page)).href;
+  if (allowed[0]) return `${allowed[0]}/gracias.html?o=${code}`;
+  return isLive() ? null : new URL(`/gracias.html?o=${code}`, req.url).href;
+}
+
+// POST /api/webhooks/mercadopago — aviso de Mercado Pago. Solo se atiende si la firma es válida,
+// y nunca se confía en su contenido: el pago se consulta directo en Mercado Pago.
+export async function webhookMercadoPago(req) {
+  const gw = gateways.mercadopago;
+  const body = await req.json().catch(() => ({}));
+  const v = gw.verifyWebhook({ url: req.url, headers: req.headers, body });
+  if (!v.ok) return bad('Aviso no válido', v.status);
+  if (v.type && v.type !== 'payment') return json({ ok: true, ignored: v.type });
+  try {
+    const pay = await gw.fetchPayment(v.paymentId);
+    const o = pay.reference ? await orderByCode(pay.reference) : null;
+    if (!o || o.gateway !== 'mercadopago') return json({ ok: true, ignored: 'sin-orden' });
+    const action = await applyPayment(o, pay, req);
+    return json({ ok: true, action });
+  } catch (e) {
+    // Con un error, Mercado Pago vuelve a avisar más tarde.
+    console.error('Aviso de Mercado Pago sin procesar:', e.message);
+    return bad('No se pudo procesar', e.status === 404 ? 200 : 500);
+  }
 }
 
 async function orderByCode(code) {
@@ -162,8 +270,9 @@ async function orderByCode(code) {
 
 // GET /api/order?o=… — estado de una orden (para la página de pago y la de gracias).
 export async function orderStatus(req) {
-  const o = await orderByCode(new URL(req.url).searchParams.get('o'));
+  let o = await orderByCode(new URL(req.url).searchParams.get('o'));
   if (!o) return bad('Orden no encontrada', 404);
+  o = await reconcile(o, req);
   const { data: product } = await db.from('products').select('slug').eq('id', o.product_id).maybeSingle();
   return json({
     order_number: o.order_number, product_name: o.product_name, product_type: o.product_type,
@@ -271,10 +380,20 @@ export async function adminOrder(req) {
   try {
     if (b.action === 'paid') {
       if (o.payment_status === 'paid') return bad('La orden ya está pagada');
+      if (o.payment_status === 'refunded') return bad('Una orden reembolsada no se puede volver a marcar como pagada');
       await markPaid(o, { gateway_raw: { ...(o.gateway_raw || {}), confirmed_by: user.email } }, req);
     } else if (b.action === 'refunded') {
-      await db.from('orders').update({ payment_status: 'refunded' }).eq('id', o.id);
-      await db.from('order_events').insert({ order_id: o.id, type: 'refunded', message: `Reembolsada por ${user.email}` });
+      if (o.payment_status !== 'paid') return bad('Solo se reembolsan órdenes pagadas');
+      // Pago hecho en la pasarela: primero se devuelve el dinero allá. Si falla, la orden no cambia.
+      const gw = gateways[o.gateway];
+      const realPayment = gw && o.gateway_payment_id && !String(o.gateway_payment_id).startsWith('demo-');
+      if (realPayment) {
+        if (!gw.configured()) return bad('Faltan las claves de la pasarela para devolver el dinero', 503);
+        await gw.refund(o.gateway_payment_id, `refund-${o.access_code}`);
+      }
+      const changed = await transition(o.id, ['paid'], { payment_status: 'refunded', refunded_at: new Date().toISOString() });
+      if (changed) await db.from('order_events').insert({ order_id: o.id, type: 'refunded', message: `Reembolsada por ${user.email}${realPayment ? ' (dinero devuelto en la pasarela)' : ' (devuelve el dinero a mano)'}. Acceso cortado.` });
+      return json({ ok: true, money_returned: !!realPayment });
     } else if (b.action === 'resend') {
       if (o.payment_status !== 'paid') return bad('Solo se reenvía el correo de órdenes pagadas');
       await notify(o.id, paidEmail(o), req);
@@ -290,6 +409,7 @@ export const routes = {
   'POST /api/checkout': checkout,
   'GET /api/order': orderStatus,
   'POST /api/demo/pay': demoPay,
+  'POST /api/webhooks/mercadopago': webhookMercadoPago,
   'GET /api/access': access,
   'GET /api/access/descargar': download,
   'GET /api/heartbeat': heartbeat,
