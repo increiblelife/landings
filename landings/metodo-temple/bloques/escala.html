@@ -1,0 +1,25 @@
+  <!-- LA ESCALA (interactivo) -->
+  <section class="section light" id="escala" aria-labelledby="escala-t">
+    <div class="wrap scale">
+      <div class="scale__copy">
+        <h2 id="escala-t" class="rise">Reconoce tu 7 a tiempo</h2>
+        <p class="intro rise" style="--d:80ms">Desde la semana 5 mides tu excitación del 0 al 10. Cuando sabes en qué número estás, frenas antes del punto de no retorno. Mueve la escala y mira qué se hace en cada punto.</p>
+        <div class="meter rise" style="--d:140ms">
+          <svg class="gauge" data-gauge viewBox="0 0 240 132" role="img" aria-label="Escala de excitación"></svg>
+          <div class="meter__value" aria-live="polite"><b data-meter-num>7</b><span data-meter-text>Zona de freno. Haz el inverso y respira 4 segundos inhalando y 6 exhalando, sin dejar de moverte, solo más lento.</span></div>
+          <label class="vh" for="meter-range">Nivel de excitación del 0 al 10</label>
+          <input id="meter-range" type="range" min="0" max="10" step="1" value="7" data-meter-range>
+          <div class="meter__scale" aria-hidden="true"><span>0</span><span>5</span><span>10</span></div>
+        </div>
+      </div>
+      <figure class="scale__demo rise" style="--d:200ms">
+        <div class="phone">
+          <video data-autoplay muted loop playsinline preload="none" poster="img/app/escala.jpg" aria-label="Video de la guía: la escala del 0 al 10 se mueve y cambia la indicación de cada punto">
+            <source src="img/app/escala.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>El capítulo de la escala dentro de la guía.</figcaption>
+      </figure>
+    </div>
+  </section>
+

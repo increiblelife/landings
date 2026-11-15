@@ -1,0 +1,947 @@
+{
+  "plantilla": "p4-infoproducto",
+  "slug": "metodo-temple",
+  "nombre": "Método Temple · 12 semanas",
+  "tipo": "digital",
+  "meta": {
+    "title": "Método Temple · 12 semanas",
+    "description": "Entrenamiento guiado de 12 semanas para durar más y tener una erección más firme. Unos 10 minutos al día, en privado, desde tu celular.",
+    "themeColor": "#0F2C32",
+    "og": {}
+  },
+  "colores": {
+    "primary": "#0F2C32",
+    "accent": "#D4874A"
+  },
+  "fuentes": [
+    "Barlow Condensed:wght@600;800",
+    "DM Sans:opsz,wght@9..40,400;9..40,500;9..40,700"
+  ],
+  "precios": {
+    "CLP": {
+      "price": 24990,
+      "compare_at": 34990
+    },
+    "USD": {
+      "price": 2700,
+      "compare_at": 3700
+    }
+  },
+  "bonos": [
+    {
+      "id": "audios",
+      "nombre": "Audios guiados",
+      "descripcion": "Las series en audio, para entrenar con los ojos cerrados y sin mirar la pantalla.",
+      "imagen": "img/app/bono-audios.svg",
+      "tipo": "incluido",
+      "activo": true,
+      "valor": {
+        "CLP": 9990,
+        "USD": 1100
+      },
+      "entrega": []
+    },
+    {
+      "id": "pareja",
+      "nombre": "Temple para dos",
+      "descripcion": "Una guía para tu pareja: qué estás entrenando, cómo acompañarte y qué gana ella o él.",
+      "imagen": "img/app/bono-pareja.jpg",
+      "tipo": "adicional",
+      "activo": true,
+      "valor": {
+        "CLP": 7990,
+        "USD": 900
+      },
+      "precio": {
+        "CLP": 7990,
+        "USD": 900
+      },
+      "entrega": []
+    },
+    {
+      "id": "registro",
+      "nombre": "Registro imprimible",
+      "descripcion": "Las 12 semanas en papel, para anotar a mano y tenerlo a la vista.",
+      "imagen": "img/app/bono-registro.jpg",
+      "tipo": "adicional",
+      "activo": true,
+      "valor": {
+        "CLP": 4990,
+        "USD": 500
+      },
+      "precio": {
+        "CLP": 4990,
+        "USD": 500
+      },
+      "entrega": []
+    }
+  ],
+  "garantia": {
+    "dias": 30,
+    "texto": "Haz las primeras 4 semanas y llena tu registro. Si no notas ningún cambio, escríbenos dentro de los 30 días y te devolvemos el dinero."
+  },
+  "pasarelas": {
+    "CL": [
+      "mercadopago",
+      "transfer"
+    ],
+    "internacional": [
+      "stripe",
+      "transfer"
+    ]
+  },
+  "vendedor": {
+    "nombre": "[nombre completo o razón social]",
+    "rut": "[RUT]",
+    "domicilio": "[dirección, comuna, región]",
+    "correo": "[hola@tudominio.com]",
+    "privacidad": "[privacidad@tudominio.com]",
+    "fecha": "[fecha de publicación]",
+    "anio": "[año]",
+    "garantia": "[hola@tudominio.com]"
+  },
+  "imagenes": [
+    "img/app/hoy-semana3.jpg",
+    "img/app/sesion.mp4",
+    "img/ilus/11-senal.jpg",
+    "img/ilus/12-cabeza.jpg",
+    "img/ilus/02-encontrar.jpg",
+    "img/app/hoy-semana6.jpg",
+    "img/app/ficha-sostenidos.jpg",
+    "img/app/sesion-aprieta.jpg",
+    "img/app/registro.jpg",
+    "img/app/escala.jpg",
+    "img/app/escala.mp4",
+    "img/ilus/01-manos.jpg",
+    "img/ilus/03-acostado.jpg",
+    "img/ilus/04-sentado.jpg",
+    "img/ilus/05-de-pie.jpg",
+    "img/ilus/06-inverso.jpg",
+    "img/ilus/09-respiracion.jpg",
+    "img/ilus/10-caminar.jpg",
+    "img/ilus/07-error-aire.jpg",
+    "img/ilus/08-error-gluteos.jpg",
+    "img/app/metodo.jpg",
+    "img/app/bienvenida.jpg",
+    "img/app/bono-pareja.jpg",
+    "img/app/bono-registro.jpg",
+    "img/ilus/13-pareja.jpg"
+  ],
+  "videos": [
+    "img/app/sesion.mp4",
+    "img/app/escala.mp4"
+  ],
+  "secciones": [
+    {
+      "tipo": "masthead",
+      "activa": true,
+      "texto": "Precio de lanzamiento · Acceso inmediato en tu correo · Garantía de 30 días",
+      "marca": "TEMPLE",
+      "boton": "Comprar",
+      "navPasos": "Cómo se usa",
+      "navContenido": "Contenido",
+      "navFaq": "Preguntas",
+      "mid": " · Acceso inmediato en tu correo"
+    },
+    {
+      "activa": true,
+      "tipo": "hero",
+      "titulo": "El músculo que nadie te enseñó a usar",
+      "bajada": "Método Temple es un entrenamiento guiado de 12 semanas para durar más y tener una erección más firme. Unos 10 minutos al día, en privado, desde tu celular.",
+      "beneficios": [
+        "Acceso inmediato: te llega al correo apenas pagas",
+        "Garantía de {dias} días",
+        "Pago seguro con Mercado Pago o transferencia"
+      ],
+      "boton": "Comprar y empezar hoy",
+      "notaPrecio": "Precio de lanzamiento. Después vuelve a",
+      "video": "img/app/sesion.mp4",
+      "poster": "img/app/hoy-semana3.jpg",
+      "videoAlt": "Video de la guía: se abre la sesión de la mañana, se muestra el ejercicio y la pantalla guía cuándo apretar y cuándo soltar",
+      "caption": "Una sesión guiada, tal como se ve en tu celular.",
+      "monedaTexto": "¿Estás fuera de Chile? Ver precio en dólares"
+    },
+    {
+      "activa": true,
+      "tipo": "pains",
+      "titulo": "El problema",
+      "items": [
+        {
+          "texto": "Terminas antes de lo que quieres.",
+          "imagen": "img/ilus/11-senal.jpg",
+          "alt": "Pareja recostada en la cama, mirándose con calma"
+        },
+        {
+          "texto": "Los nervios se llevan la erección justo cuando importa.",
+          "imagen": "img/ilus/12-cabeza.jpg",
+          "alt": "Hombre acostado con los pensamientos enredados sobre su cabeza",
+          "delay": "80ms"
+        },
+        {
+          "texto": "Y nadie te enseñó que las dos cosas se entrenan.",
+          "imagen": "img/ilus/02-encontrar.jpg",
+          "alt": "Hombre de pie con un círculo cobre que marca la zona del suelo pélvico",
+          "delay": "160ms"
+        }
+      ],
+      "bajada": "No son pastillas ni aparatos. Es un músculo, el suelo pélvico, y la cabeza que lo dirige. Los dos se pueden entrenar.",
+      "pieDelay": "100ms"
+    },
+    {
+      "activa": true,
+      "tipo": "pasos",
+      "titulo": "Abres la guía y te dice qué hacer",
+      "bajada": "No es un PDF para leer y olvidar. Es una guía que se usa todos los días, como una app.",
+      "items": [
+        {
+          "titulo": "Ves lo que toca hoy",
+          "texto": "En qué semana vas y tus sesiones del día, de 4 a 8 minutos cada una.",
+          "imagen": "img/app/hoy-semana6.jpg",
+          "alt": "Pantalla Hoy de la guía: semana 6, sesión de control y prácticas de la semana"
+        },
+        {
+          "titulo": "Te explica el ejercicio",
+          "texto": "Antes de cada bloque: para qué sirve, cuándo aprietas y cómo saber que lo haces bien.",
+          "imagen": "img/app/ficha-sostenidos.jpg",
+          "alt": "Ficha del ejercicio Sostenidos con su ilustración: para qué, cuándo aprietas, lo haces bien si y error común",
+          "delay": "80ms"
+        },
+        {
+          "titulo": "Sigues el ritmo",
+          "texto": "La pantalla te dice cuándo apretar y cuándo soltar, con sonido y vibración si quieres.",
+          "imagen": "img/app/sesion-aprieta.jpg",
+          "alt": "Temporizador de la sesión guiada mostrando Aprieta y sube con la cuenta regresiva",
+          "delay": "160ms"
+        },
+        {
+          "titulo": "Ves tu avance",
+          "texto": "Cada día hecho llena un cuadro. En las semanas 4, 8 y 12 mides y comparas.",
+          "imagen": "img/app/registro.jpg",
+          "alt": "Calendario de 12 semanas de la guía con los días completados en verde",
+          "delay": "240ms"
+        }
+      ],
+      "hechos": [
+        "Funciona sin internet",
+        "Queda en tu pantalla de inicio, como una app",
+        "Lo que anotas se queda solo en tu teléfono",
+        "Sin cuentas ni contraseñas"
+      ]
+    },
+    {
+      "activa": true,
+      "tipo": "bloque-propio",
+      "titulo": "Reconoce tu 7 a tiempo",
+      "bajada": "Desde la semana 5 mides tu excitación del 0 al 10. Cuando sabes en qué número estás, frenas antes del punto de no retorno. Mueve la escala y mira qué se hace en cada punto.",
+      "textoInicial": "Zona de freno. Haz el inverso y respira 4 segundos inhalando y 6 exhalando, sin dejar de moverte, solo más lento.",
+      "valorInicial": "7",
+      "min": 0,
+      "max": 10,
+      "etiqueta": "Nivel de excitación del 0 al 10",
+      "video": "img/app/escala.mp4",
+      "aria": "Escala de excitación",
+      "medio": 5,
+      "step": 1,
+      "poster": "img/app/escala.jpg",
+      "videoAlt": "Video de la guía: la escala del 0 al 10 se mueve y cambia la indicación de cada punto",
+      "caption": "El capítulo de la escala dentro de la guía.",
+      "tramos": [
+        {
+          "desde": 0,
+          "hasta": 4,
+          "texto": "Sigue sin pensar en el freno. Disfruta y fíjate en cómo sube."
+        },
+        {
+          "desde": 5,
+          "hasta": 5,
+          "texto": "Atento: ya estás cerca de la zona de freno."
+        },
+        {
+          "desde": 6,
+          "hasta": 7,
+          "texto": "Zona de freno. Haz el inverso y respira 4 segundos inhalando y 6 exhalando, sin dejar de moverte, solo más lento."
+        },
+        {
+          "desde": 8,
+          "hasta": 8,
+          "texto": "Para. Aprieta fuerte 10 segundos hasta que baje la urgencia. Después vuelves a subir."
+        },
+        {
+          "desde": 9,
+          "hasta": 9,
+          "texto": "Justo antes del punto de no retorno. En la fase 3, aquí haces el gran apretón."
+        },
+        {
+          "desde": 10,
+          "hasta": 10,
+          "texto": "Punto de no retorno: el orgasmo ya empezó. En la fase 3 aprendes a apretar en la primera contracción."
+        }
+      ],
+      "zonaDestacada": {
+        "desde": 6,
+        "hasta": 7.5
+      },
+      "coloresMedidor": {
+        "pista": "",
+        "relleno": "",
+        "aguja": "",
+        "zona": ""
+      }
+    },
+    {
+      "activa": true,
+      "tipo": "fases-rutas",
+      "titulo": "12 semanas, paso a paso",
+      "bajada": "Primero se construye el músculo, después se resuelve tu problema y al final se entrenan habilidades. Seis días entrenas, uno descansas.",
+      "fases": [
+        {
+          "titulo": "Días 1 a 3",
+          "etiqueta": "Encuentras el músculo",
+          "texto": "Aprendes dónde está, que trabaje solo y mides tu punto de partida."
+        },
+        {
+          "titulo": "Semanas 1 a 4",
+          "etiqueta": "La base",
+          "texto": "Dos sesiones cortas al día: fuerza, resistencia y saber soltar."
+        },
+        {
+          "titulo": "Semanas 5 a 8",
+          "etiqueta": "Tu ruta",
+          "texto": "Control, Firmeza o las dos, más 3 prácticas por semana con la escala."
+        },
+        {
+          "titulo": "Semanas 9 a 12",
+          "etiqueta": "Objetivos",
+          "texto": "Orgasmo sin eyacular, micro eyaculación controlada y multiorgasmo."
+        },
+        {
+          "titulo": "Después",
+          "etiqueta": "Para siempre",
+          "texto": "5 minutos, 3 veces por semana, para conservar lo ganado."
+        }
+      ],
+      "rutas": [
+        {
+          "titulo": "Control",
+          "texto": "Terminar cuando tú decides. Se aprende a soltar a tiempo."
+        },
+        {
+          "titulo": "Firmeza",
+          "texto": "Una erección más firme y estable. Se aprende a apretar al máximo.",
+          "delay": "80ms"
+        },
+        {
+          "titulo": "Las dos",
+          "texto": "Versión combinada: unos 15 minutos al día, sin sobrecargar el músculo.",
+          "delay": "160ms"
+        }
+      ],
+      "tituloRutas": "En la semana 5 eliges tu ruta",
+      "fasesDelay": "120ms",
+      "notaRutas": "Para pasar de fase hay una prueba simple. Si todavía no la pasas, repites la semana: cada cuerpo lleva su ritmo."
+    },
+    {
+      "activa": true,
+      "tipo": "galeria",
+      "titulo": "Cada ejercicio, ilustrado",
+      "bajada": "Nada de adivinar. Cada ejercicio trae su dibujo, su ritmo y los errores que debes evitar.",
+      "items": [
+        {
+          "imagen": "img/ilus/02-encontrar.jpg",
+          "alt": "Hombre de pie con los ojos cerrados y un círculo cobre que marca la zona del suelo pélvico",
+          "titulo": "Encuentra el músculo"
+        },
+        {
+          "imagen": "img/ilus/01-manos.jpg",
+          "alt": "Hombre acostado con una mano bajo el ombligo y otra bajo el glúteo",
+          "titulo": "El control de las manos",
+          "delay": "60ms"
+        },
+        {
+          "imagen": "img/ilus/03-acostado.jpg",
+          "alt": "Hombre acostado boca arriba sobre una colchoneta, rodillas dobladas",
+          "titulo": "Acostado",
+          "delay": "120ms"
+        },
+        {
+          "imagen": "img/ilus/04-sentado.jpg",
+          "alt": "Hombre sentado con la espalda recta y los pies en el suelo",
+          "titulo": "Sentado"
+        },
+        {
+          "imagen": "img/ilus/05-de-pie.jpg",
+          "alt": "Hombre de pie con los pies al ancho de las caderas",
+          "titulo": "De pie",
+          "delay": "180ms"
+        },
+        {
+          "imagen": "img/ilus/06-inverso.jpg",
+          "alt": "Hombre acostado exhalando lento mientras unas flechas indican que la zona baja y se suelta",
+          "titulo": "Inverso: aprender a soltar",
+          "delay": "240ms"
+        },
+        {
+          "imagen": "img/ilus/09-respiracion.jpg",
+          "alt": "Hombre sentado al borde de la cama, con una mano en el pecho y otra en el vientre, respirando lento",
+          "titulo": "Respiración 4–6"
+        },
+        {
+          "imagen": "img/ilus/10-caminar.jpg",
+          "alt": "Hombre caminando tranquilo por una calle de la ciudad",
+          "titulo": "Apretón al caminar",
+          "delay": "300ms"
+        }
+      ],
+      "errorItems": [
+        {
+          "imagen": "img/ilus/07-error-aire.jpg",
+          "alt": "Hombre sentado aguantando el aire, con la cara roja",
+          "titulo": "Aguantar el aire. Respira siempre, aunque aprietes fuerte.",
+          "negrita": "Aguantar el aire.",
+          "texto": "Respira siempre, aunque aprietes fuerte."
+        },
+        {
+          "imagen": "img/ilus/08-error-gluteos.jpg",
+          "alt": "Hombre de pie apretando los glúteos por error",
+          "titulo": "Apretar los glúteos. El trasero y los muslos quedan quietos.",
+          "negrita": "Apretar los glúteos.",
+          "texto": "El trasero y los muslos quedan quietos.",
+          "delay": "80ms"
+        }
+      ],
+      "erroresTitulo": "Los dos errores más comunes"
+    },
+    {
+      "activa": true,
+      "tipo": "capitulos",
+      "titulo": "Lo que hay dentro",
+      "bajada": "12 capítulos que puedes leer en orden o abrir cuando los necesites.",
+      "items": [
+        {
+          "titulo": "Antes de empezar",
+          "texto": "Cómo funciona el método y la revisión inicial."
+        },
+        {
+          "titulo": "Encuentra el músculo",
+          "texto": "Fase 0, los primeros 3 días."
+        },
+        {
+          "titulo": "La base",
+          "texto": "Fase 1, semanas 1 a 4: las tres posturas y los tres bloques de cada sesión."
+        },
+        {
+          "titulo": "La escala del 0 al 10",
+          "texto": "La herramienta que usarás desde la semana 5."
+        },
+        {
+          "titulo": "Elige tu ruta",
+          "texto": "Control, Firmeza o las dos."
+        },
+        {
+          "titulo": "Ruta Control",
+          "texto": "Para durar más y decidir cuándo terminas. Incluye cómo llevarlo a la cama con tu pareja."
+        },
+        {
+          "titulo": "Ruta Firmeza",
+          "texto": "Para una erección más firme y estable."
+        },
+        {
+          "titulo": "Las dos a la vez",
+          "texto": "La versión combinada, unos 15 minutos al día."
+        },
+        {
+          "titulo": "La cabeza",
+          "texto": "Nervios, enfoque y confianza, con respiración guiada."
+        },
+        {
+          "titulo": "Objetivos",
+          "texto": "Fase 3, semanas 9 a 12: orgasmo sin eyacular, micro eyaculación y multiorgasmo."
+        },
+        {
+          "titulo": "Para siempre",
+          "texto": "Mantenimiento, reglas de oro y señales de avance."
+        },
+        {
+          "titulo": "Preguntas frecuentes",
+          "texto": "Las dudas del camino, y el aviso importante."
+        }
+      ],
+      "imagen": "img/app/metodo.jpg",
+      "alt": "Lista de capítulos de la guía en el celular"
+    },
+    {
+      "activa": true,
+      "tipo": "para-quien",
+      "titulo": "Es para ti si…",
+      "si": [
+        {
+          "texto": "Terminas antes de lo que quieres y te gustaría decidir cuándo."
+        },
+        {
+          "texto": "Los nervios a veces te hacen perder la erección."
+        },
+        {
+          "texto": "Quieres resolverlo en privado, a tu ritmo, sin aparatos ni pastillas."
+        },
+        {
+          "texto": "Puedes darle unos 10 minutos al día durante 12 semanas."
+        },
+        {
+          "texto": "Te da curiosidad el orgasmo sin eyacular y el multiorgasmo."
+        }
+      ],
+      "no": [
+        {
+          "texto": "Buscas una solución de un día: esto es un entrenamiento."
+        },
+        {
+          "texto": "Tienes dolor en la pelvis, los testículos o al orinar sin revisar: primero consulta a un profesional de la salud."
+        },
+        {
+          "texto": "Esperas un tratamiento médico: Temple es una guía de entrenamiento y hábitos."
+        }
+      ],
+      "tituloNo": "No es para ti si…"
+    },
+    {
+      "activa": true,
+      "tipo": "oferta",
+      "titulo": "Todo lo que te llevas",
+      "bajada": "Pagas una vez y es tuyo para siempre.",
+      "items": [
+        {
+          "titulo": "Método Temple · 12 semanas",
+          "texto": "La guía completa: sesiones guiadas, escala del 0 al 10, registro y los 12 capítulos.",
+          "imagen": "img/app/bienvenida.jpg",
+          "alt": "Pantalla de bienvenida de la guía Temple",
+          "valKey": "guia",
+          "valorCLP": 34990,
+          "visual": "app"
+        }
+      ],
+      "totalLabel": "Valor total",
+      "hoyLabel": "Hoy",
+      "boton": "Comprar y empezar"
+    },
+    {
+      "activa": true,
+      "tipo": "autor",
+      "titulo": "Lo escribí porque lo viví",
+      "texto": [
+        "Durante años tuve los dos problemas de los que casi ningún hombre habla. Cuando me ponía nervioso, la erección se iba, y entendí que era la cabeza: confianza y enfoque. Y terminaba antes de lo que quería. Eso lo resolví entrenando un músculo que nadie me había enseñado a usar.",
+        "Gracias a ese entrenamiento hoy decido cuándo termino, y aprendí algo que no sabía que era posible: tener orgasmos sin eyacular, y más de uno, sin perder la erección. Hoy, a mis 40 años, estoy en excelente forma.",
+        "Temple es ese entrenamiento, ordenado en 12 semanas para que no tengas que descubrirlo solo como yo."
+      ],
+      "firma": "La mano dominante, creador de Temple",
+      "imagen": "img/ilus/12-cabeza.jpg",
+      "alt": "Hombre acostado mirando el techo mientras unas tijeras cortan sus pensamientos enredados"
+    },
+    {
+      "activa": true,
+      "tipo": "garantia",
+      "titulo": "Pruébalo sin riesgo",
+      "texto": "Haz las primeras 4 semanas y llena tu registro. Si no notas ningún cambio, escríbenos dentro de los 30 días y te devolvemos el dinero.",
+      "dias": "30",
+      "enlace": "Ver condiciones de la garantía",
+      "items": [
+        {
+          "negrita": "Acceso inmediato.",
+          "texto": "La guía llega a tu correo apenas se confirma el pago."
+        },
+        {
+          "negrita": "Pago seguro.",
+          "texto": "Pagas en la plataforma de pago: aquí no se guardan datos de tarjeta."
+        },
+        {
+          "negrita": "En privado.",
+          "texto": "Sin cuentas: lo que anotas no sale de tu teléfono."
+        }
+      ]
+    },
+    {
+      "activa": true,
+      "tipo": "faq",
+      "titulo": "Preguntas frecuentes",
+      "preguntas": [
+        {
+          "pregunta": "¿Cómo recibo la guía?",
+          "respuesta": "Apenas se confirma el pago te llega un correo con tu acceso. La guía se abre en el navegador del celular o del computador, sin descargar nada de una tienda de aplicaciones, y la puedes dejar en tu pantalla de inicio como una app."
+        },
+        {
+          "pregunta": "¿Necesito internet para usarla?",
+          "respuesta": "Solo para abrirla la primera vez. Después funciona sin conexión, también durante las sesiones guiadas."
+        },
+        {
+          "pregunta": "¿Alguien puede ver lo que anoto?",
+          "respuesta": "No. No hay cuentas ni servidores: tu registro y tus mediciones se guardan solo en tu teléfono. Si cambias de teléfono, la guía te deja guardar una copia y cargarla en el nuevo."
+        },
+        {
+          "pregunta": "¿Cuánto tiempo al día necesito?",
+          "respuesta": "Unos 10 minutos al día en las primeras semanas, repartidos en sesiones cortas. Desde la semana 5 se suman 3 prácticas por semana de 15 a 20 minutos. Los ejercicios no se ven desde fuera: puedes hacerlos sentado en una reunión."
+        },
+        {
+          "pregunta": "¿Sirve si tengo los dos problemas?",
+          "respuesta": "Sí. En la semana 5 eliges tu ruta, y una de ellas es la versión combinada, pensada para trabajar control y firmeza sin sobrecargar el músculo."
+        },
+        {
+          "pregunta": "¿Cuándo voy a notar cambios?",
+          "respuesta": "Las primeras señales suelen llegar entre las semanas 2 y 6. Tus mediciones de las semanas 4, 8 y 12 te muestran el avance en números, antes de que lo sientas."
+        },
+        {
+          "pregunta": "¿Sirve si tengo 50 años o más?",
+          "respuesta": "Sí. El músculo se entrena a cualquier edad."
+        },
+        {
+          "pregunta": "¿Reemplaza una consulta médica?",
+          "respuesta": "No. Temple es una guía de entrenamiento y hábitos, no un tratamiento médico. Si tienes dolor, una lesión o una condición de salud, consulta primero con un profesional."
+        },
+        {
+          "pregunta": "¿Puedo hacerlo con mi pareja?",
+          "respuesta": "El entrenamiento es individual, pero desde la semana 7 lo llevas a la cama paso a paso. Si quieres, al comprar puedes agregar la guía «Temple para dos», que le explica a tu pareja cómo acompañarte."
+        },
+        {
+          "pregunta": "¿Puedo comprar desde fuera de Chile?",
+          "respuesta": "Sí. Al pagar eliges tu país: desde Chile pagas en pesos y desde otros países en dólares, con el medio de pago que corresponda."
+        }
+      ]
+    },
+    {
+      "activa": true,
+      "tipo": "cierre",
+      "titulo": "Empieza hoy, en privado",
+      "bajada": "Unos 10 minutos al día durante 12 semanas, con 30 días de garantía.",
+      "imagen": "img/ilus/13-pareja.jpg",
+      "alt": "Pareja recostada en la cama, riéndose frente a frente",
+      "boton": "Comprar y empezar hoy",
+      "notaPrecio": "precio de lanzamiento"
+    },
+    {
+      "tipo": "footer",
+      "activa": true,
+      "columnas": [
+        {
+          "titulo": "Método",
+          "items": [
+            {
+              "texto": "Cómo se usa",
+              "url": "#como-funciona"
+            },
+            {
+              "texto": "La escala",
+              "url": "#escala"
+            },
+            {
+              "texto": "Contenido",
+              "url": "#contenido"
+            }
+          ]
+        },
+        {
+          "titulo": "Ayuda",
+          "items": [
+            {
+              "texto": "Preguntas frecuentes",
+              "url": "#preguntas"
+            },
+            {
+              "texto": "hola@metodotemple.com",
+              "url": "mailto:hola@metodotemple.com"
+            }
+          ]
+        },
+        {
+          "titulo": "Legal",
+          "items": [
+            {
+              "texto": "Términos y condiciones",
+              "url": "legal/terminos.html"
+            },
+            {
+              "texto": "Política de privacidad",
+              "url": "legal/privacidad.html"
+            },
+            {
+              "texto": "Garantía y reembolsos",
+              "url": "legal/garantia.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Importante",
+          "texto": "Temple es una guía educativa de entrenamiento y hábitos. No reemplaza la consulta con un profesional de la salud. Solo para mayores de 18 años."
+        }
+      ],
+      "autor": "La mano dominante"
+    },
+    {
+      "tipo": "barra-fija",
+      "activa": true,
+      "titulo": "Método Temple",
+      "boton": "Comprar"
+    },
+    {
+      "tipo": "checkout",
+      "activa": true,
+      "titulo": "Tus datos para el acceso",
+      "terminos": "Al continuar declaras ser mayor de 18 años y aceptas los términos y condiciones y la política de privacidad. Garantía de 30 días según sus condiciones.",
+      "bonos": "Bonos incluidos",
+      "hint": "Aquí te llega el acceso a la guía.",
+      "etiquetaPago": "Medio de pago",
+      "marketing": " Quiero recibir consejos y novedades de Temple por correo.",
+      "boton": "Ir a pagar",
+      "productoResumen": "Método Temple · 12 semanas",
+      "legalAntes": "Al continuar declaras ser mayor de 18 años y aceptas los",
+      "linkTerminos": "términos y condiciones",
+      "linkPrivacidad": "política de privacidad",
+      "legalGarantia": "Garantía de {dias} días según sus",
+      "linkGarantia": "condiciones"
+    }
+  ],
+  "bloquePropio": {
+    "js": "bloques/escala.js"
+  },
+  "legales": {
+    "terminos": {
+      "titulo": "Términos y condiciones",
+      "actualizado": "{{fecha}}",
+      "secciones": [
+        {
+          "titulo": "",
+          "texto": "<p class=\"lead\">Estos términos regulan la compra de {{producto.nombre}} en este sitio. Al comprar, aceptas lo que aquí se describe. Están escritos para que se entiendan; si algo no queda claro, escríbenos antes de comprar.</p>"
+        },
+        {
+          "titulo": "1. Quién vende",
+          "texto": "<p>El vendedor de {{producto.nombre}} es:</p>\n  <div class=\"box\">\n    <p>Nombre o razón social: {{vendedor.nombre}}<br>\n    RUT: {{vendedor.rut}}<br>\n    Domicilio: {{vendedor.domicilio}}<br>\n    Correo de contacto: {{vendedor.correo}}</p>\n  </div>\n  <p>\"Temple\" es el nombre del producto y \"La mano dominante\" es el seudónimo con el que firma su autor.</p>"
+        },
+        {
+          "titulo": "2. Qué compras",
+          "texto": "<p>{{producto.nombre}} es un producto digital: una guía web interactiva de entrenamiento de 12 semanas, que se abre en el navegador del celular o del computador y funciona sin conexión una vez descargada. Incluye temporizador para las series, registro de avances y una escala de excitación del 0 al 10.</p>\n  <p>Con la compra también recibes, sin costo adicional, los siguientes bonos:</p>\n  <ul>\n    <li>Audios guiados de las series.</li>\n    <li>Guía para la pareja (PDF).</li>\n    <li>Registro imprimible de 12 semanas (PDF).</li>\n  </ul>\n  <p>Para usarla necesitas un dispositivo con un navegador actualizado (Chrome, Safari, Edge o Firefox) y espacio para descargar los archivos.</p>"
+        },
+        {
+          "titulo": "3. Para quién es",
+          "texto": "<p>{{producto.nombre}} está dirigido exclusivamente a personas <strong>mayores de 18 años</strong>. Al comprar declaras serlo.</p>\n  <div class=\"box box--warn\">\n    <p><strong>Aviso de salud.</strong> {{producto.nombre}} es una guía educativa de entrenamiento y hábitos. No es un tratamiento médico, no diagnostica ni cura enfermedades y no reemplaza la consulta con un profesional de la salud. Si tienes dolor, una lesión, una condición médica o tomas medicamentos que puedan afectar tu función sexual, consulta a un profesional antes de empezar. Si sientes dolor durante los ejercicios, detente.</p>\n  </div>"
+        },
+        {
+          "titulo": "4. Precio y pago",
+          "texto": "<p>El precio es el que aparece en la página al momento de la compra. Para compras desde Chile se cobra en pesos chilenos (CLP) y para compras desde otros países, en dólares estadounidenses (USD). Los precios incluyen los impuestos que correspondan.</p>\n  <p>El precio tachado corresponde al precio normal del producto, que vuelve a aplicarse al terminar el periodo de lanzamiento.</p>\n  <p>El pago se hace a través de plataformas de pago externas (como Mercado Pago o una pasarela de tarjetas internacional) o por transferencia bancaria. Los datos de tu tarjeta los ingresa y procesa directamente la plataforma de pago: este sitio no los recibe ni los guarda.</p>\n  <p>El comprobante de tu compra es el correo de confirmación, con tu número de orden, el detalle y el monto pagado.</p>"
+        },
+        {
+          "titulo": "5. Entrega",
+          "texto": "<p>La entrega es digital e inmediata. Apenas la plataforma de pago confirma el pago, verás tu enlace de acceso en la pantalla y lo recibirás en el correo que indicaste. Si pagas por transferencia, el acceso se envía cuando confirmamos el depósito, normalmente dentro de 1 día hábil.</p>\n  <p>Si no recibes el correo dentro de 24 horas, revisa tu carpeta de spam o promociones y escríbenos: te lo reenviamos.</p>"
+        },
+        {
+          "titulo": "6. Derecho a retracto",
+          "texto": "<p>Conforme al artículo 3 bis de la Ley 19.496 sobre Protección de los Derechos de los Consumidores, puedes ejercer tu <strong>derecho a retracto</strong> dentro de los <strong>10 días</strong> siguientes a la compra, sin expresar causa. Para hacerlo, escríbenos al correo de contacto indicando tu número de orden. Te devolvemos el total pagado según se explica en <a href=\"garantia.html\">Garantía y reembolsos</a>.</p>"
+        },
+        {
+          "titulo": "7. Garantía de satisfacción de {{garantia.dias}} días",
+          "texto": "<p>Además del derecho a retracto, ofrecemos una garantía voluntaria: si haces las primeras 4 semanas del método, llenas tu registro y no notas ningún cambio, te devolvemos el dinero si nos escribes dentro de los {{garantia.dias}} días siguientes a la compra. El detalle está en <a href=\"garantia.html\">Garantía y reembolsos</a>. Esta garantía no limita ninguno de los derechos que te da la ley.</p>"
+        },
+        {
+          "titulo": "8. Licencia de uso",
+          "texto": "<p>Al comprar recibes una licencia personal, para uso individual y no transferible. El contenido de {{producto.nombre}} (textos, ilustraciones, audios, diseño y la guía web) está protegido por la Ley 17.336 de Propiedad Intelectual. No está permitido copiarlo, revenderlo, compartirlo públicamente ni distribuir tu enlace de acceso.</p>"
+        },
+        {
+          "titulo": "9. Resultados",
+          "texto": "<p>Los cambios que produce un entrenamiento dependen de cada persona, de su constancia y de su situación de salud. No garantizamos un resultado específico en un plazo determinado; por eso existe la garantía de satisfacción descrita arriba.</p>"
+        },
+        {
+          "titulo": "10. Datos personales",
+          "texto": "<p>Cómo tratamos tus datos está explicado en la <a href=\"privacidad.html\">Política de privacidad</a>.</p>"
+        },
+        {
+          "titulo": "11. Cambios a estos términos",
+          "texto": "<p>Podemos actualizar estos términos. Las compras se rigen por la versión vigente al momento de comprar.</p>"
+        },
+        {
+          "titulo": "12. Ley aplicable y reclamos",
+          "texto": "<p>Estos términos se rigen por las leyes de la República de Chile. Antes de cualquier reclamo te pedimos escribirnos: queremos resolverlo directamente. También puedes acudir al Servicio Nacional del Consumidor (SERNAC) en <a href=\"https://www.sernac.cl\" rel=\"noopener\">sernac.cl</a>.</p>"
+        }
+      ]
+    },
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "actualizado": "{{fecha}}",
+      "secciones": [
+        {
+          "titulo": "",
+          "texto": "<p class=\"lead\">Sabemos que comprar una guía sobre salud sexual es algo privado. Pedimos solo los datos necesarios para venderte y entregarte el producto, y los tratamos con reserva. Aquí te explicamos cuáles, para qué y qué puedes hacer con ellos.</p>"
+        },
+        {
+          "titulo": "1. Responsable",
+          "texto": "<div class=\"box\">\n    <p>Responsable del tratamiento: {{vendedor.nombre}}, RUT {{vendedor.rut}}<br>\n    Domicilio: {{vendedor.domicilio}}<br>\n    Correo para temas de privacidad: <mark>[privacidad@tudominio.com]</mark></p>\n  </div>"
+        },
+        {
+          "titulo": "2. Qué datos tratamos",
+          "texto": "<table>\n    <thead><tr><th>Cuándo</th><th>Datos</th></tr></thead>\n    <tbody>\n      <tr><td>Al comprar</td><td>Nombre, correo, país y, si los entregas, teléfono y RUT. Medio de pago elegido, monto, fecha y estado del pago.</td></tr>\n      <tr><td>Al pagar</td><td>La plataforma de pago nos informa si el pago fue aprobado y un número de transacción. <strong>No recibimos ni guardamos los datos de tu tarjeta.</strong></td></tr>\n      <tr><td>Al visitar la página</td><td>Un identificador de visita aleatorio, las páginas vistas y los pasos de compra, el tipo de dispositivo, el navegador, el sitio desde el que llegaste y, si llegaste por un anuncio, los datos del anuncio (campaña, anuncio e identificador de clic de Meta, Google o TikTok).</td></tr>\n      <tr><td>Si escribes</td><td>Lo que nos cuentes en tus mensajes.</td></tr>\n    </tbody>\n  </table>\n  <p><strong>No pedimos datos de salud.</strong> El registro de avances, el medidor y todo lo que anotas dentro de la guía se guarda solo en tu dispositivo: la guía funciona sin conexión y no nos envía esa información.</p>\n  <p>Aun así, tratamos el solo hecho de tu compra como información sensible: el acceso está restringido a quien atiende las ventas, no publicamos ni vendemos listas de clientes y no compartimos tus datos con anunciantes.</p>"
+        },
+        {
+          "titulo": "3. Para qué los usamos y con qué fundamento",
+          "texto": "<table>\n    <thead><tr><th>Finalidad</th><th>Fundamento</th></tr></thead>\n    <tbody>\n      <tr><td>Procesar tu compra, entregarte el acceso y atenderte (retracto, garantía, soporte)</td><td>Cumplir el contrato de compra</td></tr>\n      <tr><td>Llevar la contabilidad y cumplir obligaciones tributarias</td><td>Obligación legal</td></tr>\n      <tr><td>Saber qué anuncios y páginas funcionan, de forma agregada</td><td>Interés legítimo en medir y mejorar el sitio</td></tr>\n      <tr><td>Enviarte consejos y novedades</td><td>Tu consentimiento (la casilla del formulario). Puedes retirarlo cuando quieras con el enlace de cada correo o escribiéndonos.</td></tr>\n    </tbody>\n  </table>"
+        },
+        {
+          "titulo": "4. Con quién se comparten",
+          "texto": "<p>Usamos proveedores que tratan los datos por encargo nuestro y solo para prestarnos su servicio:</p>\n  <ul>\n    <li><strong>Supabase</strong>: base de datos donde se guardan las órdenes. Servidores en São Paulo, Brasil.</li>\n    <li><strong>Plataformas de pago</strong> (Mercado Pago y <mark>[pasarela internacional]</mark>): procesan el pago con sus propias políticas de privacidad.</li>\n    <li><strong>Envío de correos</strong> (<mark>[Resend u otro proveedor]</mark>): envía los correos de acceso y de compra. Servidores en Estados Unidos.</li>\n    <li><strong>Alojamiento del sitio</strong> (<mark>[Hostinger / HostGator]</mark>).</li>\n  </ul>\n  <p>Algunos de estos proveedores están fuera de Chile, por lo que tus datos pueden transferirse a otros países. Elegimos proveedores que ofrecen medidas de seguridad adecuadas. Fuera de ellos, solo entregamos datos si una autoridad competente lo exige conforme a la ley.</p>"
+        },
+        {
+          "titulo": "5. Qué se guarda en tu navegador",
+          "texto": "<p>Este sitio no usa cookies de publicidad de terceros. Guarda en tu navegador (almacenamiento local) solo dos cosas: el anuncio por el que llegaste, durante {{garantia.dias}} días, para saber qué anuncio generó la compra; y el país o moneda que elegiste. Puedes borrarlos limpiando los datos del sitio en tu navegador.</p>"
+        },
+        {
+          "titulo": "6. Cuánto tiempo los guardamos",
+          "texto": "<ul>\n    <li>Datos de compra: mientras sean necesarios para la garantía y el soporte, y por el plazo que exigen las normas tributarias y contables (en general, 6 años).</li>\n    <li>Datos de visitas: hasta 24 meses; después se eliminan o se anonimizan.</li>\n    <li>Correo para novedades: hasta que retires tu consentimiento.</li>\n  </ul>"
+        },
+        {
+          "titulo": "7. Tus derechos",
+          "texto": "<p>Puedes pedirnos en cualquier momento:</p>\n  <ul>\n    <li><strong>Acceso</strong>: saber qué datos tuyos tenemos.</li>\n    <li><strong>Rectificación</strong>: corregirlos si están mal.</li>\n    <li><strong>Supresión</strong>: que los borremos, salvo los que la ley nos obliga a conservar.</li>\n    <li><strong>Oposición</strong>: que dejemos de usarlos para alguna finalidad, como las novedades.</li>\n    <li><strong>Portabilidad</strong>: recibirlos en un formato que puedas llevar a otro servicio.</li>\n    <li><strong>Bloqueo</strong>: que suspendamos temporalmente su uso mientras revisamos una solicitud.</li>\n  </ul>\n  <p>Escríbenos a <mark>[privacidad@tudominio.com]</mark> desde el correo con que compraste. Respondemos dentro de los plazos que establece la ley. Si no quedas conforme, puedes recurrir a la autoridad de protección de datos personales que corresponda según la Ley 19.628 y la Ley 21.719.</p>"
+        },
+        {
+          "titulo": "8. Seguridad",
+          "texto": "<p>Las conexiones del sitio están cifradas, el acceso a la base de datos está protegido por reglas que impiden que un visitante lea datos de otros y el panel de administración requiere usuario y contraseña. Ningún sistema es infalible: si ocurriera un incidente que afecte tus datos, te avisaremos y a la autoridad cuando la ley lo exija.</p>"
+        },
+        {
+          "titulo": "9. Menores de edad",
+          "texto": "<p>Este sitio y el producto son solo para mayores de 18 años. No tratamos a sabiendas datos de menores; si detectamos alguno, lo eliminamos.</p>"
+        },
+        {
+          "titulo": "10. Cambios",
+          "texto": "<p>Si cambiamos esta política publicaremos la nueva versión aquí, con su fecha. Si el cambio es importante, te avisaremos por correo.</p>"
+        }
+      ]
+    },
+    "garantia": {
+      "titulo": "Garantía y reembolsos",
+      "actualizado": "{{fecha}}",
+      "secciones": [
+        {
+          "titulo": "",
+          "texto": "<p class=\"lead\">Tienes dos formas de pedir la devolución de tu dinero: el derecho a retracto que te da la ley y nuestra garantía de satisfacción de {{garantia.dias}} días.</p>\n\n  <table>\n    <thead><tr><th></th><th>Derecho a retracto</th><th>Garantía de {{garantia.dias}} días</th></tr></thead>\n    <tbody>\n      <tr><th>Plazo</th><td>10 días desde la compra</td><td>{{garantia.dias}} días desde la compra</td></tr>\n      <tr><th>Condición</th><td>Ninguna: no necesitas dar una razón</td><td>Haber hecho las primeras 4 semanas, llenado tu registro y no notar ningún cambio</td></tr>\n      <tr><th>Devolución</th><td>El total pagado</td><td>El total pagado</td></tr>\n    </tbody>\n  </table>"
+        },
+        {
+          "titulo": "Derecho a retracto",
+          "texto": "<p>Según el artículo 3 bis de la Ley 19.496, en las compras a distancia puedes retractarte dentro de los 10 días siguientes a la compra, sin expresar causa. Basta con que nos escribas dentro de ese plazo.</p>"
+        },
+        {
+          "titulo": "Garantía de satisfacción de {{garantia.dias}} días",
+          "texto": "<p>{{producto.nombre}} es un entrenamiento, y los cambios se notan con práctica. Por eso la garantía pide que lo hayas probado de verdad:</p>\n  <ol>\n    <li>Haz las primeras 4 semanas del método (Antes de empezar y Fase 1).</li>\n    <li>Llena tu registro de avances en la guía o en el registro imprimible.</li>\n    <li>Si no notas ningún cambio, escríbenos dentro de los {{garantia.dias}} días siguientes a tu compra y envíanos una foto o captura de tu registro.</li>\n  </ol>\n  <p>Esta garantía es voluntaria y se suma a tus derechos legales; no los reemplaza ni los limita.</p>"
+        },
+        {
+          "titulo": "Cómo pedir el reembolso",
+          "texto": "<ol>\n    <li>Escribe a {{vendedor.correo}} desde el correo con que compraste.</li>\n    <li>Indica tu número de orden (aparece en el correo de compra) y si te acoges al retracto o a la garantía.</li>\n    <li>Si pagaste por transferencia, indícanos los datos de la cuenta donde quieres recibir la devolución (titular, RUT, banco, tipo y número de cuenta).</li>\n  </ol>\n  <p>Respondemos dentro de 2 días hábiles. Una vez aprobado, devolvemos el dinero <strong>por el mismo medio de pago</strong> dentro de <mark>[10]</mark> días hábiles. El tiempo en que se refleja en tu tarjeta o cuenta depende de tu banco o de la plataforma de pago.</p>\n  <p>Al reembolsarse la compra, el acceso a la guía y a los bonos queda sin efecto.</p>"
+        },
+        {
+          "titulo": "Problemas con el acceso",
+          "texto": "<p>Si el enlace no te funciona o no te llegó el correo, no hace falta pedir un reembolso: escríbenos y lo solucionamos o te reenviamos el acceso.</p>"
+        }
+      ]
+    }
+  },
+  "nombreLegal": "Método Temple",
+  "marca": "Temple",
+  "marcaLogo": "TEMPLE",
+  "_ayuda": "Cada sección usa campos semánticos; edita textos e imágenes, reordena secciones o marca activa:false para ocultarlas.",
+  "textos": {
+    "ahorras": "Ahorras",
+    "bonoSingular": "+ Bono incluido:",
+    "bonoPlural": "+ Bonos incluidos:",
+    "valor": "valor",
+    "pagoCLP": "Pago seguro con Mercado Pago o transferencia",
+    "pagoUSD": "Pago seguro con tarjeta internacional o transferencia",
+    "monedaCLP": "¿Estás fuera de Chile? Ver precio en dólares",
+    "monedaUSD": "¿Estás en Chile? Ver precio en pesos",
+    "gratis": "Gratis",
+    "agregalo": "Agrégalo por",
+    "incluido": "Incluido",
+    "total": "Total",
+    "pais": "País",
+    "nombre": "Nombre y apellido",
+    "correo": "Correo",
+    "telefono": "Teléfono",
+    "rut": "RUT",
+    "opcional": "(opcional)",
+    "cerrar": "Cerrar",
+    "conectorLegal": "y la",
+    "garantiaLegal": "Garantía de {dias} días según sus",
+    "errorNombre": "Escribe tu nombre.",
+    "errorCorreo": "Revisa tu correo: ahí te llega el acceso.",
+    "errorPago": "Elige un medio de pago.",
+    "cargando": "Preparando tu pago…",
+    "errorCarga": "No pudimos cargar los medios de pago. Revisa tu conexión.",
+    "errorOrden": "No pudimos crear tu orden",
+    "agregar": "Agregar",
+    "por": "por"
+  },
+  "paginas": {
+    "gracias": {
+      "tituloInicial": "Revisando tu pago…",
+      "orden": "Orden",
+      "medioPago": "Medio de pago",
+      "noEncontradaTitulo": "No encontramos tu orden",
+      "noEncontradaTexto": "Si pagaste, escríbenos a hola@metodotemple.com con tu correo y lo revisamos.",
+      "pagadoTitulo": "Listo, {{nombre}}. Ya puedes empezar",
+      "pagadoTexto": "Tu pago está confirmado. También te enviamos el acceso a {{correo}}, para que lo tengas siempre a mano.",
+      "pagadoBoton": "Abrir mi guía",
+      "rechazadoTitulo": "El pago no se completó",
+      "rechazadoTexto": "No se hizo ningún cobro. Puedes intentarlo de nuevo con el mismo u otro medio de pago.",
+      "rechazadoBoton": "Intentar de nuevo",
+      "transferenciaTitulo": "Gracias, {{nombre}}. Falta la transferencia",
+      "transferenciaTexto": "Transfiere {{total}} a los datos de abajo e indica tu número de orden en el comentario. Apenas la confirmemos, te llega el acceso a {{correo}}.",
+      "esperaTexto": "Esto toma unos segundos.",
+      "pendienteTitulo": "Tu pago está pendiente",
+      "pendienteTexto": "Apenas la plataforma de pago lo confirme, te llega el acceso por correo.",
+      "imagen": "",
+      "tituloPagina": "Gracias por tu compra",
+      "marca": "Temple",
+      "numeroOrden": "n.º",
+      "comentario": "Comentario"
+    },
+    "acceso": {
+      "tituloInicial": "Abriendo tu guía…",
+      "invalidoTitulo": "Este enlace no es válido",
+      "invalidoTexto": "Revisa el correo de tu compra o escríbenos a hola@metodotemple.com.",
+      "validoTitulo": "Bienvenido, {{nombre}}",
+      "validoTexto": "Aquí encontrarás los contenidos de tu compra.",
+      "tituloPagina": "Tu guía Temple",
+      "compraTitulo": "Tu compra",
+      "descargar": "Descargar",
+      "abrir": "Abrir"
+    },
+    "pagoDemo": {
+      "avisoTitulo": "Modo demostración.",
+      "avisoTexto": "Esta pantalla reemplaza a la pasarela real mientras no esté conectada. No se cobra nada.",
+      "pagarCon": "Pagar con",
+      "orden": "Orden n.º",
+      "aprobado": "Simular pago aprobado",
+      "rechazado": "Simular pago rechazado",
+      "noEncontrada": "No encontramos esta orden.",
+      "incluido": "Incluido",
+      "tituloPagina": "Pago de prueba"
+    }
+  },
+  "entrega": {
+    "principal": []
+  },
+  "correos": {
+    "acceso": {
+      "asunto": "Tu acceso a {{producto}}",
+      "titulo": "Listo, {{nombre}}. Ya puedes empezar",
+      "texto": "Tu pago está confirmado. Con el botón de abajo entras a tu guía desde el celular, cuando quieras. Este enlace es tuyo y no caduca: guarda este correo.\n\nUn consejo para empezar: hazlo hoy mismo, aunque sean 10 minutos. El primer capítulo te enseña a encontrar el músculo y a hacer tu prueba inicial.",
+      "boton": "Abrir mi guía",
+      "pie": "Tu garantía: haz las primeras 4 semanas, llena tu registro y, si no notas ningún cambio, escríbenos dentro de los 30 días y te devolvemos el dinero.\n\n{{soporte}}"
+    },
+    "transferencia": {
+      "asunto": "Datos para tu transferencia · orden n.º {{orden}}",
+      "titulo": "Gracias, {{nombre}}. Falta la transferencia",
+      "texto": "Transfiere {{total}} a la cuenta de abajo y escribe Orden {{orden}} en el comentario. Apenas la confirmemos, te llega el acceso a este correo.\n\n{{banco}}",
+      "boton": "",
+      "pie": "{{soporte}}"
+    },
+    "confirmacion": {
+      "asunto": "Recibimos tu compra · orden n.º {{orden}}",
+      "titulo": "Gracias, {{nombre}}. Tu compra está confirmada",
+      "texto": "Ya estamos preparando tu pedido. Cuando salga, te enviamos el número de seguimiento para que veas por dónde va.",
+      "boton": "",
+      "pie": "{{soporte}}"
+    }
+  }
+}

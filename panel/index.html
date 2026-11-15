@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de ventas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter&family=Lato&family=Montserrat&family=Roboto&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<main class="login" data-view="login" hidden>
+  <form class="login__box" data-login>
+    <h1>Panel de ventas</h1>
+    <div class="field"><label for="l-email">Correo</label><input id="l-email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="l-pass">Contraseña</label><input id="l-pass" type="password" autocomplete="current-password" required></div>
+    <p class="error" data-login-error role="alert"></p>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</main>
+
+<!-- PANEL -->
+<div class="app" data-view="app" hidden>
+  <header class="bar">
+    <strong class="brand">Panel</strong>
+    <div class="seg" role="group" aria-label="Origen de datos"><button type="button" data-mode="real">Datos reales</button><button type="button" data-mode="test">Datos de prueba</button></div>
+    <label class="sel"><span class="vh">Producto</span><select data-product></select></label>
+    <div class="seg" role="group" aria-label="Periodo" data-range>
+      <button type="button" data-days="1">Hoy</button>
+      <button type="button" data-days="7">7 días</button>
+      <button type="button" data-days="30" aria-pressed="true">30 días</button>
+      <button type="button" data-days="0">Todo</button>
+    </div>
+    <span class="who" data-who></span>
+    <button class="link" type="button" data-logout>Salir</button>
+  </header>
+
+  <p class="test-banner" data-test-banner hidden>Estás viendo datos de prueba</p>
+  <nav class="panel-tabs" aria-label="Secciones del panel">
+    <button type="button" data-panel-tab="ventas" aria-selected="true">Ventas</button>
+    <button type="button" data-panel-tab="landings" aria-selected="false">Landings</button>
+    <button type="button" data-panel-tab="configuracion" aria-selected="false">Configuración</button>
+  </nav>
+  <section class="builder" data-builder hidden></section>
+  <section class="builder" data-configuracion hidden></section>
+  <main class="grid">
+    <section class="kpis" aria-label="Resumen">
+      <div class="kpi"><span>Ingresos</span><b data-k="revenue">—</b><small data-k="revenue2"></small></div>
+      <div class="kpi"><span>Ventas pagadas</span><b data-k="orders">—</b><small data-k="ticket"></small></div>
+      <div class="kpi"><span>Conversión</span><b data-k="conv">—</b><small data-k="sessions"></small></div>
+      <div class="kpi"><span>Pendientes</span><b data-k="pending">—</b><small data-k="pending2"></small></div>
+    </section>
+
+    <section class="panel funnel">
+      <h2>Embudo</h2>
+      <ol data-funnel></ol>
+    </section>
+
+    <section class="panel keep">
+      <h2>Supabase activa</h2>
+      <p class="keep__big" data-keep-days>—</p>
+      <p data-keep-text>Cargando…</p>
+      <div class="keep__bar"><i data-keep-bar></i></div>
+      <button class="btn btn--small" type="button" data-keep>Mantener activa ahora</button>
+    </section>
+
+    <section class="panel camp">
+      <h2>Ventas por anuncio</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Fuente</th><th>Campaña</th><th>Anuncio</th><th class="n">Pagadas</th><th class="n">Intentos</th><th class="n">Ingresos</th></tr></thead>
+        <tbody data-campaigns></tbody>
+      </table></div>
+    </section>
+
+    <section class="panel orders">
+      <div class="panel__head">
+        <h2>Órdenes</h2>
+        <div class="seg" role="group" aria-label="Estado" data-status>
+          <button type="button" data-st="" aria-pressed="true">Todas</button>
+          <button type="button" data-st="paid">Pagadas</button>
+          <button type="button" data-st="pending">Pendientes</button>
+          <button type="button" data-st="failed">Fallidas</button>
+        </div>
+        <button class="link" type="button" data-csv>Descargar CSV</button>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>País</th><th class="n">Total</th><th>Pago</th><th>Estado</th><th>Entrega</th><th>Origen</th><th></th></tr></thead>
+        <tbody data-orders></tbody>
+      </table></div>
+      <p class="empty" data-orders-empty hidden>No hay órdenes en este periodo.</p>
+    </section>
+  </main>
+</div>
+
+<dialog class="detail" data-detail><div data-detail-body></div></dialog>
+
+<script type="module" src="panel.js"></script>
+</body>
+</html>

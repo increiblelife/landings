@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantillas de landing</title>
+<style>
+  :root{
+    --bg:#f4f3ef; --paper:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#dedcd5;
+    --block:#ecebe6; --block2:#e2e0d9; --accent:#1f6f54; --accent-soft:#e3efe9; --proof:#fbf1dc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header.top{max-width:1240px;margin:0 auto;padding:32px 16px 8px}
+  h1{font-size:24px;margin:0 0 6px}
+  .lead{color:var(--muted);margin:0 0 14px;max-width:760px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+  .grid{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));align-items:start}
+  .col h2{font-size:17px;margin:0}
+  .col .for{font-size:13px;color:var(--muted);margin:2px 0 4px}
+  .col .src{font-size:12px;color:var(--muted);margin:0 0 10px}
+  .phone{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:10px 10px 0;overflow:hidden;position:relative}
+  .b{border-radius:8px;background:var(--block);margin-bottom:8px;padding:8px 10px;font-size:12px;color:var(--muted)}
+  .b strong{display:block;color:var(--ink);font-size:13px;font-weight:600}
+  .b code{font-size:11px;color:var(--muted);float:right}
+  .b.buy{background:var(--paper);border:1.5px solid var(--ink)}
+  .b.proof{background:var(--proof)}
+  .b.close{background:var(--block2)}
+  .b.thin{padding:5px 10px}
+  .sk{display:flex;gap:4px;margin-top:6px}
+  .sk i{display:block;background:var(--block2);border-radius:4px;flex:1;height:10px}
+  .img{height:130px;background:repeating-linear-gradient(45deg,var(--block2) 0 8px,var(--block) 8px 16px);border-radius:6px;margin-top:6px}
+  .thumbs{display:flex;gap:4px;margin-top:4px}.thumbs i{flex:1;height:22px;background:var(--block2);border-radius:4px}
+  .price{display:flex;align-items:baseline;gap:8px;margin-top:6px;color:var(--ink)}
+  .price b{font-size:15px}.price s{color:var(--muted)}
+  .tag{font-size:11px;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:4px}
+  .btn{display:block;margin-top:8px;background:var(--accent);color:#fff;text-align:center;border-radius:8px;padding:8px;font-size:13px;font-weight:600}
+  .tiers{display:grid;gap:4px;margin-top:6px}
+  .tier{border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:flex;justify-content:space-between;color:var(--ink)}
+  .tier.on{border-color:var(--accent);background:var(--accent-soft)}
+  .trust{margin-top:6px;display:grid;gap:2px}
+  .trust div::before{content:"✓ ";color:var(--accent)}
+  .sticky{position:sticky;bottom:0;margin:0 -10px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:12px}
+  .sticky span{background:var(--accent);padding:4px 10px;border-radius:6px;font-weight:600}
+  .note{font-size:12px;color:var(--muted);margin-top:10px}
+  footer{max-width:1240px;margin:0 auto;padding:8px 16px 40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Plantillas de landing (wireframes)</h1>
+  <p class="lead">Cuatro órdenes de secciones sacados de 8 fichas de producto que venden. Vista móvil. El bloque con borde negro es la caja de compra; lo amarillo es prueba social y solo aparece con datos reales.</p>
+  <div class="legend">
+    <span><i class="sw" style="background:#fff;border-color:#1d1d1b"></i>Caja de compra</span>
+    <span><i class="sw" style="background:var(--block)"></i>Convencer</span>
+    <span><i class="sw" style="background:var(--proof)"></i>Prueba (solo si es real)</span>
+    <span><i class="sw" style="background:var(--block2)"></i>Cierre</span>
+  </div>
+</header>
+
+<main class="grid" id="grid"></main>
+<footer>Detalle de cada sección y de dónde sale: <code>plantillas/BIBLIOTECA.md</code></footer>
+
+<script>
+const S = {
+  S01:['Barra de anuncio','Envío gratis sobre $X · garantía','thin'],
+  S02:['Cabecera mínima','Logo + botón comprar','thin'],
+  S20:['Íconos de beneficio','4–5 beneficios cortos'],
+  S21:['El problema','El dolor del cliente, con un dato real'],
+  S22:['Cómo funciona','3–4 pasos con imagen'],
+  S23:['Razones numeradas','"7 razones para…"'],
+  S24:['Comparación','Nosotros vs. lo habitual (✓ / ✗)'],
+  S25:['¿Por qué X? / ¿Para quién es?','Lista de 5–6 ✓'],
+  S26:['Formas de usarlo','3 casos con foto'],
+  S27:['Historia del creador','Por qué existe, foto real'],
+  S28:['Qué incluye','Ficha técnica · en digital: índice/módulos'],
+  S30:['Prensa / "visto en"','Logos reales','proof'],
+  S31:['Reseñas','Estrellas + tarjetas con foto','proof'],
+  S32:['Contador de clientes','"X clientes felices"','proof'],
+  S40:['Bloque de garantía','Garantía + 3 fichas','close'],
+  S41:['Preguntas frecuentes','6–12, objeciones primero','close'],
+  S42:['Llamado final','Foto + precio + botón','close'],
+  S44:['Pie','Contacto · políticas · retracto · pagos','close thin'],
+};
+const buy = ({tiers, bonus, digital}) => `
+  <div class="b buy"><code>S10 S11${tiers?' S12':''}${bonus?' S13':''} S14 S15</code><strong>Galería + caja de compra</strong>
+    <div class="img"></div><div class="thumbs"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="sk"><i style="flex:3;height:12px;background:#d3d1c9"></i></div>
+    <div style="margin-top:4px">★★★★★ <span>(si hay reseñas)</span></div>
+    <div class="price"><b>$19.990</b><s>$29.990</s><span class="tag">-33%</span></div>
+    ${tiers?`<div class="tiers"><div class="tier"><span>1 unidad</span><span>$19.990</span></div><div class="tier on"><span>2 unidades · Más popular</span><span>$34.990</span></div><div class="tier"><span>3 unidades · Mejor valor</span><span>$47.990</span></div></div>`:''}
+    ${bonus?`<div style="margin-top:6px;color:var(--ink)">+ Regalo: ${digital?'bono 1':'accesorio'} <s style="color:var(--muted)">valor $9.990</s></div>`:''}
+    <span class="btn">${digital?'Comprar y recibir ahora':'Agregar al carrito'}</span>
+    <div class="trust"><div>${digital?'Acceso inmediato en tu correo':'Sale el martes 12 · envío gratis'}</div><div>Garantía de 30 días</div><div>Pago seguro · Flow · Mercado Pago · Stripe</div></div>
+  </div>`;
+const T = [
+  {n:'P1 · Uniproducto', f:'Objeto con una idea simple y un solo modelo', src:'Lasso Clock', b:{}, s:['S21','S22','S20','S28','S30','S31','S41','S42','S44']},
+  {n:'P2 · Packs y oferta', f:'Se compra de a varios, regalo o consumible', src:'BlendJet · SNOOZ · TRUFF · Drop', b:{tiers:1,bonus:1}, s:['S20','S23','S24','S27','S31','S40','S41','S42','S44']},
+  {n:'P3 · Dolor → alivio', f:'Comodidad, bienestar, alivia una molestia', src:'Pillow Slides · The Comfy', b:{}, s:['S21','S25','S26','S31','S32','S40','S41','S42','S44']},
+  {n:'P4 · Infoproducto', f:'Guía, curso, ebook — sin envío', src:'Drop · Lasso · SNOOZ · BlendJet', b:{bonus:1,digital:1}, s:['S21','S22','S28','S25','S27','S31','S40','S41','S42','S44'], note:'Primer uso: la guía. Cómo funciona = compras → te llega el correo → lo lees donde quieras.'},
+];
+document.getElementById('grid').innerHTML = T.map(t=>`
+  <section class="col"><h2>${t.n}</h2><p class="for">${t.f}</p><p class="src">Basada en ${t.src}</p>
+    <div class="phone">
+      ${['S01','S02'].map(k=>blk(k)).join('')}
+      ${buy(t.b)}
+      ${t.s.map(k=>blk(k)).join('')}
+      <div class="sticky"><b>$19.990</b><span>Comprar</span></div>
+    </div>
+    ${t.note?`<p class="note">${t.note}</p>`:''}
+  </section>`).join('');
+function blk(k){const [t,d,c='']=S[k];return `<div class="b ${c}"><code>${k}</code><strong>${t}</strong>${d}</div>`}
+</script>
+</body>
+</html>

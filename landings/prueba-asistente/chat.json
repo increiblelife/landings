@@ -1,0 +1,18 @@
+[
+  {
+    "rol": "usuario",
+    "texto": "Agrega una pregunta frecuente sobre si sirve para un balcón que da al sur, con poca luz directa."
+  },
+  {
+    "rol": "ia",
+    "texto": "Cambios: secciones. Revisión: 100/100."
+  },
+  {
+    "rol": "usuario",
+    "texto": "Cambia el texto del bot�n de la portada para que sea m�s concreto."
+  },
+  {
+    "rol": "ia",
+    "texto": "Se cambió el botón de la portada a «Comprar guía de huerta» para precisar qué se compra."
+  }
+]

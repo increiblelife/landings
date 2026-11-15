@@ -1,0 +1,445 @@
+{
+  "plantilla": "p4-infoproducto",
+  "slug": "mi-producto",
+  "nombre": "Nombre del producto",
+  "nombreLegal": "Nombre del producto",
+  "marca": "Mi marca",
+  "marcaLogo": "MI MARCA",
+  "tipo": "digital",
+  "meta": {
+    "title": "Nombre del producto",
+    "description": "Descripción breve del producto.",
+    "themeColor": "#0F2C32",
+    "og": {}
+  },
+  "colores": {
+    "primary": "#0F2C32",
+    "accent": "#D4874A"
+  },
+  "fuentes": [],
+  "precios": {
+    "CLP": {
+      "price": 9900,
+      "compare_at": 12900
+    },
+    "USD": {
+      "price": 1200,
+      "compare_at": 1500
+    }
+  },
+  "bonos": [
+    {
+      "id": "guia-extra",
+      "nombre": "Guía complementaria",
+      "descripcion": "Una guía para profundizar.",
+      "imagen": "",
+      "tipo": "incluido",
+      "activo": true,
+      "valor": {
+        "CLP": 5000,
+        "USD": 500
+      },
+      "entrega": []
+    },
+    {
+      "id": "taller",
+      "nombre": "Taller adicional",
+      "descripcion": "Un taller complementario.",
+      "imagen": "",
+      "tipo": "adicional",
+      "activo": false,
+      "valor": {
+        "CLP": 10000,
+        "USD": 1000
+      },
+      "precio": {
+        "CLP": 7000,
+        "USD": 700
+      },
+      "precioAnterior": {
+        "CLP": 9000,
+        "USD": 900
+      },
+      "entrega": []
+    }
+  ],
+  "pasarelas": {
+    "CL": [
+      "mercadopago"
+    ],
+    "internacional": [
+      "stripe"
+    ]
+  },
+  "vendedor": {
+    "nombre": "Nombre o razón social",
+    "rut": "RUT",
+    "domicilio": "Dirección, comuna, región",
+    "correo": "hola@ejemplo.cl",
+    "privacidad": "privacidad@ejemplo.cl",
+    "fecha": "2026-01-01",
+    "anio": "2026",
+    "garantia": "hola@ejemplo.cl"
+  },
+  "imagenes": [],
+  "videos": [],
+  "secciones": [
+    {
+      "tipo": "masthead",
+      "activa": true,
+      "texto": "Escribe aquí el anuncio",
+      "boton": "Comprar",
+      "navPasos": "Cómo funciona",
+      "navContenido": "Contenido",
+      "navFaq": "Preguntas"
+    },
+    {
+      "tipo": "hero",
+      "activa": true,
+      "titulo": "Escribe aquí el título",
+      "bajada": "Describe el beneficio principal.",
+      "imagen": "",
+      "alt": "",
+      "boton": "Comprar ahora",
+      "beneficios": [
+        "Escribe aquí un beneficio"
+      ]
+    },
+    {
+      "tipo": "pains",
+      "activa": true,
+      "titulo": "El problema que resuelves",
+      "bajada": "Escribe aquí una introducción breve.",
+      "items": [
+        {
+          "titulo": "Situación",
+          "texto": "Describe el problema.",
+          "imagen": "",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "tipo": "pasos",
+      "activa": true,
+      "titulo": "Cómo funciona",
+      "bajada": "Resume el proceso.",
+      "items": [
+        {
+          "titulo": "Paso uno",
+          "texto": "Explica qué hace la persona.",
+          "imagen": "",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "tipo": "bloque-propio",
+      "activa": true,
+      "titulo": "Bloque interactivo",
+      "bajada": "Explica cómo usarlo.",
+      "valorInicial": 5,
+      "min": 0,
+      "max": 10,
+      "textoInicial": "Escribe aquí la indicación inicial",
+      "etiqueta": "Nivel"
+    },
+    {
+      "tipo": "fases-rutas",
+      "activa": true,
+      "titulo": "Etapas del método",
+      "bajada": "Resume el recorrido.",
+      "fases": [
+        {
+          "titulo": "Etapa uno",
+          "etiqueta": "Nombre",
+          "texto": "Describe la etapa."
+        }
+      ],
+      "tituloRutas": "Elige una ruta",
+      "rutas": [
+        {
+          "titulo": "Ruta A",
+          "texto": "Describe esta ruta."
+        }
+      ]
+    },
+    {
+      "tipo": "galeria",
+      "activa": true,
+      "titulo": "Mira el producto",
+      "items": [
+        {
+          "titulo": "Imagen uno",
+          "texto": "Escribe aquí una descripción.",
+          "imagen": "",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "tipo": "capitulos",
+      "activa": true,
+      "titulo": "Qué incluye",
+      "bajada": "Presenta el contenido.",
+      "items": [
+        {
+          "titulo": "Capítulo uno",
+          "texto": "Describe el capítulo."
+        }
+      ]
+    },
+    {
+      "tipo": "para-quien",
+      "activa": true,
+      "titulo": "¿Es para ti?",
+      "si": [
+        {
+          "texto": "Escribe aquí para quién sí es."
+        }
+      ],
+      "no": [
+        {
+          "texto": "Escribe aquí para quién no es."
+        }
+      ],
+      "tituloNo": "No es para ti si…"
+    },
+    {
+      "tipo": "oferta",
+      "activa": true,
+      "titulo": "Tu compra incluye",
+      "bajada": "Explica la oferta.",
+      "items": [
+        {
+          "titulo": "Producto principal",
+          "texto": "Describe qué incluye.",
+          "imagen": "",
+          "alt": ""
+        }
+      ],
+      "totalLabel": "Valor total",
+      "hoyLabel": "Hoy"
+    },
+    {
+      "tipo": "autor",
+      "activa": true,
+      "titulo": "Quién lo creó",
+      "texto": [
+        "Escribe aquí la historia del autor."
+      ],
+      "firma": "Nombre del autor",
+      "imagen": "",
+      "alt": ""
+    },
+    {
+      "tipo": "garantia",
+      "activa": true,
+      "titulo": "Garantía",
+      "dias": 30,
+      "texto": "Explica las condiciones de la garantía."
+    },
+    {
+      "tipo": "faq",
+      "activa": true,
+      "titulo": "Preguntas frecuentes",
+      "preguntas": [
+        {
+          "pregunta": "Escribe aquí una pregunta",
+          "respuesta": "Escribe aquí la respuesta."
+        }
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "activa": true,
+      "titulo": "Empieza hoy",
+      "bajada": "Escribe aquí una invitación final.",
+      "boton": "Comprar ahora"
+    },
+    {
+      "tipo": "footer",
+      "activa": true,
+      "columnas": [
+        {
+          "titulo": "Ayuda",
+          "items": [
+            {
+              "texto": "Contacto",
+              "url": "mailto:hola@ejemplo.cl"
+            }
+          ]
+        }
+      ],
+      "autor": ""
+    },
+    {
+      "tipo": "barra-fija",
+      "activa": true,
+      "titulo": "Nombre del producto",
+      "boton": "Comprar"
+    },
+    {
+      "tipo": "checkout",
+      "activa": true,
+      "titulo": "Tus datos para el acceso",
+      "terminos": "Al continuar aceptas los términos y condiciones.",
+      "boton": "Ir a pagar",
+      "legalGarantia": "Garantía de {dias} días según sus"
+    },
+    {
+      "tipo": "video",
+      "activa": false,
+      "titulo": "",
+      "bajada": "",
+      "medio": "",
+      "texto": "",
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "texto-imagen",
+      "activa": false,
+      "titulo": "",
+      "texto": "",
+      "vinetas": [],
+      "medio": "",
+      "boton": "",
+      "accion": "comprar",
+      "url": "",
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "comparacion",
+      "activa": false,
+      "titulo": "",
+      "columnaA": {
+        "titulo": "",
+        "items": []
+      },
+      "columnaB": {
+        "titulo": "",
+        "items": []
+      },
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "tabla",
+      "activa": false,
+      "titulo": "",
+      "encabezados": [],
+      "filas": [],
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "llamada",
+      "activa": false,
+      "titulo": "",
+      "texto": "",
+      "boton": "",
+      "accion": "comprar",
+      "url": "",
+      "medio": "",
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "testimonios",
+      "activa": false,
+      "titulo": "",
+      "items": [],
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "imagen-completa",
+      "activa": false,
+      "medio": "",
+      "leyenda": "",
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    }
+  ],
+  "textos": {
+    "ahorras": "Ahorras",
+    "bonoSingular": "+ Bono incluido:",
+    "bonoPlural": "+ Bonos incluidos:",
+    "valor": "valor",
+    "pagoCLP": "Pago seguro con Mercado Pago o transferencia",
+    "pagoUSD": "Pago seguro con tarjeta internacional o transferencia",
+    "monedaCLP": "¿Estás fuera de Chile? Ver precio en dólares",
+    "monedaUSD": "¿Estás en Chile? Ver precio en pesos",
+    "gratis": "Gratis",
+    "agregalo": "Agrégalo por",
+    "incluido": "Incluido",
+    "total": "Total",
+    "pais": "País",
+    "nombre": "Nombre y apellido",
+    "correo": "Correo",
+    "telefono": "Teléfono",
+    "rut": "RUT",
+    "opcional": "(opcional)",
+    "cerrar": "Cerrar",
+    "conectorLegal": "y la",
+    "garantiaLegal": "Garantía de {dias} días según sus",
+    "errorNombre": "Escribe tu nombre.",
+    "errorCorreo": "Revisa tu correo: ahí te llega el acceso.",
+    "errorPago": "Elige un medio de pago.",
+    "cargando": "Preparando tu pago…",
+    "errorCarga": "No pudimos cargar los medios de pago. Revisa tu conexión.",
+    "errorOrden": "No pudimos crear tu orden",
+    "agregar": "Agregar",
+    "por": "por"
+  },
+  "entrega": {
+    "principal": []
+  },
+  "correos": {
+    "acceso": {
+      "asunto": "Tu acceso a {{producto}}",
+      "titulo": "Listo, {{nombre}}. Ya puedes empezar",
+      "texto": "Tu pago está confirmado. Con el botón de abajo entras a tu guía desde el celular, cuando quieras. Este enlace es tuyo y no caduca: guarda este correo.\n\nUn consejo para empezar: hazlo hoy mismo, aunque sean 10 minutos. El primer capítulo te enseña a encontrar el músculo y a hacer tu prueba inicial.",
+      "boton": "Abrir mi guía",
+      "pie": "Tu garantía: haz las primeras 4 semanas, llena tu registro y, si no notas ningún cambio, escríbenos dentro de los 30 días y te devolvemos el dinero.\n\n{{soporte}}"
+    },
+    "transferencia": {
+      "asunto": "Datos para tu transferencia · orden n.º {{orden}}",
+      "titulo": "Gracias, {{nombre}}. Falta la transferencia",
+      "texto": "Transfiere {{total}} a la cuenta de abajo y escribe Orden {{orden}} en el comentario. Apenas la confirmemos, te llega el acceso a este correo.\n\n{{banco}}",
+      "boton": "",
+      "pie": "{{soporte}}"
+    },
+    "confirmacion": {
+      "asunto": "Recibimos tu compra · orden n.º {{orden}}",
+      "titulo": "Gracias, {{nombre}}. Tu compra está confirmada",
+      "texto": "Ya estamos preparando tu pedido. Cuando salga, te enviamos el número de seguimiento para que veas por dónde va.",
+      "boton": "",
+      "pie": "{{soporte}}"
+    }
+  },
+  "paginas": {
+    "acceso": {
+      "compraTitulo": "Tu compra",
+      "descargar": "Descargar",
+      "abrir": "Abrir",
+      "validoTexto": "Aquí encontrarás los contenidos de tu compra."
+    }
+  }
+}

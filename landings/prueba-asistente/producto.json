@@ -1,0 +1,247 @@
+{
+  "plantilla": "p4-infoproducto",
+  "slug": "prueba-asistente",
+  "nombre": "Huerta en balcón",
+  "nombreLegal": "Huerta en balcón",
+  "marca": "Balcón Verde",
+  "marcaLogo": "BALCÓN VERDE",
+  "tipo": "digital",
+  "meta": {
+    "title": "Huerta en balcón | Balcón Verde",
+    "description": "Guía digital para cultivar verduras y hierbas en un balcón de departamento, con calendario de siembra para Chile central.",
+    "themeColor": "#0F2C32",
+    "og": {}
+  },
+  "colores": {
+    "primary": "#0F2C32",
+    "accent": "#D4874A",
+    "bg2": "#9CC3A6",
+    "text": "#EDE7DC",
+    "muted": "#A3B6B8",
+    "secondary": "#14363D"
+  },
+  "fuentes": [
+    "Bricolage Grotesque"
+  ],
+  "precios": {
+    "CLP": {
+      "price": 14990,
+      "compare_at": 19990
+    },
+    "USD": {
+      "price": 1700,
+      "compare_at": 2200
+    }
+  },
+  "bonos": [
+    {
+      "id": "bono-1",
+      "nombre": "Plantilla de riego imprimible",
+      "descripcion": "",
+      "imagen": "",
+      "tipo": "incluido",
+      "activo": true,
+      "valor": {
+        "CLP": 4990,
+        "USD": 500
+      },
+      "entrega": "",
+      "precio": {
+        "CLP": 0,
+        "USD": 0
+      }
+    }
+  ],
+  "pasarelas": {},
+  "vendedor": {},
+  "imagenes": [],
+  "videos": [],
+  "secciones": [
+    {
+      "tipo": "masthead",
+      "activa": true,
+      "texto": "Guía digital para tu balcón",
+      "marca": "Balcón Verde",
+      "boton": "Ver la guía",
+      "navPasos": "Cómo funciona",
+      "navContenido": "Contenido",
+      "navFaq": "Preguntas"
+    },
+    {
+      "tipo": "hero",
+      "activa": true,
+      "titulo": "Tu huerta en el balcón",
+      "bajada": "Una guía digital para cultivar verduras y hierbas en tu balcón, aunque nunca hayas sembrado. Incluye un calendario para Chile central.",
+      "boton": "Comprar guía de huerta",
+      "notaPrecio": "Guía digital",
+      "beneficios": [
+        "8 capítulos para leer en tu celular",
+        "Calendario de siembra mes a mes",
+        "Plan para las primeras 6 semanas"
+      ],
+      "bonosLabel": "Incluye",
+      "bonosTexto": "Plantilla de riego imprimible",
+      "imagen": "img/gen/e00a987a-6c95-4779-b274-b1a292ec2d02.jpg",
+      "alt": "Huerta en un balcón"
+    },
+    {
+      "tipo": "pains",
+      "activa": true,
+      "titulo": "Empezar también trae dudas",
+      "bajada": "La guía reúne indicaciones para comenzar en un balcón de departamento, sin necesitar experiencia previa.",
+      "items": [
+        {
+          "titulo": "¿Qué siembro este mes?",
+          "texto": "El calendario de siembra está pensado para Chile central y ordena la información mes a mes."
+        },
+        {
+          "titulo": "¿Cuánto tengo que regar?",
+          "texto": "La guía aborda el riego y viene con una plantilla imprimible para acompañarte."
+        },
+        {
+          "titulo": "Tengo poco espacio",
+          "texto": "Está dirigida a personas que viven en departamento y tienen un balcón de entre 2 y 6 m²."
+        }
+      ]
+    },
+    {
+      "tipo": "pasos",
+      "activa": true,
+      "titulo": "Cómo usar la guía",
+      "bajada": "Ábrela en tu celular y consulta el contenido según la etapa en que estés.",
+      "items": [
+        {
+          "titulo": "Revisa el calendario",
+          "texto": "Consulta qué sembrar en cada mes en Chile central y revisa las fichas de los cultivos."
+        },
+        {
+          "titulo": "Prepara tus compras",
+          "texto": "Usa la lista con precios aproximados para orientarte antes de comprar lo necesario."
+        },
+        {
+          "titulo": "Sigue el plan inicial",
+          "texto": "La guía incluye un plan para las primeras 6 semanas y una plantilla de riego imprimible."
+        }
+      ]
+    },
+    {
+      "tipo": "capitulos",
+      "activa": true,
+      "titulo": "Lo que encontrarás en la guía",
+      "bajada": "Son 8 capítulos en formato web, acompañados de material para consultar mientras preparas tu huerta.",
+      "items": [
+        {
+          "titulo": "Calendario de siembra",
+          "texto": "Una referencia mes a mes para saber qué sembrar en Chile central."
+        },
+        {
+          "titulo": "Fichas de 20 cultivos",
+          "texto": "Información sobre verduras y hierbas para consultar desde el celular."
+        },
+        {
+          "titulo": "Lista de compras",
+          "texto": "Una lista con precios aproximados para preparar tus compras."
+        },
+        {
+          "titulo": "Plan de 6 semanas",
+          "texto": "Un plan para orientarte durante tus primeras semanas de cultivo."
+        }
+      ]
+    },
+    {
+      "tipo": "para-quien",
+      "activa": true,
+      "titulo": "¿Es para ti?",
+      "si": [
+        {
+          "texto": "Vives en un departamento en Santiago y tienes un balcón de 2 a 6 m²."
+        },
+        {
+          "texto": "Quieres cultivar verduras o hierbas y estás empezando sin experiencia."
+        }
+      ],
+      "no": [
+        {
+          "texto": "Buscas una guía impresa: el contenido principal es una guía web para el celular."
+        },
+        {
+          "texto": "Buscas un calendario de siembra específico para una zona distinta de Chile central."
+        }
+      ]
+    },
+    {
+      "tipo": "oferta",
+      "activa": true,
+      "titulo": "Tu compra incluye",
+      "bajada": "La guía web y una plantilla imprimible para acompañar tu huerta.",
+      "items": [
+        {
+          "titulo": "Huerta en balcón",
+          "texto": "8 capítulos, calendario de siembra, fichas de 20 cultivos, lista de compras y plan de 6 semanas.",
+          "visual": "app"
+        },
+        {
+          "titulo": "Plantilla de riego imprimible",
+          "texto": "Una plantilla de riego imprimible incluida con la guía."
+        }
+      ],
+      "boton": "Comprar la guía"
+    },
+    {
+      "tipo": "autor",
+      "activa": true,
+      "titulo": "Sobre la autora",
+      "texto": "Camila, de Balcón Verde, es la autora de Huerta en balcón.",
+      "firma": "Camila, de Balcón Verde"
+    },
+    {
+      "tipo": "faq",
+      "activa": true,
+      "titulo": "Preguntas frecuentes",
+      "preguntas": [
+        {
+          "pregunta": "¿Necesito experiencia para usar la guía?",
+          "respuesta": "No. Está dirigida a personas que quieren comenzar a cultivar y no tienen experiencia previa."
+        },
+        {
+          "pregunta": "¿Necesito tener patio?",
+          "respuesta": "La guía está pensada para balcones de departamento de entre 2 y 6 m²."
+        },
+        {
+          "pregunta": "¿Sirve para un balcón que da al sur y recibe poca luz directa?",
+          "respuesta": "La guía está pensada para balcones, pero no se ha confirmado si sus cultivos son adecuados para un balcón con poca luz directa. Revisa las necesidades de luz de cada cultivo antes de sembrar."
+        },
+        {
+          "pregunta": "¿En qué zona sirve el calendario?",
+          "respuesta": "El calendario de siembra está preparado para Chile central."
+        },
+        {
+          "pregunta": "¿En qué formato viene?",
+          "respuesta": "Es una guía web para consultar desde el celular. La plantilla de riego es imprimible."
+        },
+        {
+          "pregunta": "¿Qué incluye la lista de compras?",
+          "respuesta": "Incluye precios aproximados para orientar tus compras; los precios pueden variar."
+        }
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "activa": true,
+      "titulo": "Empieza tu huerta en el balcón",
+      "bajada": "Ten a mano el calendario de siembra, las fichas de cultivo y el plan para tus primeras 6 semanas.",
+      "boton": "Comprar la guía",
+      "notaPrecio": "Guía digital"
+    },
+    {
+      "tipo": "barra-fija",
+      "activa": true,
+      "titulo": "Huerta en balcón",
+      "boton": "Comprar la guía"
+    }
+  ],
+  "url": "",
+  "garantia": {
+    "dias": 0
+  }
+}

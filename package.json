@@ -1,0 +1,20 @@
+{
+  "name": "landings",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=.env.local server/dev.mjs",
+    "construir": "node scripts/construir-landing.mjs",
+    "nueva-landing": "node scripts/nueva-landing.mjs",
+    "crear-admin": "node --env-file=.env.local scripts/crear-admin.mjs",
+    "ventas": "node --env-file=.env.local scripts/ultimas-ventas.mjs",
+    "check": "node --env-file=.env.local scripts/check-supabase.mjs",
+    "migrate": "node --env-file=.env.local scripts/migrate.mjs",
+    "demo:cargar": "node --env-file=.env.local scripts/datos-prueba.mjs cargar",
+    "demo:borrar": "node --env-file=.env.local scripts/datos-prueba.mjs borrar"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "pg": "^8.13.0"
+  }
+}

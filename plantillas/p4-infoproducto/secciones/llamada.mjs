@@ -1,0 +1,2 @@
+import { medio, parrafos, boton, encabezado } from './_nuevas.mjs';
+export default d => `<section class="section nueva dark nueva--llamada"><div class="wrap"><div class="llamada-contenido${d.medio ? ' llamada-con-medio' : ''}">${d.medio ? `<div class="llamada-fondo">${medio(d.medio)}</div>` : ''}<div class="llamada-texto">${encabezado(d)}<div class="nueva__copy">${parrafos(d.texto)}${boton(d)}</div></div></div></div></section>\n`;

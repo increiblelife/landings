@@ -1,0 +1,3 @@
+# Git guarda cada archivo tal cual está, sin cambiar saltos de línea.
+# Así la landing generada sigue siendo idéntica byte a byte (scripts/comparar-landing.mjs).
+* -text

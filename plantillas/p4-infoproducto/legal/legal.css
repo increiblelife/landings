@@ -1,0 +1,26 @@
+:root { --bg: #bcc3c8; --paper: #eef0f1; --ink: #15181b; --muted: #353d44; --accent: #1d2a3f; --accent-ink: #e4e6e6; --straw: #dccca6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Bricolage Grotesque", system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.top { background: var(--accent); color: var(--accent-ink); }
+.top .in { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.top a { color: var(--accent-ink); text-decoration: none; font-weight: 600; font-size: 1.25rem; letter-spacing: -0.03em; display: inline-flex; gap: 8px; align-items: center; }
+.top nav { display: flex; gap: 18px; font-size: .9375rem; flex-wrap: wrap; }
+.top nav a { font-size: .9375rem; font-weight: 400; letter-spacing: 0; text-decoration: underline; }
+.top nav a[aria-current] { text-decoration: none; font-weight: 600; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 16px 80px; }
+h1 { font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.5rem); letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 8px; }
+.date { color: var(--muted); margin: 0 0 28px; font-size: .9375rem; }
+.lead { font-size: 1.125rem; margin: 0 0 32px; }
+h2 { font-size: 1.3125rem; letter-spacing: -0.02em; line-height: 1.25; margin: 40px 0 10px; }
+h3 { font-size: 1.0625rem; margin: 22px 0 6px; }
+p, li { margin: 0 0 12px; }
+ul, ol { padding-left: 1.3em; margin: 0 0 12px; }
+.box { background: #fff; padding: 18px 20px; margin: 16px 0; }
+.box--warn { background: var(--straw); }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: .9375rem; background: #fff; }
+th, td { text-align: left; padding: 10px 12px; vertical-align: top; border-bottom: 1px solid #d5dadd; }
+th { font-weight: 600; }
+mark { background: #f6d58a; color: var(--ink); padding: 0 4px; }
+footer { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; color: var(--muted); font-size: .9375rem; }

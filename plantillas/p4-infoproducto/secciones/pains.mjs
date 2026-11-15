@@ -1,0 +1,2 @@
+import {inline,img,escapeHtml} from './_helpers.mjs';
+export default d=>`<section class="section light" aria-labelledby="problema"><div class="wrap"><h2 id="problema" class="vh">${inline(d.titulo||'El problema')}</h2><ul class="pains">${d.items.map((x,i)=>`<li class="rise"${x.delay?` style="--d:${escapeHtml(x.delay)}"`:''}>${img(x.imagen,x.alt)}<p>${inline(x.texto||x.titulo||'')}</p></li>`).join('')}</ul><p class="problem__foot rise" style="--d:${escapeHtml(d.pieDelay||'100ms')}">${inline(d.bajada||'')}</p></div></section>\n`;

@@ -1,0 +1,2 @@
+import { inline, medio, envolver } from './_nuevas.mjs';
+export default d => envolver(d, `<div class="nueva__testimonios">${(d.items||[]).map(t => `<figure class="nueva__tarjeta"><blockquote>${inline(t.texto)}</blockquote><figcaption>${t.medio ? `<div class="nueva__avatar">${medio(t.medio,t.nombre)}</div>` : ''}<div><strong>${inline(t.nombre)}</strong>${t.detalle ? `<span>${inline(t.detalle)}</span>` : ''}${t.fecha ? `<span>${inline(t.fecha)}</span>` : ''}</div></figcaption></figure>`).join('')}</div>`, 'nueva--testimonios');

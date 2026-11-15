@@ -1,0 +1,59 @@
+{
+  "slug": "prueba-asistente",
+  "nombre": "Huerta en balcón",
+  "plantilla": "p4-infoproducto",
+  "queEs": "Guía digital paso a paso para cultivar verduras y hierbas en un balcón de departamento, con calendario de siembra para Chile central.",
+  "paraQuien": "Personas que viven en departamento en Santiago, sin experiencia, con un balcón de 2 a 6 m².",
+  "problema": "Compran plantas que se mueren, no saben qué sembrar en cada mes ni cuánto regar, y creen que sin patio no se puede.",
+  "comoFunciona": "Guía web para el celular: 8 capítulos, calendario mes a mes, fichas de 20 cultivos, lista de compras con precios aproximados y plan de las primeras 6 semanas.",
+  "precios": {
+    "CLP": {
+      "price": 14990,
+      "compare_at": 19990
+    },
+    "USD": {
+      "price": 1700,
+      "compare_at": 2200
+    }
+  },
+  "bonos": [
+    {
+      "id": "bono-1",
+      "nombre": "Plantilla de riego imprimible",
+      "descripcion": "",
+      "imagen": "",
+      "tipo": "incluido",
+      "activo": true,
+      "valor": {
+        "CLP": 4990,
+        "USD": 500
+      },
+      "entrega": "",
+      "precio": {
+        "CLP": 0,
+        "USD": 0
+      }
+    }
+  ],
+  "autor": "Camila, de Balcón Verde",
+  "tono": "cercano",
+  "pais": "Chile",
+  "colores": {
+    "primary": "#0F2C32",
+    "accent": "#D4874A",
+    "bg2": "#9CC3A6",
+    "text": "#EDE7DC",
+    "muted": "#A3B6B8",
+    "secondary": "#14363D"
+  },
+  "fuentes": [
+    "Bricolage Grotesque"
+  ],
+  "url": "",
+  "imagenes": [
+    "img/gen/hero-1794363747065.png"
+  ],
+  "garantia": {
+    "dias": 0
+  }
+}

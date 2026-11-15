@@ -1,0 +1,814 @@
+{
+  "plantilla": "p4-infoproducto",
+  "slug": "zz-tipos",
+  "nombre": "Método Temple · 12 semanas",
+  "tipo": "digital",
+  "meta": {
+    "title": "Método Temple · 12 semanas",
+    "description": "Entrenamiento guiado de 12 semanas para durar más y tener una erección más firme. Unos 10 minutos al día, en privado, desde tu celular.",
+    "themeColor": "#0F2C32",
+    "og": {}
+  },
+  "colores": {
+    "primary": "#0F2C32",
+    "accent": "#D4874A"
+  },
+  "fuentes": [
+    "Barlow Condensed:wght@600;800",
+    "DM Sans:opsz,wght@9..40,400;9..40,500;9..40,700"
+  ],
+  "precios": {
+    "CLP": {
+      "price": 24990,
+      "compare_at": 34990
+    },
+    "USD": {
+      "price": 2700,
+      "compare_at": 3700
+    }
+  },
+  "bonos": [
+    {
+      "id": "audios",
+      "nombre": "Audios guiados",
+      "descripcion": "Las series en audio, para entrenar con los ojos cerrados y sin mirar la pantalla.",
+      "imagen": "img/app/bono-audios.svg",
+      "tipo": "incluido",
+      "activo": true,
+      "valor": {
+        "CLP": 9990,
+        "USD": 1100
+      },
+      "entrega": ""
+    },
+    {
+      "id": "pareja",
+      "nombre": "Temple para dos",
+      "descripcion": "Una guía para tu pareja: qué estás entrenando, cómo acompañarte y qué gana ella o él.",
+      "imagen": "img/app/bono-pareja.jpg",
+      "tipo": "adicional",
+      "activo": true,
+      "valor": {
+        "CLP": 7990,
+        "USD": 900
+      },
+      "precio": {
+        "CLP": 7990,
+        "USD": 900
+      },
+      "entrega": ""
+    },
+    {
+      "id": "registro",
+      "nombre": "Registro imprimible",
+      "descripcion": "Las 12 semanas en papel, para anotar a mano y tenerlo a la vista.",
+      "imagen": "img/app/bono-registro.jpg",
+      "tipo": "adicional",
+      "activo": true,
+      "valor": {
+        "CLP": 4990,
+        "USD": 500
+      },
+      "precio": {
+        "CLP": 4990,
+        "USD": 500
+      },
+      "entrega": ""
+    }
+  ],
+  "garantia": {
+    "dias": 30,
+    "texto": "Haz las primeras 4 semanas y llena tu registro. Si no notas ningún cambio, escríbenos dentro de los 30 días y te devolvemos el dinero."
+  },
+  "pasarelas": {
+    "CL": [
+      "mercadopago",
+      "transfer"
+    ],
+    "internacional": [
+      "stripe",
+      "transfer"
+    ]
+  },
+  "vendedor": {
+    "nombre": "[nombre completo o razón social]",
+    "rut": "[RUT]",
+    "domicilio": "[dirección, comuna, región]",
+    "correo": "[hola@tudominio.com]",
+    "privacidad": "[privacidad@tudominio.com]",
+    "fecha": "[fecha de publicación]",
+    "anio": "[año]",
+    "garantia": "[hola@tudominio.com]"
+  },
+  "imagenes": [
+    "img/app/hoy-semana3.jpg",
+    "img/app/sesion.mp4",
+    "img/ilus/11-senal.jpg",
+    "img/ilus/12-cabeza.jpg",
+    "img/ilus/02-encontrar.jpg",
+    "img/app/hoy-semana6.jpg",
+    "img/app/ficha-sostenidos.jpg",
+    "img/app/sesion-aprieta.jpg",
+    "img/app/registro.jpg",
+    "img/app/escala.jpg",
+    "img/app/escala.mp4",
+    "img/ilus/01-manos.jpg",
+    "img/ilus/03-acostado.jpg",
+    "img/ilus/04-sentado.jpg",
+    "img/ilus/05-de-pie.jpg",
+    "img/ilus/06-inverso.jpg",
+    "img/ilus/09-respiracion.jpg",
+    "img/ilus/10-caminar.jpg",
+    "img/ilus/07-error-aire.jpg",
+    "img/ilus/08-error-gluteos.jpg",
+    "img/app/metodo.jpg",
+    "img/app/bienvenida.jpg",
+    "img/app/bono-pareja.jpg",
+    "img/app/bono-registro.jpg",
+    "img/ilus/13-pareja.jpg"
+  ],
+  "videos": [
+    "img/app/sesion.mp4",
+    "img/app/escala.mp4"
+  ],
+  "secciones": [
+    {
+      "tipo": "masthead",
+      "activa": true,
+      "texto": "Precio de lanzamiento · Acceso inmediato en tu correo · Garantía de 30 días",
+      "marca": "TEMPLE",
+      "boton": "Comprar",
+      "navPasos": "Cómo se usa",
+      "navContenido": "Contenido",
+      "navFaq": "Preguntas",
+      "mid": " · Acceso inmediato en tu correo"
+    },
+    {
+      "activa": true,
+      "tipo": "hero",
+      "titulo": "El músculo que nadie te enseñó a usar",
+      "bajada": "Método Temple es un entrenamiento guiado de 12 semanas para durar más y tener una erección más firme. Unos 10 minutos al día, en privado, desde tu celular.",
+      "beneficios": [
+        "Acceso inmediato: te llega al correo apenas pagas",
+        "Garantía de {dias} días",
+        "Pago seguro con Mercado Pago o transferencia"
+      ],
+      "boton": "Comprar y empezar hoy",
+      "notaPrecio": "Precio de lanzamiento. Después vuelve a",
+      "video": "img/app/sesion.mp4",
+      "poster": "img/app/hoy-semana3.jpg",
+      "videoAlt": "Video de la guía: se abre la sesión de la mañana, se muestra el ejercicio y la pantalla guía cuándo apretar y cuándo soltar",
+      "caption": "Una sesión guiada, tal como se ve en tu celular.",
+      "monedaTexto": "¿Estás fuera de Chile? Ver precio en dólares"
+    },
+    {
+      "tipo": "video",
+      "activa": true,
+      "titulo": "Mira una sesión completa",
+      "bajada": "Así se ve en tu celular.",
+      "medio": {
+        "ruta": "img/app/sesion.mp4",
+        "tipo": "video",
+        "poster": "img/app/hoy-semana3.jpg"
+      },
+      "texto": "Diez minutos, con guía paso a paso.",
+      "diseno": {
+        "fondo": "claro",
+        "medio": "derecha"
+      }
+    },
+    {
+      "tipo": "texto-imagen",
+      "activa": true,
+      "titulo": "Un músculo que se entrena",
+      "texto": "El suelo pélvico responde como cualquier músculo.\n\nCon práctica diaria ganas control.",
+      "vinetas": [
+        "Sin aparatos",
+        "En privado",
+        "Desde tu celular"
+      ],
+      "medio": "img/ilus/02-encontrar.jpg",
+      "boton": "Empezar hoy",
+      "accion": "comprar",
+      "diseno": {
+        "fondo": "oscuro",
+        "medio": "izquierda"
+      }
+    },
+    {
+      "tipo": "comparacion",
+      "activa": true,
+      "titulo": "Antes y después del método",
+      "columnaA": {
+        "titulo": "Sin el método",
+        "items": [
+          "Terminas antes",
+          "Nervios"
+        ]
+      },
+      "columnaB": {
+        "titulo": "Con el método",
+        "items": [
+          "Decides cuándo",
+          "Más confianza"
+        ]
+      },
+      "diseno": {
+        "fondo": "acento"
+      }
+    },
+    {
+      "tipo": "tabla",
+      "activa": true,
+      "titulo": "Las fases",
+      "encabezados": [
+        "Fase",
+        "Semanas",
+        "Foco"
+      ],
+      "filas": [
+        {
+          "celdas": [
+            "Base",
+            "1–4",
+            "Fuerza"
+          ]
+        },
+        {
+          "celdas": [
+            "Ruta",
+            "5–8",
+            "Control"
+          ]
+        },
+        {
+          "celdas": [
+            "Objetivos",
+            "9–12",
+            "Habilidades"
+          ]
+        }
+      ],
+      "diseno": {
+        "fondo": "claro"
+      }
+    },
+    {
+      "tipo": "llamada",
+      "activa": true,
+      "titulo": "¿Listo para empezar?",
+      "texto": "Acceso inmediato.",
+      "boton": "Comprar ahora",
+      "accion": "comprar",
+      "medio": "img/ilus/13-pareja.jpg",
+      "diseno": {
+        "fondo": "oscuro"
+      }
+    },
+    {
+      "tipo": "imagen-completa",
+      "activa": true,
+      "medio": "img/ilus/11-senal.jpg",
+      "leyenda": "Ilustración del método",
+      "diseno": {
+        "fondo": "oscuro"
+      }
+    },
+    {
+      "activa": true,
+      "tipo": "pains",
+      "titulo": "El problema",
+      "items": [
+        {
+          "texto": "Terminas antes de lo que quieres.",
+          "imagen": "img/ilus/11-senal.jpg",
+          "alt": "Pareja recostada en la cama, mirándose con calma"
+        },
+        {
+          "texto": "Los nervios se llevan la erección justo cuando importa.",
+          "imagen": "img/ilus/12-cabeza.jpg",
+          "alt": "Hombre acostado con los pensamientos enredados sobre su cabeza",
+          "delay": "80ms"
+        },
+        {
+          "texto": "Y nadie te enseñó que las dos cosas se entrenan.",
+          "imagen": "img/ilus/02-encontrar.jpg",
+          "alt": "Hombre de pie con un círculo cobre que marca la zona del suelo pélvico",
+          "delay": "160ms"
+        }
+      ],
+      "bajada": "No son pastillas ni aparatos. Es un músculo, el suelo pélvico, y la cabeza que lo dirige. Los dos se pueden entrenar.",
+      "pieDelay": "100ms"
+    },
+    {
+      "activa": true,
+      "tipo": "pasos",
+      "titulo": "Abres la guía y te dice qué hacer",
+      "bajada": "No es un PDF para leer y olvidar. Es una guía que se usa todos los días, como una app.",
+      "items": [
+        {
+          "titulo": "Ves lo que toca hoy",
+          "texto": "En qué semana vas y tus sesiones del día, de 4 a 8 minutos cada una.",
+          "imagen": "img/app/hoy-semana6.jpg",
+          "alt": "Pantalla Hoy de la guía: semana 6, sesión de control y prácticas de la semana"
+        },
+        {
+          "titulo": "Te explica el ejercicio",
+          "texto": "Antes de cada bloque: para qué sirve, cuándo aprietas y cómo saber que lo haces bien.",
+          "imagen": "img/app/ficha-sostenidos.jpg",
+          "alt": "Ficha del ejercicio Sostenidos con su ilustración: para qué, cuándo aprietas, lo haces bien si y error común",
+          "delay": "80ms"
+        },
+        {
+          "titulo": "Sigues el ritmo",
+          "texto": "La pantalla te dice cuándo apretar y cuándo soltar, con sonido y vibración si quieres.",
+          "imagen": "img/app/sesion-aprieta.jpg",
+          "alt": "Temporizador de la sesión guiada mostrando Aprieta y sube con la cuenta regresiva",
+          "delay": "160ms"
+        },
+        {
+          "titulo": "Ves tu avance",
+          "texto": "Cada día hecho llena un cuadro. En las semanas 4, 8 y 12 mides y comparas.",
+          "imagen": "img/app/registro.jpg",
+          "alt": "Calendario de 12 semanas de la guía con los días completados en verde",
+          "delay": "240ms"
+        }
+      ],
+      "hechos": [
+        "Funciona sin internet",
+        "Queda en tu pantalla de inicio, como una app",
+        "Lo que anotas se queda solo en tu teléfono",
+        "Sin cuentas ni contraseñas"
+      ]
+    },
+    {
+      "activa": true,
+      "tipo": "bloque-propio",
+      "titulo": "Reconoce tu 7 a tiempo",
+      "bajada": "Desde la semana 5 mides tu excitación del 0 al 10. Cuando sabes en qué número estás, frenas antes del punto de no retorno. Mueve la escala y mira qué se hace en cada punto.",
+      "textoInicial": "Zona de freno. Haz el inverso y respira 4 segundos inhalando y 6 exhalando, sin dejar de moverte, solo más lento.",
+      "valorInicial": "7",
+      "min": 0,
+      "max": 10,
+      "etiqueta": "Nivel de excitación del 0 al 10",
+      "video": "img/app/escala.mp4",
+      "aria": "Escala de excitación",
+      "medio": 5,
+      "step": 1,
+      "poster": "img/app/escala.jpg",
+      "videoAlt": "Video de la guía: la escala del 0 al 10 se mueve y cambia la indicación de cada punto",
+      "caption": "El capítulo de la escala dentro de la guía."
+    },
+    {
+      "activa": true,
+      "tipo": "fases-rutas",
+      "titulo": "12 semanas, paso a paso",
+      "bajada": "Primero se construye el músculo, después se resuelve tu problema y al final se entrenan habilidades. Seis días entrenas, uno descansas.",
+      "fases": [
+        {
+          "titulo": "Días 1 a 3",
+          "etiqueta": "Encuentras el músculo",
+          "texto": "Aprendes dónde está, que trabaje solo y mides tu punto de partida."
+        },
+        {
+          "titulo": "Semanas 1 a 4",
+          "etiqueta": "La base",
+          "texto": "Dos sesiones cortas al día: fuerza, resistencia y saber soltar."
+        },
+        {
+          "titulo": "Semanas 5 a 8",
+          "etiqueta": "Tu ruta",
+          "texto": "Control, Firmeza o las dos, más 3 prácticas por semana con la escala."
+        },
+        {
+          "titulo": "Semanas 9 a 12",
+          "etiqueta": "Objetivos",
+          "texto": "Orgasmo sin eyacular, micro eyaculación controlada y multiorgasmo."
+        },
+        {
+          "titulo": "Después",
+          "etiqueta": "Para siempre",
+          "texto": "5 minutos, 3 veces por semana, para conservar lo ganado."
+        }
+      ],
+      "rutas": [
+        {
+          "titulo": "Control",
+          "texto": "Terminar cuando tú decides. Se aprende a soltar a tiempo."
+        },
+        {
+          "titulo": "Firmeza",
+          "texto": "Una erección más firme y estable. Se aprende a apretar al máximo.",
+          "delay": "80ms"
+        },
+        {
+          "titulo": "Las dos",
+          "texto": "Versión combinada: unos 15 minutos al día, sin sobrecargar el músculo.",
+          "delay": "160ms"
+        }
+      ],
+      "tituloRutas": "En la semana 5 eliges tu ruta",
+      "fasesDelay": "120ms",
+      "notaRutas": "Para pasar de fase hay una prueba simple. Si todavía no la pasas, repites la semana: cada cuerpo lleva su ritmo."
+    },
+    {
+      "activa": true,
+      "tipo": "galeria",
+      "titulo": "Cada ejercicio, ilustrado",
+      "bajada": "Nada de adivinar. Cada ejercicio trae su dibujo, su ritmo y los errores que debes evitar.",
+      "items": [
+        {
+          "imagen": "img/ilus/02-encontrar.jpg",
+          "alt": "Hombre de pie con los ojos cerrados y un círculo cobre que marca la zona del suelo pélvico",
+          "titulo": "Encuentra el músculo"
+        },
+        {
+          "imagen": "img/ilus/01-manos.jpg",
+          "alt": "Hombre acostado con una mano bajo el ombligo y otra bajo el glúteo",
+          "titulo": "El control de las manos",
+          "delay": "60ms"
+        },
+        {
+          "imagen": "img/ilus/03-acostado.jpg",
+          "alt": "Hombre acostado boca arriba sobre una colchoneta, rodillas dobladas",
+          "titulo": "Acostado",
+          "delay": "120ms"
+        },
+        {
+          "imagen": "img/ilus/04-sentado.jpg",
+          "alt": "Hombre sentado con la espalda recta y los pies en el suelo",
+          "titulo": "Sentado"
+        },
+        {
+          "imagen": "img/ilus/05-de-pie.jpg",
+          "alt": "Hombre de pie con los pies al ancho de las caderas",
+          "titulo": "De pie",
+          "delay": "180ms"
+        },
+        {
+          "imagen": "img/ilus/06-inverso.jpg",
+          "alt": "Hombre acostado exhalando lento mientras unas flechas indican que la zona baja y se suelta",
+          "titulo": "Inverso: aprender a soltar",
+          "delay": "240ms"
+        },
+        {
+          "imagen": "img/ilus/09-respiracion.jpg",
+          "alt": "Hombre sentado al borde de la cama, con una mano en el pecho y otra en el vientre, respirando lento",
+          "titulo": "Respiración 4–6"
+        },
+        {
+          "imagen": "img/ilus/10-caminar.jpg",
+          "alt": "Hombre caminando tranquilo por una calle de la ciudad",
+          "titulo": "Apretón al caminar",
+          "delay": "300ms"
+        }
+      ],
+      "errorItems": [
+        {
+          "imagen": "img/ilus/07-error-aire.jpg",
+          "alt": "Hombre sentado aguantando el aire, con la cara roja",
+          "titulo": "Aguantar el aire. Respira siempre, aunque aprietes fuerte.",
+          "negrita": "Aguantar el aire.",
+          "texto": "Respira siempre, aunque aprietes fuerte."
+        },
+        {
+          "imagen": "img/ilus/08-error-gluteos.jpg",
+          "alt": "Hombre de pie apretando los glúteos por error",
+          "titulo": "Apretar los glúteos. El trasero y los muslos quedan quietos.",
+          "negrita": "Apretar los glúteos.",
+          "texto": "El trasero y los muslos quedan quietos.",
+          "delay": "80ms"
+        }
+      ],
+      "erroresTitulo": "Los dos errores más comunes"
+    },
+    {
+      "activa": true,
+      "tipo": "capitulos",
+      "titulo": "Lo que hay dentro",
+      "bajada": "12 capítulos que puedes leer en orden o abrir cuando los necesites.",
+      "items": [
+        {
+          "titulo": "Antes de empezar",
+          "texto": "Cómo funciona el método y la revisión inicial."
+        },
+        {
+          "titulo": "Encuentra el músculo",
+          "texto": "Fase 0, los primeros 3 días."
+        },
+        {
+          "titulo": "La base",
+          "texto": "Fase 1, semanas 1 a 4: las tres posturas y los tres bloques de cada sesión."
+        },
+        {
+          "titulo": "La escala del 0 al 10",
+          "texto": "La herramienta que usarás desde la semana 5."
+        },
+        {
+          "titulo": "Elige tu ruta",
+          "texto": "Control, Firmeza o las dos."
+        },
+        {
+          "titulo": "Ruta Control",
+          "texto": "Para durar más y decidir cuándo terminas. Incluye cómo llevarlo a la cama con tu pareja."
+        },
+        {
+          "titulo": "Ruta Firmeza",
+          "texto": "Para una erección más firme y estable."
+        },
+        {
+          "titulo": "Las dos a la vez",
+          "texto": "La versión combinada, unos 15 minutos al día."
+        },
+        {
+          "titulo": "La cabeza",
+          "texto": "Nervios, enfoque y confianza, con respiración guiada."
+        },
+        {
+          "titulo": "Objetivos",
+          "texto": "Fase 3, semanas 9 a 12: orgasmo sin eyacular, micro eyaculación y multiorgasmo."
+        },
+        {
+          "titulo": "Para siempre",
+          "texto": "Mantenimiento, reglas de oro y señales de avance."
+        },
+        {
+          "titulo": "Preguntas frecuentes",
+          "texto": "Las dudas del camino, y el aviso importante."
+        }
+      ],
+      "imagen": "img/app/metodo.jpg",
+      "alt": "Lista de capítulos de la guía en el celular"
+    },
+    {
+      "activa": true,
+      "tipo": "para-quien",
+      "titulo": "Es para ti si…",
+      "si": [
+        {
+          "texto": "Terminas antes de lo que quieres y te gustaría decidir cuándo."
+        },
+        {
+          "texto": "Los nervios a veces te hacen perder la erección."
+        },
+        {
+          "texto": "Quieres resolverlo en privado, a tu ritmo, sin aparatos ni pastillas."
+        },
+        {
+          "texto": "Puedes darle unos 10 minutos al día durante 12 semanas."
+        },
+        {
+          "texto": "Te da curiosidad el orgasmo sin eyacular y el multiorgasmo."
+        }
+      ],
+      "no": [
+        {
+          "texto": "Buscas una solución de un día: esto es un entrenamiento."
+        },
+        {
+          "texto": "Tienes dolor en la pelvis, los testículos o al orinar sin revisar: primero consulta a un profesional de la salud."
+        },
+        {
+          "texto": "Esperas un tratamiento médico: Temple es una guía de entrenamiento y hábitos."
+        }
+      ],
+      "tituloNo": "No es para ti si…"
+    },
+    {
+      "activa": true,
+      "tipo": "oferta",
+      "titulo": "Todo lo que te llevas",
+      "bajada": "Pagas una vez y es tuyo para siempre.",
+      "items": [
+        {
+          "titulo": "Método Temple · 12 semanas",
+          "texto": "La guía completa: sesiones guiadas, escala del 0 al 10, registro y los 12 capítulos.",
+          "imagen": "img/app/bienvenida.jpg",
+          "alt": "Pantalla de bienvenida de la guía Temple",
+          "valKey": "guia",
+          "valorCLP": 34990,
+          "visual": "app"
+        }
+      ],
+      "totalLabel": "Valor total",
+      "hoyLabel": "Hoy",
+      "boton": "Comprar y empezar"
+    },
+    {
+      "activa": true,
+      "tipo": "autor",
+      "titulo": "Lo escribí porque lo viví",
+      "texto": [
+        "Durante años tuve los dos problemas de los que casi ningún hombre habla. Cuando me ponía nervioso, la erección se iba, y entendí que era la cabeza: confianza y enfoque. Y terminaba antes de lo que quería. Eso lo resolví entrenando un músculo que nadie me había enseñado a usar.",
+        "Gracias a ese entrenamiento hoy decido cuándo termino, y aprendí algo que no sabía que era posible: tener orgasmos sin eyacular, y más de uno, sin perder la erección. Hoy, a mis 40 años, estoy en excelente forma.",
+        "Temple es ese entrenamiento, ordenado en 12 semanas para que no tengas que descubrirlo solo como yo."
+      ],
+      "firma": "La mano dominante, creador de Temple",
+      "imagen": "img/ilus/12-cabeza.jpg",
+      "alt": "Hombre acostado mirando el techo mientras unas tijeras cortan sus pensamientos enredados"
+    },
+    {
+      "activa": true,
+      "tipo": "garantia",
+      "titulo": "Pruébalo sin riesgo",
+      "texto": "Haz las primeras 4 semanas y llena tu registro. Si no notas ningún cambio, escríbenos dentro de los 30 días y te devolvemos el dinero.",
+      "dias": "30",
+      "enlace": "Ver condiciones de la garantía",
+      "items": [
+        {
+          "negrita": "Acceso inmediato.",
+          "texto": "La guía llega a tu correo apenas se confirma el pago."
+        },
+        {
+          "negrita": "Pago seguro.",
+          "texto": "Pagas en la plataforma de pago: aquí no se guardan datos de tarjeta."
+        },
+        {
+          "negrita": "En privado.",
+          "texto": "Sin cuentas: lo que anotas no sale de tu teléfono."
+        }
+      ]
+    },
+    {
+      "activa": true,
+      "tipo": "faq",
+      "titulo": "Preguntas frecuentes",
+      "preguntas": [
+        {
+          "pregunta": "¿Cómo recibo la guía?",
+          "respuesta": "Apenas se confirma el pago te llega un correo con tu acceso. La guía se abre en el navegador del celular o del computador, sin descargar nada de una tienda de aplicaciones, y la puedes dejar en tu pantalla de inicio como una app."
+        },
+        {
+          "pregunta": "¿Necesito internet para usarla?",
+          "respuesta": "Solo para abrirla la primera vez. Después funciona sin conexión, también durante las sesiones guiadas."
+        },
+        {
+          "pregunta": "¿Alguien puede ver lo que anoto?",
+          "respuesta": "No. No hay cuentas ni servidores: tu registro y tus mediciones se guardan solo en tu teléfono. Si cambias de teléfono, la guía te deja guardar una copia y cargarla en el nuevo."
+        },
+        {
+          "pregunta": "¿Cuánto tiempo al día necesito?",
+          "respuesta": "Unos 10 minutos al día en las primeras semanas, repartidos en sesiones cortas. Desde la semana 5 se suman 3 prácticas por semana de 15 a 20 minutos. Los ejercicios no se ven desde fuera: puedes hacerlos sentado en una reunión."
+        },
+        {
+          "pregunta": "¿Sirve si tengo los dos problemas?",
+          "respuesta": "Sí. En la semana 5 eliges tu ruta, y una de ellas es la versión combinada, pensada para trabajar control y firmeza sin sobrecargar el músculo."
+        },
+        {
+          "pregunta": "¿Cuándo voy a notar cambios?",
+          "respuesta": "Las primeras señales suelen llegar entre las semanas 2 y 6. Tus mediciones de las semanas 4, 8 y 12 te muestran el avance en números, antes de que lo sientas."
+        },
+        {
+          "pregunta": "¿Sirve si tengo 50 años o más?",
+          "respuesta": "Sí. El músculo se entrena a cualquier edad."
+        },
+        {
+          "pregunta": "¿Reemplaza una consulta médica?",
+          "respuesta": "No. Temple es una guía de entrenamiento y hábitos, no un tratamiento médico. Si tienes dolor, una lesión o una condición de salud, consulta primero con un profesional."
+        },
+        {
+          "pregunta": "¿Puedo hacerlo con mi pareja?",
+          "respuesta": "El entrenamiento es individual, pero desde la semana 7 lo llevas a la cama paso a paso. Si quieres, al comprar puedes agregar la guía «Temple para dos», que le explica a tu pareja cómo acompañarte."
+        },
+        {
+          "pregunta": "¿Puedo comprar desde fuera de Chile?",
+          "respuesta": "Sí. Al pagar eliges tu país: desde Chile pagas en pesos y desde otros países en dólares, con el medio de pago que corresponda."
+        }
+      ]
+    },
+    {
+      "activa": true,
+      "tipo": "cierre",
+      "titulo": "Empieza hoy, en privado",
+      "bajada": "Unos 10 minutos al día durante 12 semanas, con 30 días de garantía.",
+      "imagen": "img/ilus/13-pareja.jpg",
+      "alt": "Pareja recostada en la cama, riéndose frente a frente",
+      "boton": "Comprar y empezar hoy",
+      "notaPrecio": "precio de lanzamiento"
+    },
+    {
+      "tipo": "footer",
+      "activa": true,
+      "columnas": [
+        {
+          "titulo": "Método",
+          "items": [
+            {
+              "texto": "Cómo se usa",
+              "url": "#como-funciona"
+            },
+            {
+              "texto": "La escala",
+              "url": "#escala"
+            },
+            {
+              "texto": "Contenido",
+              "url": "#contenido"
+            }
+          ]
+        },
+        {
+          "titulo": "Ayuda",
+          "items": [
+            {
+              "texto": "Preguntas frecuentes",
+              "url": "#preguntas"
+            },
+            {
+              "texto": "hola@metodotemple.com",
+              "url": "mailto:hola@metodotemple.com"
+            }
+          ]
+        },
+        {
+          "titulo": "Legal",
+          "items": [
+            {
+              "texto": "Términos y condiciones",
+              "url": "legal/terminos.html"
+            },
+            {
+              "texto": "Política de privacidad",
+              "url": "legal/privacidad.html"
+            },
+            {
+              "texto": "Garantía y reembolsos",
+              "url": "legal/garantia.html"
+            }
+          ]
+        },
+        {
+          "titulo": "Importante",
+          "texto": "Temple es una guía educativa de entrenamiento y hábitos. No reemplaza la consulta con un profesional de la salud. Solo para mayores de 18 años."
+        }
+      ],
+      "autor": "La mano dominante"
+    },
+    {
+      "tipo": "barra-fija",
+      "activa": true,
+      "titulo": "Método Temple",
+      "boton": "Comprar"
+    },
+    {
+      "tipo": "checkout",
+      "activa": true,
+      "titulo": "Tus datos para el acceso",
+      "terminos": "Al continuar declaras ser mayor de 18 años y aceptas los términos y condiciones y la política de privacidad. Garantía de 30 días según sus condiciones.",
+      "bonos": "Bonos incluidos",
+      "hint": "Aquí te llega el acceso a la guía.",
+      "etiquetaPago": "Medio de pago",
+      "marketing": " Quiero recibir consejos y novedades de Temple por correo.",
+      "boton": "Ir a pagar",
+      "productoResumen": "Método Temple · 12 semanas",
+      "legalAntes": "Al continuar declaras ser mayor de 18 años y aceptas los",
+      "linkTerminos": "términos y condiciones",
+      "linkPrivacidad": "política de privacidad",
+      "legalGarantia": "Garantía de {dias} días según sus",
+      "linkGarantia": "condiciones"
+    }
+  ],
+  "bloquePropio": {
+    "js": "bloques/escala.js"
+  },
+  "legales": [
+    "terminos",
+    "privacidad",
+    "garantia"
+  ],
+  "nombreLegal": "Método Temple",
+  "marca": "Temple",
+  "marcaLogo": "TEMPLE",
+  "_ayuda": "Cada sección usa campos semánticos; edita textos e imágenes, reordena secciones o marca activa:false para ocultarlas.",
+  "textos": {
+    "ahorras": "Ahorras",
+    "bonoSingular": "+ Bono incluido:",
+    "bonoPlural": "+ Bonos incluidos:",
+    "valor": "valor",
+    "pagoCLP": "Pago seguro con Mercado Pago o transferencia",
+    "pagoUSD": "Pago seguro con tarjeta internacional o transferencia",
+    "monedaCLP": "¿Estás fuera de Chile? Ver precio en dólares",
+    "monedaUSD": "¿Estás en Chile? Ver precio en pesos",
+    "gratis": "Gratis",
+    "agregalo": "Agrégalo por",
+    "incluido": "Incluido",
+    "total": "Total",
+    "pais": "País",
+    "nombre": "Nombre y apellido",
+    "correo": "Correo",
+    "telefono": "Teléfono",
+    "rut": "RUT",
+    "opcional": "(opcional)",
+    "cerrar": "Cerrar",
+    "conectorLegal": "y la",
+    "garantiaLegal": "Garantía de {dias} días según sus",
+    "errorNombre": "Escribe tu nombre.",
+    "errorCorreo": "Revisa tu correo: ahí te llega el acceso.",
+    "errorPago": "Elige un medio de pago.",
+    "cargando": "Preparando tu pago…",
+    "errorCarga": "No pudimos cargar los medios de pago. Revisa tu conexión.",
+    "errorOrden": "No pudimos crear tu orden",
+    "agregar": "Agregar",
+    "por": "por"
+  }
+}

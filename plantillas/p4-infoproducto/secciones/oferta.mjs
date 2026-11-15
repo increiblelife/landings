@@ -1,0 +1,9 @@
+import {inline,escapeHtml,img} from './_helpers.mjs';
+const money = v => '$' + Number(v || 0).toLocaleString('es-CL');
+export default (d, p) => {
+  const pr = p.precios.CLP;
+  const bonuses = (p.bonos || []).filter(b => b.activo);
+  const total = bonuses.filter(b => b.tipo === 'incluido').reduce((n, b) => n + b.valor.CLP, pr.compare_at);
+  const main = d.items[0];
+  return `<section class="section light" aria-labelledby="oferta-t"><div class="wrap"><div class="head"><h2 id="oferta-t" class="rise">${inline(d.titulo)}</h2><p class="intro rise">${inline(d.bajada || '')}</p></div><ul class="offer"><li class="rise"><div class="offer__pic offer__pic--app">${img(main.imagen, main.alt)}</div><div><h3>${inline(main.titulo)}</h3><p>${inline(main.texto || '')}</p></div><span class="offer__val" data-val="guia">${money(pr.compare_at)}</span></li>${bonuses.map(b => `<li class="rise"><div class="offer__pic">${b.imagen ? img(b.imagen, b.nombre) : ''}</div><div><h3>${inline(b.nombre)}</h3><p>${inline(b.descripcion || '')}</p></div><span class="offer__val">${b.tipo === 'incluido' ? `<span class="offer__tag">${inline(p.textos?.gratis||'Gratis')}</span> · <s` : `<span class="offer__tag">${inline(p.textos?.agregalo||'Agrégalo por')}</span> <span`} data-bonus-id="${escapeHtml(b.id)}" data-clp="${b.tipo === 'incluido' ? b.valor.CLP : b.precio.CLP}" data-usd="${b.tipo === 'incluido' ? b.valor.USD : b.precio.USD}" data-kind="${b.tipo}">${money(b.tipo === 'incluido' ? b.valor.CLP : b.precio.CLP)}${b.tipo === 'incluido' ? '</s>' : '</span>'}</span></li>`).join('')}</ul><div class="offer__total rise"><p>${inline(d.totalLabel || 'Valor total')} <s data-total-value>${money(total)}</s></p><p class="offer__now">${inline(d.hoyLabel || 'Hoy')} <b data-price>${money(pr.price)}</b></p><button class="btn" type="button" data-buy>${inline(d.boton || 'Comprar')}</button></div></div></section>\n`;
+};

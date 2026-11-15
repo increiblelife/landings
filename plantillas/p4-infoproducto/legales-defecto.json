@@ -1,0 +1,136 @@
+{
+  "terminos": {
+    "titulo": "Términos y condiciones",
+    "actualizado": "{{fecha}}",
+    "secciones": [
+      {
+        "titulo": "",
+        "texto": "<p class=\"lead\">Estos términos regulan la compra de {{producto.nombre}} en este sitio. Al comprar, aceptas lo que aquí se describe. Están escritos para que se entiendan; si algo no queda claro, escríbenos antes de comprar.</p>"
+      },
+      {
+        "titulo": "1. Quién vende",
+        "texto": "<p>El vendedor de {{producto.nombre}} es:</p>\n  <div class=\"box\">\n    <p>Nombre o razón social: {{vendedor.nombre}}<br>\n    RUT: {{vendedor.rut}}<br>\n    Domicilio: {{vendedor.domicilio}}<br>\n    Correo de contacto: {{vendedor.correo}}</p>\n  </div>\n  <p>\"Temple\" es el nombre del producto y \"La mano dominante\" es el seudónimo con el que firma su autor.</p>"
+      },
+      {
+        "titulo": "2. Qué compras",
+        "texto": "<p>{{producto.nombre}} es un producto digital: una guía web interactiva de entrenamiento de 12 semanas, que se abre en el navegador del celular o del computador y funciona sin conexión una vez descargada. Incluye temporizador para las series, registro de avances y una escala de excitación del 0 al 10.</p>\n  <p>Con la compra también recibes, sin costo adicional, los siguientes bonos:</p>\n  <ul>\n    <li>Audios guiados de las series.</li>\n    <li>Guía para la pareja (PDF).</li>\n    <li>Registro imprimible de 12 semanas (PDF).</li>\n  </ul>\n  <p>Para usarla necesitas un dispositivo con un navegador actualizado (Chrome, Safari, Edge o Firefox) y espacio para descargar los archivos.</p>"
+      },
+      {
+        "titulo": "3. Para quién es",
+        "texto": "<p>{{producto.nombre}} está dirigido exclusivamente a personas <strong>mayores de 18 años</strong>. Al comprar declaras serlo.</p>\n  <div class=\"box box--warn\">\n    <p><strong>Aviso de salud.</strong> {{producto.nombre}} es una guía educativa de entrenamiento y hábitos. No es un tratamiento médico, no diagnostica ni cura enfermedades y no reemplaza la consulta con un profesional de la salud. Si tienes dolor, una lesión, una condición médica o tomas medicamentos que puedan afectar tu función sexual, consulta a un profesional antes de empezar. Si sientes dolor durante los ejercicios, detente.</p>\n  </div>"
+      },
+      {
+        "titulo": "4. Precio y pago",
+        "texto": "<p>El precio es el que aparece en la página al momento de la compra. Para compras desde Chile se cobra en pesos chilenos (CLP) y para compras desde otros países, en dólares estadounidenses (USD). Los precios incluyen los impuestos que correspondan.</p>\n  <p>El precio tachado corresponde al precio normal del producto, que vuelve a aplicarse al terminar el periodo de lanzamiento.</p>\n  <p>El pago se hace a través de plataformas de pago externas (como Mercado Pago o una pasarela de tarjetas internacional) o por transferencia bancaria. Los datos de tu tarjeta los ingresa y procesa directamente la plataforma de pago: este sitio no los recibe ni los guarda.</p>\n  <p>El comprobante de tu compra es el correo de confirmación, con tu número de orden, el detalle y el monto pagado.</p>"
+      },
+      {
+        "titulo": "5. Entrega",
+        "texto": "<p>La entrega es digital e inmediata. Apenas la plataforma de pago confirma el pago, verás tu enlace de acceso en la pantalla y lo recibirás en el correo que indicaste. Si pagas por transferencia, el acceso se envía cuando confirmamos el depósito, normalmente dentro de 1 día hábil.</p>\n  <p>Si no recibes el correo dentro de 24 horas, revisa tu carpeta de spam o promociones y escríbenos: te lo reenviamos.</p>"
+      },
+      {
+        "titulo": "6. Derecho a retracto",
+        "texto": "<p>Conforme al artículo 3 bis de la Ley 19.496 sobre Protección de los Derechos de los Consumidores, puedes ejercer tu <strong>derecho a retracto</strong> dentro de los <strong>10 días</strong> siguientes a la compra, sin expresar causa. Para hacerlo, escríbenos al correo de contacto indicando tu número de orden. Te devolvemos el total pagado según se explica en <a href=\"garantia.html\">Garantía y reembolsos</a>.</p>"
+      },
+      {
+        "titulo": "7. Garantía de satisfacción de {{garantia.dias}} días",
+        "texto": "<p>Además del derecho a retracto, ofrecemos una garantía voluntaria: si haces las primeras 4 semanas del método, llenas tu registro y no notas ningún cambio, te devolvemos el dinero si nos escribes dentro de los {{garantia.dias}} días siguientes a la compra. El detalle está en <a href=\"garantia.html\">Garantía y reembolsos</a>. Esta garantía no limita ninguno de los derechos que te da la ley.</p>"
+      },
+      {
+        "titulo": "8. Licencia de uso",
+        "texto": "<p>Al comprar recibes una licencia personal, para uso individual y no transferible. El contenido de {{producto.nombre}} (textos, ilustraciones, audios, diseño y la guía web) está protegido por la Ley 17.336 de Propiedad Intelectual. No está permitido copiarlo, revenderlo, compartirlo públicamente ni distribuir tu enlace de acceso.</p>"
+      },
+      {
+        "titulo": "9. Resultados",
+        "texto": "<p>Los cambios que produce un entrenamiento dependen de cada persona, de su constancia y de su situación de salud. No garantizamos un resultado específico en un plazo determinado; por eso existe la garantía de satisfacción descrita arriba.</p>"
+      },
+      {
+        "titulo": "10. Datos personales",
+        "texto": "<p>Cómo tratamos tus datos está explicado en la <a href=\"privacidad.html\">Política de privacidad</a>.</p>"
+      },
+      {
+        "titulo": "11. Cambios a estos términos",
+        "texto": "<p>Podemos actualizar estos términos. Las compras se rigen por la versión vigente al momento de comprar.</p>"
+      },
+      {
+        "titulo": "12. Ley aplicable y reclamos",
+        "texto": "<p>Estos términos se rigen por las leyes de la República de Chile. Antes de cualquier reclamo te pedimos escribirnos: queremos resolverlo directamente. También puedes acudir al Servicio Nacional del Consumidor (SERNAC) en <a href=\"https://www.sernac.cl\" rel=\"noopener\">sernac.cl</a>.</p>"
+      }
+    ]
+  },
+  "privacidad": {
+    "titulo": "Política de privacidad",
+    "actualizado": "{{fecha}}",
+    "secciones": [
+      {
+        "titulo": "",
+        "texto": "<p class=\"lead\">Sabemos que comprar una guía sobre salud sexual es algo privado. Pedimos solo los datos necesarios para venderte y entregarte el producto, y los tratamos con reserva. Aquí te explicamos cuáles, para qué y qué puedes hacer con ellos.</p>"
+      },
+      {
+        "titulo": "1. Responsable",
+        "texto": "<div class=\"box\">\n    <p>Responsable del tratamiento: {{vendedor.nombre}}, RUT {{vendedor.rut}}<br>\n    Domicilio: {{vendedor.domicilio}}<br>\n    Correo para temas de privacidad: <mark>[privacidad@tudominio.com]</mark></p>\n  </div>"
+      },
+      {
+        "titulo": "2. Qué datos tratamos",
+        "texto": "<table>\n    <thead><tr><th>Cuándo</th><th>Datos</th></tr></thead>\n    <tbody>\n      <tr><td>Al comprar</td><td>Nombre, correo, país y, si los entregas, teléfono y RUT. Medio de pago elegido, monto, fecha y estado del pago.</td></tr>\n      <tr><td>Al pagar</td><td>La plataforma de pago nos informa si el pago fue aprobado y un número de transacción. <strong>No recibimos ni guardamos los datos de tu tarjeta.</strong></td></tr>\n      <tr><td>Al visitar la página</td><td>Un identificador de visita aleatorio, las páginas vistas y los pasos de compra, el tipo de dispositivo, el navegador, el sitio desde el que llegaste y, si llegaste por un anuncio, los datos del anuncio (campaña, anuncio e identificador de clic de Meta, Google o TikTok).</td></tr>\n      <tr><td>Si escribes</td><td>Lo que nos cuentes en tus mensajes.</td></tr>\n    </tbody>\n  </table>\n  <p><strong>No pedimos datos de salud.</strong> El registro de avances, el medidor y todo lo que anotas dentro de la guía se guarda solo en tu dispositivo: la guía funciona sin conexión y no nos envía esa información.</p>\n  <p>Aun así, tratamos el solo hecho de tu compra como información sensible: el acceso está restringido a quien atiende las ventas, no publicamos ni vendemos listas de clientes y no compartimos tus datos con anunciantes.</p>"
+      },
+      {
+        "titulo": "3. Para qué los usamos y con qué fundamento",
+        "texto": "<table>\n    <thead><tr><th>Finalidad</th><th>Fundamento</th></tr></thead>\n    <tbody>\n      <tr><td>Procesar tu compra, entregarte el acceso y atenderte (retracto, garantía, soporte)</td><td>Cumplir el contrato de compra</td></tr>\n      <tr><td>Llevar la contabilidad y cumplir obligaciones tributarias</td><td>Obligación legal</td></tr>\n      <tr><td>Saber qué anuncios y páginas funcionan, de forma agregada</td><td>Interés legítimo en medir y mejorar el sitio</td></tr>\n      <tr><td>Enviarte consejos y novedades</td><td>Tu consentimiento (la casilla del formulario). Puedes retirarlo cuando quieras con el enlace de cada correo o escribiéndonos.</td></tr>\n    </tbody>\n  </table>"
+      },
+      {
+        "titulo": "4. Con quién se comparten",
+        "texto": "<p>Usamos proveedores que tratan los datos por encargo nuestro y solo para prestarnos su servicio:</p>\n  <ul>\n    <li><strong>Supabase</strong>: base de datos donde se guardan las órdenes. Servidores en São Paulo, Brasil.</li>\n    <li><strong>Plataformas de pago</strong> (Mercado Pago y <mark>[pasarela internacional]</mark>): procesan el pago con sus propias políticas de privacidad.</li>\n    <li><strong>Envío de correos</strong> (<mark>[Resend u otro proveedor]</mark>): envía los correos de acceso y de compra. Servidores en Estados Unidos.</li>\n    <li><strong>Alojamiento del sitio</strong> (<mark>[Hostinger / HostGator]</mark>).</li>\n  </ul>\n  <p>Algunos de estos proveedores están fuera de Chile, por lo que tus datos pueden transferirse a otros países. Elegimos proveedores que ofrecen medidas de seguridad adecuadas. Fuera de ellos, solo entregamos datos si una autoridad competente lo exige conforme a la ley.</p>"
+      },
+      {
+        "titulo": "5. Qué se guarda en tu navegador",
+        "texto": "<p>Este sitio no usa cookies de publicidad de terceros. Guarda en tu navegador (almacenamiento local) solo dos cosas: el anuncio por el que llegaste, durante {{garantia.dias}} días, para saber qué anuncio generó la compra; y el país o moneda que elegiste. Puedes borrarlos limpiando los datos del sitio en tu navegador.</p>"
+      },
+      {
+        "titulo": "6. Cuánto tiempo los guardamos",
+        "texto": "<ul>\n    <li>Datos de compra: mientras sean necesarios para la garantía y el soporte, y por el plazo que exigen las normas tributarias y contables (en general, 6 años).</li>\n    <li>Datos de visitas: hasta 24 meses; después se eliminan o se anonimizan.</li>\n    <li>Correo para novedades: hasta que retires tu consentimiento.</li>\n  </ul>"
+      },
+      {
+        "titulo": "7. Tus derechos",
+        "texto": "<p>Puedes pedirnos en cualquier momento:</p>\n  <ul>\n    <li><strong>Acceso</strong>: saber qué datos tuyos tenemos.</li>\n    <li><strong>Rectificación</strong>: corregirlos si están mal.</li>\n    <li><strong>Supresión</strong>: que los borremos, salvo los que la ley nos obliga a conservar.</li>\n    <li><strong>Oposición</strong>: que dejemos de usarlos para alguna finalidad, como las novedades.</li>\n    <li><strong>Portabilidad</strong>: recibirlos en un formato que puedas llevar a otro servicio.</li>\n    <li><strong>Bloqueo</strong>: que suspendamos temporalmente su uso mientras revisamos una solicitud.</li>\n  </ul>\n  <p>Escríbenos a <mark>[privacidad@tudominio.com]</mark> desde el correo con que compraste. Respondemos dentro de los plazos que establece la ley. Si no quedas conforme, puedes recurrir a la autoridad de protección de datos personales que corresponda según la Ley 19.628 y la Ley 21.719.</p>"
+      },
+      {
+        "titulo": "8. Seguridad",
+        "texto": "<p>Las conexiones del sitio están cifradas, el acceso a la base de datos está protegido por reglas que impiden que un visitante lea datos de otros y el panel de administración requiere usuario y contraseña. Ningún sistema es infalible: si ocurriera un incidente que afecte tus datos, te avisaremos y a la autoridad cuando la ley lo exija.</p>"
+      },
+      {
+        "titulo": "9. Menores de edad",
+        "texto": "<p>Este sitio y el producto son solo para mayores de 18 años. No tratamos a sabiendas datos de menores; si detectamos alguno, lo eliminamos.</p>"
+      },
+      {
+        "titulo": "10. Cambios",
+        "texto": "<p>Si cambiamos esta política publicaremos la nueva versión aquí, con su fecha. Si el cambio es importante, te avisaremos por correo.</p>"
+      }
+    ]
+  },
+  "garantia": {
+    "titulo": "Garantía y reembolsos",
+    "actualizado": "{{fecha}}",
+    "secciones": [
+      {
+        "titulo": "",
+        "texto": "<p class=\"lead\">Tienes dos formas de pedir la devolución de tu dinero: el derecho a retracto que te da la ley y nuestra garantía de satisfacción de {{garantia.dias}} días.</p>\n\n  <table>\n    <thead><tr><th></th><th>Derecho a retracto</th><th>Garantía de {{garantia.dias}} días</th></tr></thead>\n    <tbody>\n      <tr><th>Plazo</th><td>10 días desde la compra</td><td>{{garantia.dias}} días desde la compra</td></tr>\n      <tr><th>Condición</th><td>Ninguna: no necesitas dar una razón</td><td>Haber hecho las primeras 4 semanas, llenado tu registro y no notar ningún cambio</td></tr>\n      <tr><th>Devolución</th><td>El total pagado</td><td>El total pagado</td></tr>\n    </tbody>\n  </table>"
+      },
+      {
+        "titulo": "Derecho a retracto",
+        "texto": "<p>Según el artículo 3 bis de la Ley 19.496, en las compras a distancia puedes retractarte dentro de los 10 días siguientes a la compra, sin expresar causa. Basta con que nos escribas dentro de ese plazo.</p>"
+      },
+      {
+        "titulo": "Garantía de satisfacción de {{garantia.dias}} días",
+        "texto": "<p>{{producto.nombre}} es un entrenamiento, y los cambios se notan con práctica. Por eso la garantía pide que lo hayas probado de verdad:</p>\n  <ol>\n    <li>Haz las primeras 4 semanas del método (Antes de empezar y Fase 1).</li>\n    <li>Llena tu registro de avances en la guía o en el registro imprimible.</li>\n    <li>Si no notas ningún cambio, escríbenos dentro de los {{garantia.dias}} días siguientes a tu compra y envíanos una foto o captura de tu registro.</li>\n  </ol>\n  <p>Esta garantía es voluntaria y se suma a tus derechos legales; no los reemplaza ni los limita.</p>"
+      },
+      {
+        "titulo": "Cómo pedir el reembolso",
+        "texto": "<ol>\n    <li>Escribe a {{vendedor.correo}} desde el correo con que compraste.</li>\n    <li>Indica tu número de orden (aparece en el correo de compra) y si te acoges al retracto o a la garantía.</li>\n    <li>Si pagaste por transferencia, indícanos los datos de la cuenta donde quieres recibir la devolución (titular, RUT, banco, tipo y número de cuenta).</li>\n  </ol>\n  <p>Respondemos dentro de 2 días hábiles. Una vez aprobado, devolvemos el dinero <strong>por el mismo medio de pago</strong> dentro de <mark>[10]</mark> días hábiles. El tiempo en que se refleja en tu tarjeta o cuenta depende de tu banco o de la plataforma de pago.</p>\n  <p>Al reembolsarse la compra, el acceso a la guía y a los bonos queda sin efecto.</p>"
+      },
+      {
+        "titulo": "Problemas con el acceso",
+        "texto": "<p>Si el enlace no te funciona o no te llegó el correo, no hace falta pedir un reembolso: escríbenos y lo solucionamos o te reenviamos el acceso.</p>"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "gracias": {
+    "tituloInicial": "Revisando tu pago…",
+    "orden": "Orden",
+    "medioPago": "Medio de pago",
+    "noEncontradaTitulo": "No encontramos tu orden",
+    "noEncontradaTexto": "Si pagaste, escríbenos a hola@metodotemple.com con tu correo y lo revisamos.",
+    "pagadoTitulo": "Listo, {{nombre}}. Ya puedes empezar",
+    "pagadoTexto": "Tu pago está confirmado. También te enviamos el acceso a {{correo}}, para que lo tengas siempre a mano.",
+    "pagadoBoton": "Abrir mi guía",
+    "rechazadoTitulo": "El pago no se completó",
+    "rechazadoTexto": "No se hizo ningún cobro. Puedes intentarlo de nuevo con el mismo u otro medio de pago.",
+    "rechazadoBoton": "Intentar de nuevo",
+    "transferenciaTitulo": "Gracias, {{nombre}}. Falta la transferencia",
+    "transferenciaTexto": "Transfiere {{total}} a los datos de abajo e indica tu número de orden en el comentario. Apenas la confirmemos, te llega el acceso a {{correo}}.",
+    "esperaTexto": "Esto toma unos segundos.",
+    "pendienteTitulo": "Tu pago está pendiente",
+    "pendienteTexto": "Apenas la plataforma de pago lo confirme, te llega el acceso por correo.",
+    "tituloPagina": "Gracias por tu compra",
+    "marca": "Temple",
+    "numeroOrden": "n.º",
+    "comentario": "Comentario"
+  },
+  "acceso": {
+    "tituloInicial": "Abriendo tu guía…",
+    "invalidoTitulo": "Este enlace no es válido",
+    "invalidoTexto": "Revisa el correo de tu compra o escríbenos a hola@metodotemple.com.",
+    "validoTitulo": "Bienvenido, {{nombre}}",
+    "validoTexto": "Aquí encontrarás los contenidos de tu compra.",
+    "tituloPagina": "Tu guía Temple",
+    "compraTitulo": "Tu compra",
+    "descargar": "Descargar",
+    "abrir": "Abrir"
+  },
+  "pagoDemo": {
+    "avisoTitulo": "Modo demostración.",
+    "avisoTexto": "Esta pantalla reemplaza a la pasarela real mientras no esté conectada. No se cobra nada.",
+    "pagarCon": "Pagar con",
+    "orden": "Orden n.º",
+    "aprobado": "Simular pago aprobado",
+    "rechazado": "Simular pago rechazado",
+    "noEncontrada": "No encontramos esta orden.",
+    "incluido": "Incluido",
+    "tituloPagina": "Pago de prueba"
+  }
+}

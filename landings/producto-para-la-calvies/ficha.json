@@ -1,0 +1,42 @@
+{
+  "entrega": {
+    "principal": []
+  },
+  "colores": {
+    "primary": "#0F2C32",
+    "accent": "#D4874A",
+    "bg2": "#9CC3A6",
+    "text": "#EDE7DC",
+    "muted": "#A3B6B8",
+    "secondary": "#14363D"
+  },
+  "bonos": [],
+  "imagenes": [],
+  "precios": {
+    "CLP": {
+      "price": 15000,
+      "compare_at": 30000
+    },
+    "USD": {
+      "price": 1500,
+      "compare_at": 3000
+    }
+  },
+  "nombre": "Producto para la calvies",
+  "slug": "producto-para-la-calvies",
+  "url": "",
+  "queEs": "producto para la calvie",
+  "paraQuien": "para los calvos",
+  "problema": "genera pelo",
+  "comoFunciona": "crema",
+  "autor": "Test",
+  "tono": "cercano",
+  "pais": "Chile",
+  "plantilla": "p4-infoproducto",
+  "garantia": {
+    "dias": 16
+  },
+  "fuentes": [
+    "Bricolage Grotesque"
+  ]
+}

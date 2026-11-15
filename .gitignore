@@ -1,0 +1,21 @@
+# Secretos: nunca se suben
+.env
+.env.*
+!.env.example
+config/ia.local.json
+config/ia.local.json.*.tmp
+
+# Dependencias
+node_modules/
+
+# Correos de prueba (traen datos de compradores)
+.outbox/
+
+# Archivos que se entregan a quien paga, y versiones anteriores de cada landing
+landings/**/privado/
+landings/**/historial/
+
+# Herramientas locales
+.taste-skill/
+.claude/settings.local.json
+*.log

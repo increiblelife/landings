@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pago de prueba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>:root{--tono-e9ecef:#e9ecef;--tono-dde1e4:#dde1e4}
+
+  body { background: var(--tono-e9ecef); }
+  .demo { max-width: 480px; margin: 0 auto; padding: 40px 16px 64px; display: grid; gap: 20px; }
+  .demo__flag { background: var(--straw); padding: 12px 16px; font-size: .9375rem; }
+  .demo__card { background: #fff; padding: 28px; display: grid; gap: 14px; }
+  .demo__card h1 { font-size: 1.5rem; }
+  .demo__row { display: flex; justify-content: space-between; gap: 12px; }
+  .demo__total { font-size: 2rem; font-weight: 600; letter-spacing: -0.03em; }
+  .demo__actions { display: grid; gap: 10px; margin-top: 6px; }
+  .btn--ghost { background: var(--tono-e9ecef); color: var(--ink); }
+  .btn--ghost:hover { background: var(--tono-dde1e4); }
+</style>
+</head>
+<body>
+<main class="demo">
+  <p class="demo__flag"><b>Modo demostración.</b> Esta pantalla reemplaza a la pasarela real mientras no esté conectada. No se cobra nada.</p>
+  <section class="demo__card" aria-labelledby="t">
+    <h1 id="t">Pagar con <span data-gw>…</span></h1>
+    <div class="demo__row"><span data-product>…</span><span>Orden n.º <b data-num>…</b></span></div>
+    <ul data-items></ul>
+    <div class="demo__total" data-total>…</div>
+    <div class="demo__actions">
+      <button class="btn btn--block" type="button" data-pay="approved">Simular pago aprobado</button>
+      <button class="btn btn--block btn--ghost" type="button" data-pay="rejected">Simular pago rechazado</button>
+    </div>
+    <p data-msg role="status"></p>
+  </section>
+</main>
+<script type="module">
+  const cfg = {"avisoTitulo":"Modo demostración.","avisoTexto":"Esta pantalla reemplaza a la pasarela real mientras no esté conectada. No se cobra nada.","pagarCon":"Pagar con","orden":"Orden n.º","aprobado":"Simular pago aprobado","rechazado":"Simular pago rechazado","noEncontrada":"No encontramos esta orden.","incluido":"Incluido","tituloPagina":"Pago de prueba"};
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = (s,d) => s.replace(/\{\{nombre\}\}/g,d.name || '').replace(/\{\{correo\}\}/g,d.email || '').replace(/\{\{total\}\}/g,()=>money(d.total,d.currency));
+  const vista = ['localhost','127.0.0.1','::1'].includes(location.hostname) ? new URLSearchParams(location.search).get('vista') : null;
+  const ejemplo = {name:'Ana',email:'ana@ejemplo.com',order_number:'1234',product_name:'Producto',total:10000,currency:'CLP',gateway_label:'Transferencia',gateway:'transfer',payment_status: vista === 'pagado' ? 'paid' : vista === 'rechazado' ? 'failed' : 'pending',access_url:'acceso.html',bank:[['Banco','Ejemplo']]};
+  const consultar = async url => vista ? {ok: !['invalido','no-encontrada'].includes(vista), json: async () => ejemplo} : fetch(url);
+  const o = new URLSearchParams(location.search).get('o');
+  const money = (v, c) => c === 'CLP' ? '$' + v.toLocaleString('es-CL') : 'US$' + (v / 100).toFixed(2).replace(/\.00$/, '');
+  const r = await consultar('/api/order?o=' + o); const d = await r.json();
+  if (!r.ok) { document.querySelector('[data-msg]').textContent = cfg.noEncontrada; }
+  else {
+    document.querySelector('[data-gw]').textContent = d.gateway_label;
+    document.querySelector('[data-product]').textContent = d.product_name;
+    document.querySelector('[data-num]').textContent = d.order_number;
+    const list = document.querySelector('[data-items]');
+    (d.items || []).forEach(item => { const li = document.createElement('li'); li.textContent = item.nombre + ' · ' + (item.tipo === 'incluido' ? cfg.incluido : money(item.precio, d.currency)); list.append(li); });
+    document.querySelector('[data-total]').textContent = money(d.total, d.currency);
+    if (!vista && d.payment_status === 'paid') location.replace('gracias.html?o=' + o);
+  }
+  document.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', async () => {
+    document.querySelectorAll('[data-pay]').forEach((x) => (x.disabled = true));
+    if (vista) return;
+    await fetch('/api/demo/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ o, outcome: b.dataset.pay }) });
+    location.href = 'gracias.html?o=' + o;
+  }));
+</script>
+</body>
+</html>

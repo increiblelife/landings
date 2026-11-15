@@ -1,0 +1,2 @@
+import {inline,escapeHtml,img} from './_helpers.mjs';
+export default d=>`<section class="section deep" aria-labelledby="autor-t"><div class="wrap about"><div class="about__pic rise">${img(d.imagen,d.alt||'')}</div><div class="about__text"><h2 id="autor-t" class="rise">${inline(d.titulo)}</h2>${(Array.isArray(d.texto)?d.texto:[d.texto]).map((x,i)=>`<p class="rise"${i?` style="--d:${escapeHtml((i*80)+'ms')}"`:''}>${inline(x)}</p>`).join('')}<p class="about__sign rise" style="--d:${escapeHtml(d.firmaDelay||'240ms')}">${inline(d.firma||'')}</p></div></div></section>\n`;

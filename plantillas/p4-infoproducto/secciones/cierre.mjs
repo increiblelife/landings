@@ -1,0 +1,3 @@
+import {inline,escapeHtml,img} from './_helpers.mjs';
+const money=(v)=>'$'+Number(v||0).toLocaleString('es-CL');
+export default (d,p)=>`<section class="close deep" aria-labelledby="cierre-t"><div class="wrap close__in"><div class="close__pic rise">${img(d.imagen,d.alt||'')}</div><div class="close__text"><h2 id="cierre-t" class="rise">${inline(d.titulo)}</h2><p class="rise" style="--d:${escapeHtml(d.bajadaDelay||'80ms')}">${inline(d.bajada)}</p><p class="close__price rise" style="--d:${escapeHtml(d.precioDelay||'140ms')}"><b data-price>${money(p.precios.CLP.price)}</b> ${inline(d.notaPrecio||'')}</p><button class="btn rise" style="--d:${escapeHtml(d.botonDelay||'200ms')}" type="button" data-buy>${inline(d.boton||'Comprar ahora')}</button></div></div></section>\n`;
