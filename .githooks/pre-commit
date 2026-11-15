@@ -1,0 +1,8 @@
+#!/bin/sh
+# Antes de cada commit: comprueba que no se esté guardando una clave ni un archivo privado.
+# Se activa con: git config core.hooksPath .githooks
+node --test pruebas/secretos-git.test.mjs >/dev/null 2>&1 && exit 0
+echo ""
+echo "COMMIT DETENIDO: hay una clave o un archivo privado entre los archivos a guardar."
+echo "Mira el detalle con:  node --test pruebas/secretos-git.test.mjs"
+exit 1
