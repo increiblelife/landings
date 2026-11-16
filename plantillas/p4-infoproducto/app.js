@@ -1,6 +1,6 @@
 // Método Temple — comportamiento de la landing.
 const SLUG = {{SLUG}};
-const api = path => {{API_BASE}} + path;
+const api = path => (['localhost', '127.0.0.1'].includes(location.hostname) ? '' : {{API_BASE}}) + path; // en este computador se usa la API local
 const STORE_PREFIX = SLUG === 'metodo-temple' ? 'temple' : SLUG.replaceAll('-', '_');
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];

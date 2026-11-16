@@ -1,6 +1,6 @@
 // Método Temple — comportamiento de la landing.
 const SLUG = "prueba-asistente";
-const api = path => "" + path;
+const api = path => (['localhost', '127.0.0.1'].includes(location.hostname) ? '' : "") + path; // en este computador se usa la API local
 const STORE_PREFIX = SLUG === 'metodo-temple' ? 'temple' : SLUG.replaceAll('-', '_');
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -32,13 +32,15 @@ addEventListener('scroll', () => { if (scrollY > (document.body.scrollHeight - i
 
 // ---------------------------------------------------------------- moneda según país
 const PRICES = {"CLP":{"price":14990,"compare":19990,"bonuses":[4990]},"USD":{"price":1700,"compare":2200,"bonuses":[500]}};
-const TEXTOS = {"ahorras":"Ahorras","bonoSingular":"+ Bono incluido:","bonoPlural":"+ Bonos incluidos:","valor":"valor","pagoCLP":"Pago seguro con Mercado Pago o transferencia","pagoUSD":"Pago seguro con tarjeta internacional o transferencia","monedaCLP":"¿Estás fuera de Chile? Ver precio en dólares","monedaUSD":"¿Estás en Chile? Ver precio en pesos","gratis":"Gratis","agregalo":"Agrégalo por","incluido":"Incluido","total":"Total","pais":"País","nombre":"Nombre y apellido","correo":"Correo","telefono":"Teléfono","rut":"RUT","opcional":"(opcional)","cerrar":"Cerrar","conectorLegal":"y la","garantiaLegal":"Garantía de {dias} días según sus","errorNombre":"Escribe tu nombre.","errorCorreo":"Revisa tu correo: ahí te llega el acceso.","errorPago":"Elige un medio de pago.","cargando":"Preparando tu pago…","errorCarga":"No pudimos cargar los medios de pago. Revisa tu conexión.","errorOrden":"No pudimos crear tu orden","agregar":"Agregar","por":"por","botonPago":"Ir a pagar"};
+const TEXTOS = {"ahorras":"Ahorras","bonoSingular":"+ Bono incluido:","bonoPlural":"+ Bonos incluidos:","valor":"valor","pagoCLP":"Pago seguro con Mercado Pago o transferencia","pagoUSD":"Pago seguro con tarjeta internacional o transferencia","monedaCLP":"¿Estás fuera de Chile? Ver precio en dólares","monedaUSD":"¿Estás en Chile? Ver precio en pesos","gratis":"Gratis","agregalo":"Agrégalo por","incluido":"Incluido","total":"Total","pais":"País","nombre":"Nombre y apellido","correo":"Correo","telefono":"Teléfono","rut":"RUT","opcional":"(opcional)","cerrar":"Cerrar","conectorLegal":"y la","garantiaLegal":"Garantía de {dias} días según sus","errorNombre":"Escribe tu nombre.","errorCorreo":"Revisa tu correo: ahí te llega el acceso.","errorPago":"Elige un medio de pago.","cargando":"Preparando tu pago…","errorCarga":"No pudimos cargar los medios de pago. Revisa tu conexión.","errorOrden":"No pudimos crear tu orden","agregar":"Agregar","por":"por","soloChile":true,"botonPago":"Ir a pagar"};
 const money = (v, cur) => cur === 'CLP' ? '$' + v.toLocaleString('es-CL') : 'US$' + (v / 100).toLocaleString('en-US', { maximumFractionDigits: 2 });
 const guessCountry = () => {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   return tz.startsWith('America/Santiago') || tz === 'America/Punta_Arenas' || tz === 'Pacific/Easter' ? 'CL' : 'OTRO';
 };
-let country = store.get(`${STORE_PREFIX}_country`) || guessCountry();
+// Si la landing solo vende en Chile, no se ofrece otro país ni precio en dólares.
+const SOLO_CL = TEXTOS.soloChile === true;
+let country = SOLO_CL ? 'CL' : (store.get(`${STORE_PREFIX}_country`) || guessCountry());
 const currency = () => (country === 'CL' ? 'CLP' : 'USD');
 
 function renderPrices() {
@@ -113,7 +115,8 @@ const COUNTRIES = [['CL', 'Chile'], ['AR', 'Argentina'], ['BO', 'Bolivia'], ['BR
   ['ES', 'España'], ['US', 'Estados Unidos'], ['GT', 'Guatemala'], ['HN', 'Honduras'], ['MX', 'México'], ['NI', 'Nicaragua'], ['PA', 'Panamá'], ['PY', 'Paraguay'],
   ['PE', 'Perú'], ['PR', 'Puerto Rico'], ['DO', 'República Dominicana'], ['UY', 'Uruguay'], ['VE', 'Venezuela'], ['XX', 'Otro país']];
 const sel = $('[data-co-country]');
-sel.innerHTML = COUNTRIES.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+sel.innerHTML = (SOLO_CL ? [['CL', 'Chile']] : COUNTRIES).map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+if (SOLO_CL) { sel.closest('.field').style.display = 'none'; const cambio = $('[data-currency-switch]'); if (cambio) cambio.style.display = 'none'; }
 
 let checkoutProduct;
 const escapeText = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

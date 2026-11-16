@@ -38,7 +38,7 @@
   </section>
 </main>
 <script type="module">
-  const api = path => "" + path;
+  const api = path => (['localhost', '127.0.0.1'].includes(location.hostname) ? '' : "") + path; // en este computador se usa la API local
   const cfg = {"avisoTitulo":"Modo demostración.","avisoTexto":"Esta pantalla reemplaza a la pasarela real mientras no esté conectada. No se cobra nada.","pagarCon":"Pagar con","orden":"Orden n.º","aprobado":"Simular pago aprobado","rechazado":"Simular pago rechazado","noEncontrada":"No encontramos esta orden.","incluido":"Incluido","tituloPagina":"Pago de prueba"};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmt = (s,d) => s.replace(/\{\{nombre\}\}/g,d.name || '').replace(/\{\{correo\}\}/g,d.email || '').replace(/\{\{total\}\}/g,()=>money(d.total,d.currency));

@@ -49,7 +49,7 @@
   <div class="thanks__pic" aria-hidden="true"></div>
 </main>
 <script type="module">
-  const api = path => "" + path;
+  const api = path => (['localhost', '127.0.0.1'].includes(location.hostname) ? '' : "") + path; // en este computador se usa la API local
   const cfg = {"tituloInicial":"Revisando tu pago…","orden":"Orden","medioPago":"Medio de pago","noEncontradaTitulo":"No encontramos tu orden","noEncontradaTexto":"Contacta al vendedor con el correo de tu compra.","pagadoTitulo":"Gracias por tu compra, {{nombre}}","pagadoTexto":"Tu pago está confirmado. Recibirás la confirmación de tu pedido en {{correo}}.","pagadoBoton":"","rechazadoTitulo":"El pago no se completó","rechazadoTexto":"No se hizo ningún cobro. Puedes intentarlo de nuevo con el mismo u otro medio de pago.","rechazadoBoton":"Intentar de nuevo","transferenciaTitulo":"Falta la transferencia","transferenciaTexto":"Transfiere {{total}} a los datos indicados e incluye tu número de orden en el comentario.","esperaTexto":"Esto toma unos segundos.","pendienteTitulo":"Tu pago está pendiente","pendienteTexto":"Te avisaremos por correo cuando se confirme el pago.","tituloPagina":"Gracias por tu compra","marca":"Cuello en Calma","numeroOrden":"n.º","comentario":"Comentario","imagen":""};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmt = (s,d) => s.replace(/\{\{nombre\}\}/g,d.name || '').replace(/\{\{correo\}\}/g,d.email || '').replace(/\{\{total\}\}/g,()=>money(d.total,d.currency));
@@ -82,7 +82,7 @@
       }
       $('[data-title]').textContent = fmt(cfg.pagadoTitulo, d);
       $('[data-lead]').textContent = fmt(cfg.pagadoTexto, d);
-      $('[data-actions]').innerHTML = `<a class="btn" href="${d.access_url.replace('/acceso.html', 'acceso.html')}">${esc(cfg.pagadoBoton)}</a>`;
+      $('[data-actions]').innerHTML = `<a class="btn" href="acceso.html?t=${encodeURIComponent(d.access_token || (d.access_url || '').split('t=')[1] || '')}">${esc(cfg.pagadoBoton)}</a>`;
     } else if (d.payment_status === 'refunded') {
       $('[data-title]').textContent = 'Esta compra fue reembolsada';
       $('[data-lead]').textContent = 'Devolvimos el dinero de esta orden. Si tienes dudas, responde el correo de tu compra.';

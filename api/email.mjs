@@ -21,7 +21,9 @@ function renderEmail(kind, o, site, product = {}) {
   const config={...defaults[key],...product.correos?.[key]};
   const color = (v, fallback) => /^#[0-9a-f]{3,8}$/i.test(v || '') ? v : fallback;
   const brand={name:product.marca || product.nombre || BRAND.name, accent:color(product.colores?.accent,BRAND.accent), accentInk:color(product.colores?.accentInk || product.colores?.['accent-ink'],BRAND.accentInk), bg:color(product.colores?.bg,BRAND.bg), ink:color(product.colores?.ink,BRAND.ink)};
-  const base=`${site}${product.slug ? '/l/'+encodeURIComponent(product.slug) : ''}`;
+  // Si la landing tiene dirección pública, los enlaces del correo apuntan ahí (no al computador local).
+  const publica=/^https:\/\//i.test(product.url || '') ? product.url.replace(/\/+$/,'') : '';
+  const base=publica || `${site}${product.slug ? '/l/'+encodeURIComponent(product.slug) : ''}`;
   // Correo de despacho: el botón lleva al seguimiento del transportista o, si no hay, a la página del pedido.
   const envio=o.envio || {};
   const link=kind==='shipped' ? (/^https?:\/\//i.test(envio.tracking_url || '') ? envio.tracking_url : `${base}/gracias.html?o=${encodeURIComponent(o.access_code || '')}`) : `${base}/acceso.html?t=${encodeURIComponent(o.download_token || '')}`;

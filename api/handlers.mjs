@@ -303,6 +303,8 @@ export async function orderStatus(req) {
     payment_status: o.payment_status, name: o.name.split(' ')[0], email: o.email,
     // "Sigue tu pedido" (productos físicos): estado del despacho y seguimiento.
     ...(o.product_type === 'physical' ? { fulfillment_status: o.fulfillment_status, shipment: await latestShipment(o.id) } : {}),
+    // La clave de acceso: la página de gracias arma con ella el enlace a acceso.html, en la carpeta donde esté publicada.
+    access_token: o.payment_status === 'paid' && o.product_type === 'digital' ? o.download_token : null,
     access_url: o.payment_status === 'paid' && o.product_type === 'digital' ? `${product?.slug ? '/l/' + encodeURIComponent(product.slug) : ''}/acceso.html?t=${o.download_token}` : null,
     bank: o.gateway === 'transfer' && o.payment_status === 'pending'
       ? [['Banco', 'BANK_NAME'], ['Tipo de cuenta', 'BANK_ACCOUNT_TYPE'], ['Número', 'BANK_ACCOUNT_NUMBER'], ['Titular', 'BANK_HOLDER'], ['RUT', 'BANK_RUT'], ['Correo', 'BANK_EMAIL']]

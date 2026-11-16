@@ -953,5 +953,9 @@
       "boton": "",
       "pie": "{{soporte}}"
     }
+  },
+  "url": "https://temple.lamanodominante.com",
+  "api": {
+    "base": "https://api.lamanodominante.com"
   }
 }
