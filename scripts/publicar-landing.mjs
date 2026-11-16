@@ -59,6 +59,10 @@ let padre = ''; try { padre = git(['rev-parse', '-q', '--verify', `refs/remotes/
 if (padre && git(['rev-parse', `${padre}^{tree}`]) === arbol) { console.log(`Sin cambios: lo publicado ya está al día (versión ${version}).`); process.exit(0); }
 const commit = git(['commit-tree', arbol, ...(padre ? ['-p', padre] : []), '-m', `Publicar ${slug} (${version})`]);
 git(['update-ref', `refs/heads/${rama}`, commit]);
-git(['push', '-q', 'origin', `${commit}:refs/heads/${rama}`], { stdio: 'inherit' });
+// En este computador "git push" a veces termina con código de error aunque haya subido bien,
+// así que el resultado se comprueba preguntándole a GitHub qué quedó en la rama.
+try { git(['push', 'origin', `${commit}:refs/heads/${rama}`], { stdio: 'pipe' }); } catch {}
+const remoto = git(['ls-remote', 'origin', `refs/heads/${rama}`]).split(/\s/)[0];
+if (remoto !== commit) { console.error('No se pudo subir a GitHub. Revisa tu conexión e inténtalo de nuevo.'); process.exit(1); }
 const peso = [...archivos.values()].reduce((n, c) => n + c.length, 0);
 console.log(`Publicado en la rama ${rama}: ${archivos.size} archivos, ${(peso / 1048576).toFixed(1)} MB, versión ${version}.`);

@@ -115,3 +115,32 @@ Para producción queda pendiente trasladar los archivos a un bucket privado de S
 - Lo demás se lo pides con tus palabras ("haz el titular más directo", "agrega una pregunta frecuente", "crea la imagen de portada") y lo trabaja el modelo de IA en 1 a 3 minutos.
 - Si la landing es digital y no tiene producto final, la IA lo pide al abrir.
 - El botón **Formularios** abre el modo avanzado de antes.
+
+## Publicar en línea (Hostinger)
+
+Hay dos piezas en línea. El panel y el constructor siguen en el computador local.
+
+**1. La API de ventas** (`api.lamanodominante.com`): aplicación Node.js desplegada desde la rama `main` con `npm start` (`server/prod.mjs`). Solo atiende checkout, aviso de Mercado Pago, estado de la orden, acceso, descargas y visitas. Variables de entorno, que se escriben en hPanel y nunca en el repositorio:
+
+| Variable | Valor |
+|---|---|
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | Los mismos de `.env.local` |
+| `PAYMENTS_MODE` | `test` para probar en línea con credenciales de prueba; `live` para cobrar de verdad |
+| `MP_ACCESS_TOKEN` | Access Token de Mercado Pago (de prueba o de producción, según el modo) |
+| `MP_WEBHOOK_SECRET` | Clave secreta del webhook de Mercado Pago |
+| `API_PUBLIC_URL` | `https://api.lamanodominante.com` |
+| `LANDING_ORIGINS` | Landings que pueden comprar, separadas por coma: `https://temple.lamanodominante.com` |
+| `RESEND_API_KEY`, `EMAIL_FROM`, `SUPPORT_EMAIL` | Correo: clave de Resend, remitente y correo de contacto |
+
+El servidor no arranca si falta una variable obligatoria y dice cuál. El webhook de Mercado Pago apunta a `https://api.lamanodominante.com/api/webhooks/mercadopago`.
+
+**2. Cada landing** (`<producto>.lamanodominante.com`): sitio estático desplegado desde su propia rama `web-<slug>`, que contiene solo los archivos públicos.
+
+```
+npm run construir -- <slug>
+npm run publicar -- <slug>
+```
+
+`publicar` crea o actualiza la rama `web-<slug>` en GitHub y Hostinger la despliega sola. La primera vez hay que crear el sitio del subdominio en Hostinger y conectarlo a esa rama. En `producto.json` de la landing van `url` (dirección pública) y `api.base` (la API). En el computador local la landing usa siempre la API local.
+
+Para subir el producto final sin pasar por el panel: `node --env-file=.env.local scripts/cargar-entregables.mjs` (el uso está al inicio del archivo). `npm run test:compra -- <slug>` hace una compra de prueba completa y descarga cada archivo.
