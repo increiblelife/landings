@@ -28,7 +28,7 @@
         "CLP": 4990,
         "USD": 500
       },
-      "entrega": "",
+      "entrega": [],
       "precio": {
         "CLP": 0,
         "USD": 0
@@ -55,5 +55,15 @@
   ],
   "garantia": {
     "dias": 0
+  },
+  "entrega": {
+    "principal": [
+      {
+        "id": "7c45cfce-77a0-4d48-8116-324fc4f320aa",
+        "nombre": "Guia de la huerta.txt",
+        "tipo": "archivo",
+        "ruta": "privado/7c45cfce-77a0-4d48-8116-324fc4f320aa.txt"
+      }
+    ]
   }
 }

@@ -8,6 +8,7 @@ import { pipeline } from 'node:stream/promises';
 import { templates, sendEmail } from '../api/email.mjs';
 import { fileURLToPath } from 'node:url';
 import { uploadDelivery, MAX_BYTES } from '../api/almacen.mjs';
+import { createClient } from '@supabase/supabase-js';
 import * as ia from './ia/index.mjs';
 import { ejecutar as ejecutarCodex } from './ia/codex-local.mjs';
 
@@ -317,7 +318,35 @@ async function review(dir) {
   const report = { texto: r.out, nota: Number(r.out.match(/Nota: (\d+)\/100/)?.[1] ?? 0), avisos: r.out.split(/\r?\n/).filter(x => x.startsWith('$')).map(x => { const [path, problema, sugerencia] = x.split(' | '); return {path, problema, sugerencia}; }) };
   await save(join(dir,'revision.json'), report); return report;
 }
-async function build(slug) { const dir=await folder(slug,true); await noLinks(dir); const p=await readJson(join(dir,'producto.json')); if(p.plantilla!=='p4-infoproducto') throw new Error('Plantilla inválida'); return run(process.execPath, [join(ROOT,'scripts/construir-landing.mjs'),slug]); }
+async function build(slug) {
+  const dir=await folder(slug,true); await noLinks(dir); const p=await readJson(join(dir,'producto.json')); if(p.plantilla!=='p4-infoproducto') throw new Error('Plantilla inválida');
+  const r=await run(process.execPath, [join(ROOT,'scripts/construir-landing.mjs'),slug]);
+  // Cada vez que la landing se construye, su producto queda al día en la base: de ahí salen los precios que se cobran.
+  if (r.code===0) await syncProduct(slug,p).catch(e=>{ r.out+=`\nAviso: la landing se construyó, pero no se pudo registrar el producto para vender (${e.message}).`; r.sinRegistrar=true; });
+  return r;
+}
+
+// Registra o actualiza la landing como producto en la base (tabla products). Sin esto no se puede comprar.
+// Las landings de ensayo (slug que empieza con "zz-" o "prueba-") nacen como datos de prueba.
+let dbClient;
+async function syncProduct(slug,p,status='active') {
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SECRET_KEY) throw new Error('faltan las claves de Supabase');
+  dbClient ||= createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession:false } });
+  const price=p.precios?.CLP?.price, compare=p.precios?.CLP?.compare_at;
+  if (!Number.isSafeInteger(price) || price<0) throw new Error('falta el precio en CLP');
+  const row={ slug, name:String(p.nombre || slug).slice(0,200), type:p.tipo==='physical' ? 'physical' : 'digital', status, template:p.tipo==='physical' ? 'P1' : 'P4', currency:'CLP',
+    price, compare_at_price:Number.isSafeInteger(compare) && compare>price ? compare : null, prices:p.precios, bonuses:p.bonos || [],
+    gateways_cl:p.pasarelas?.CL?.length ? p.pasarelas.CL : ['mercadopago','transfer'], gateways_intl:p.pasarelas?.internacional?.length ? p.pasarelas.internacional : ['transfer'],
+    content:{ tagline:p.tagline || '', guarantee_days:p.garantia?.dias || 0 } };
+  const { data:existing, error:e1 }=await dbClient.from('products').select('id').eq('slug',slug).maybeSingle();
+  if (e1) throw new Error(e1.message);
+  const { error }=existing ? await dbClient.from('products').update(row).eq('id',existing.id) : await dbClient.from('products').insert({ ...row, is_test:/^(zz-|prueba-)/.test(slug) });
+  if (error) throw new Error(error.message);
+}
+async function setProductStatus(slug,status) {
+  if (!dbClient && process.env.SUPABASE_URL) dbClient=createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession:false } });
+  await dbClient?.from('products').update({ status }).eq('slug',slug);
+}
 async function apiProduct(job, slug, ficha, original, instruction, conversation, settings) {
   const dir = await folder(slug);
   const paths = [join(ROOT, 'skills/humanizar-textos/SKILL.md'), join(process.env.USERPROFILE || '', '.codex/skills/humanizer/SKILL.md'), join(process.env.USERPROFILE || '', '.codex/skills/humanizar-texto-es/SKILL.md'), join(TEMPLATE, 'CAMPOS.md'), join(TEMPLATE, 'ejemplo.json')];
@@ -436,9 +465,9 @@ export function createBuilderHandler(authorize) { return async function(req) {
     if (req.method==='POST' && ['/duplicar','/archivar','/restaurar-archivo','/eliminar-archivo'].includes(route)) {
       const b=await req.json();
       if(route==='/duplicar') { if(!valid(b.nuevoSlug) || !String(b.nombre || '').trim()) throw new Error('Indica nombre y slug válidos'); const src=await folder(b.slug); await noLinks(src); const dst=await folder(b.nuevoSlug); if(await lstat(dst).catch(()=>null)) throw new Error('Ya existe una landing con ese slug'); await mkdir(dst); try { for(const name of ['producto.json','ficha.json','img','bloques']) { const source=join(src,name); if(await lstat(source).catch(()=>null)) await cp(source,join(dst,name),{recursive:true}); } const p=await readJson(join(dst,'producto.json')); p.slug=b.nuevoSlug; p.nombre=b.nombre.trim(); await save(join(dst,'producto.json'),p); const f=await readJson(join(dst,'ficha.json')).catch(()=>null); if(f){f.slug=b.nuevoSlug;f.nombre=p.nombre;await save(join(dst,'ficha.json'),f)} const r=await build(b.nuevoSlug); if(r.code) throw new Error(r.out); } catch(e) { await rm(dst,{recursive:true,force:true}); throw e; } return json({ok:true}); }
-      if(route==='/archivar') { if(b.slug==='metodo-temple') throw new Error('Esta landing está protegida'); if(active.has(b.slug)) throw new Error('Hay un trabajo en curso'); const dir=await folder(b.slug); await noLinks(dir); await mkdir(ARCHIVE,{recursive:true}); const id=b.slug+'--'+new Date().toISOString().replace(/[-:.]/g,''); await rename(dir,join(ARCHIVE,id)); return json({ok:true}); }
+      if(route==='/archivar') { if(b.slug==='metodo-temple') throw new Error('Esta landing está protegida'); if(active.has(b.slug)) throw new Error('Hay un trabajo en curso'); const dir=await folder(b.slug); await noLinks(dir); await mkdir(ARCHIVE,{recursive:true}); const id=b.slug+'--'+new Date().toISOString().replace(/[-:.]/g,''); await rename(dir,join(ARCHIVE,id)); await setProductStatus(b.slug,'archived').catch(()=>{}); return json({ok:true}); }
       const dir=await archived(b.id), p=await readJson(join(dir,'producto.json')); if(!valid(p.slug)) throw new Error('Slug inválido');
-      if(route==='/restaurar-archivo') { const dst=await folder(p.slug); if(await lstat(dst).catch(()=>null)) throw new Error('Ya existe una landing con ese slug'); await rename(dir,dst); return json({ok:true}); }
+      if(route==='/restaurar-archivo') { const dst=await folder(p.slug); if(await lstat(dst).catch(()=>null)) throw new Error('Ya existe una landing con ese slug'); await rename(dir,dst); await setProductStatus(p.slug,'active').catch(()=>{}); return json({ok:true}); }
       if(b.confirmacion!==p.slug) throw new Error('El slug de confirmación no coincide'); await rm(dir,{recursive:true}); return json({ok:true});
     }
     if (req.method==='GET' && route==='/landings') { const entries=await readdir(LANDINGS,{withFileTypes:true}); return json({landings: entries.filter(x=>x.isDirectory() && valid(x.name)).map(x=>x.name)}); }
@@ -535,7 +564,7 @@ export function createBuilderHandler(authorize) { return async function(req) {
       await restoreSnapshot(dir,cambio.version,b.slug); cambio.deshecho=true; chat.push({rol:'ia',texto:'Se deshizo el cambio.',deshecho:true}); await save(chatPath,chat); return json({ok:true,revision:await review(dir)});
     }
     if (req.method==='POST' && route==='/build') { const r=await build(b.slug); return json({ok:r.code===0, salida:r.out},r.code===0?200:400); }
-    if (req.method==='POST' && route==='/registrar') { const r=await run(process.execPath,[join(ROOT,'scripts/seed-metodo-temple.mjs'),b.slug,'--actualizar']); return json({ok:r.code===0,salida:r.out},r.code===0?200:400); }
+    if (req.method==='POST' && route==='/registrar') { await syncProduct(b.slug, await readJson(join(dir,'producto.json'))); return json({ok:true,salida:'Producto registrado: precios y bonos al día.'}); }
     return json({error:'No encontrado'},404);
   } catch(e) { return json({error:e.message},400); }
 }; }

@@ -1,5 +1,6 @@
 // Método Temple — comportamiento de la landing.
 const SLUG = "prueba-asistente";
+const api = path => "" + path;
 const STORE_PREFIX = SLUG === 'metodo-temple' ? 'temple' : SLUG.replaceAll('-', '_');
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -22,10 +23,11 @@ const sent = new Set();
 function track(event) {
   if (sent.has(event)) return; sent.add(event);
   const body = JSON.stringify({ slug: SLUG, session_id: sessionId, event, test, attribution, referrer: document.referrer || null, path: location.pathname, device });
-  if (navigator.sendBeacon) navigator.sendBeacon('/api/visit', new Blob([body], { type: 'application/json' }));
-  else fetch('/api/visit', { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => {});
+  if (navigator.sendBeacon) navigator.sendBeacon(api('/api/visit'), new Blob([body], { type: 'application/json' }));
+  else fetch(api('/api/visit'), { method: 'POST', headers: { 'content-type': 'application/json' }, body, keepalive: true }).catch(() => {});
 }
 track('view');
+const offer=document.querySelector('#oferta-t')?.closest('section'); if(offer){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){window.pixelEvent?.('view');observer.disconnect()}},{threshold:0.2});observer.observe(offer)}
 addEventListener('scroll', () => { if (scrollY > (document.body.scrollHeight - innerHeight) / 2) track('scroll_50'); }, { passive: true });
 
 // ---------------------------------------------------------------- moneda según país
@@ -125,7 +127,7 @@ async function loadCheckout() {
   const box = $('[data-co-gateways]');
   box.querySelectorAll('label').forEach((l) => l.remove());
   try {
-    const r = await fetch(`/api/product?slug=${SLUG}&country=${code === 'XX' ? 'US' : code}`);
+    const r = await fetch(api(`/api/product?slug=${SLUG}&country=${code === 'XX' ? 'US' : code}`));
     const p = await r.json();
     checkoutProduct = p;
     const extras = $('[data-co-extras]');
@@ -147,6 +149,7 @@ function openCheckout(e) {
   loadCheckout();
   dlg.showModal();
   track('checkout_start');
+  window.pixelEvent?.('checkout');
   setTimeout(() => $('#co-name').focus(), 50);
 }
 $$('[data-buy]').forEach((b) => b.addEventListener('click', openCheckout));
@@ -167,11 +170,10 @@ form.addEventListener('submit', async (e) => {
   err.textContent = ''; btn.disabled = true; const label = btn.textContent; btn.textContent = TEXTOS.cargando;
   track('checkout_submit');
   try {
-    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'content-type': 'application/json' },
+    const r = await fetch(api('/api/checkout'), { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ ...data, test, slug: SLUG, session_id: sessionId, attribution, referrer: document.referrer || null, landing_url: location.href }) });
     const out = await r.json();
     if (!r.ok) throw new Error(out.error || TEXTOS.errorOrden);
-    const base = location.pathname.startsWith('/l/') ? location.pathname.split('/').slice(0, 3).join('/') + '/' : '/';
-    location.href = new URL(out.redirect.replace(/^\//, ''), location.origin + base).href;
+    location.href = /^https?:\/\//i.test(out.redirect) ? out.redirect : new URL(out.redirect.replace(/^\//, ''), new URL('.', location.href)).href;
   } catch (x) { err.textContent = x.message; btn.disabled = false; btn.textContent = label; }
 });

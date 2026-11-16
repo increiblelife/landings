@@ -234,3 +234,17 @@ tbody tr:hover { background: #eef0f1; }
 .share-preview { max-width: 480px; border: 1px solid #d5dadd; border-radius: 8px; overflow: hidden; background: #f4f4f4; color: #222; }
 .share-preview img { width: 100%; aspect-ratio: 1.91; object-fit: cover; }
 .share-preview strong, .share-preview p, .share-preview small { display: block; margin: 8px 12px; }
+
+/* Entregables: lo que recibe quien compra */
+.entrega { margin: 28px 0; padding: 20px; border: 1px solid #cfd6db; border-radius: 6px; background: #f7f8f9; }
+.entrega--principal { border: 2px solid var(--accent); background: #fff; }
+.entrega h3 { margin: 0 0 6px; font-size: 17px; }
+.entrega > p { margin: 0 0 14px; color: #4a535b; font-weight: 400; }
+.entrega-vacia { padding: 10px 12px; border-left: 4px solid #c47a12; background: #fff6e5; color: #6b4400 !important; }
+.entrega-lista { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.entrega-lista li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background: #fff; border: 1px solid #dfe4e8; border-radius: 4px; }
+.entrega-lista span { display: grid; gap: 2px; min-width: 0; }
+.entrega-lista small { color: #4a535b; font-weight: 400; overflow-wrap: anywhere; }
+.entrega-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.entrega-acciones label { cursor: pointer; }
+.entrega-acciones small { color: #4a535b; font-weight: 400; }

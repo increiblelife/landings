@@ -38,6 +38,7 @@
   </section>
 </main>
 <script type="module">
+  const api = path => "" + path;
   const cfg = {"avisoTitulo":"Modo demostración.","avisoTexto":"Esta pantalla reemplaza a la pasarela real mientras no esté conectada. No se cobra nada.","pagarCon":"Pagar con","orden":"Orden n.º","aprobado":"Simular pago aprobado","rechazado":"Simular pago rechazado","noEncontrada":"No encontramos esta orden.","incluido":"Incluido","tituloPagina":"Pago de prueba"};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmt = (s,d) => s.replace(/\{\{nombre\}\}/g,d.name || '').replace(/\{\{correo\}\}/g,d.email || '').replace(/\{\{total\}\}/g,()=>money(d.total,d.currency));
@@ -46,7 +47,7 @@
   const consultar = async url => vista ? {ok: !['invalido','no-encontrada'].includes(vista), json: async () => ejemplo} : fetch(url);
   const o = new URLSearchParams(location.search).get('o');
   const money = (v, c) => c === 'CLP' ? '$' + v.toLocaleString('es-CL') : 'US$' + (v / 100).toFixed(2).replace(/\.00$/, '');
-  const r = await consultar('/api/order?o=' + o); const d = await r.json();
+  const r = await consultar(api('/api/order?o=' + encodeURIComponent(o))); const d = await r.json();
   if (!r.ok) { document.querySelector('[data-msg]').textContent = cfg.noEncontrada; }
   else {
     document.querySelector('[data-gw]').textContent = d.gateway_label;
@@ -60,7 +61,7 @@
   document.querySelectorAll('[data-pay]').forEach((b) => b.addEventListener('click', async () => {
     document.querySelectorAll('[data-pay]').forEach((x) => (x.disabled = true));
     if (vista) return;
-    await fetch('/api/demo/pay', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ o, outcome: b.dataset.pay }) });
+    await fetch(api('/api/demo/pay'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ o, outcome: b.dataset.pay }) });
     location.href = 'gracias.html?o=' + o;
   }));
 </script>

@@ -168,7 +168,16 @@ export function iniciarBuilder(opciones = {}) {
       <label class="builder-field"><span>País principal</span><select name="pais">${options(['Chile', 'México', 'Colombia', 'Perú', 'Argentina', 'Otro'], ficha.pais || 'Chile')}</select><small>El mercado al que te diriges.</small></label>`;
   }
   function deliveryList(key, entries) {
-    return `<fieldset><legend>Qué recibe el cliente</legend>${entries.map((e,i)=>`<div><strong>${esc(e.nombre)}</strong> (${esc(e.tipo)}) <button type="button" data-del-remove="${key}" data-index="${i}">Quitar</button></div>`).join('')}<label class="b-secondary">Subir archivo <input type="file" data-del-upload="${key}"></label> <button type="button" class="b-secondary" data-del-link="${key}">Agregar enlace</button><small> Archivos de hasta 500 MB.</small></fieldset>`;
+    const principal = key === 'principal';
+    const titulo = principal ? 'Producto final: lo que recibe quien compra' : 'Qué recibe el cliente con este bono';
+    const ayuda = principal
+      ? 'Sube aquí el archivo que la persona descarga después de pagar (PDF, ZIP, audio, video). También puedes poner un enlace. Queda guardado en privado: solo lo puede bajar quien pagó.'
+      : 'Sube el archivo de este bono o pon un enlace. Si el bono no entrega nada aparte, déjalo vacío.';
+    const lista = entries.length
+      ? `<ul class="entrega-lista">${entries.map((e,i)=>`<li><span><strong>${esc(e.nombre)}</strong><small>${e.tipo === 'archivo' ? 'Archivo subido' : 'Enlace: ' + esc(e.url || '')}</small></span><button type="button" class="link" data-del-remove="${key}" data-index="${i}">Quitar</button></li>`).join('')}</ul>`
+      : (principal ? '<p class="entrega-vacia" role="status">Todavía no has subido el producto. Si alguien compra ahora, no recibirá ningún archivo.</p>' : '');
+    return `<section class="entrega${principal ? ' entrega--principal' : ''}" data-entrega="${key}"><h3>${titulo}</h3><p>${ayuda}</p>${lista}
+      <div class="entrega-acciones"><label class="${principal ? 'b-primary' : 'b-secondary'}">Subir archivo<input type="file" data-del-upload="${key}" hidden></label><button type="button" class="b-secondary" data-del-link="${key}">Agregar enlace</button><small>Hasta 50 MB por archivo.</small></div></section>`;
   }
   const deliveryEntries = key => key === 'principal' ? ficha.entrega.principal : ficha.bonos[Number(key)].entrega;
   function pricesStep() {
@@ -453,7 +462,10 @@ export function iniciarBuilder(opciones = {}) {
   });
   root.addEventListener('change', async e => {
     try {
-      if (e.target.dataset.delUpload != null && e.target.files[0]) { const key=e.target.dataset.delUpload, file=e.target.files[0]; capture(); if(file.size>500*1024*1024) throw new Error('El archivo supera los 500 MB'); const headers={'content-type':'application/octet-stream'}; if(!opciones.api){const {data:{session}}=await sb.auth.getSession(); headers.authorization=`Bearer ${session?.access_token}`;} const response=await transport('/api/admin/builder/archivo?slug='+encodeURIComponent(slug)+'&nombre='+encodeURIComponent(file.name),{method:'POST',headers,body:file}); const data=await response.json(); if(!response.ok) throw new Error(data.error); deliveryEntries(key).push(data); render(); notify('Archivo subido. Guarda la ficha para conservar la entrega.'); return; }
+      if (e.target.dataset.delUpload != null && e.target.files[0]) { const key=e.target.dataset.delUpload, file=e.target.files[0]; capture(); if(file.size>50*1024*1024) throw new Error('El archivo supera los 50 MB. Comprímelo o divídelo en partes.'); notify('Subiendo "'+file.name+'"…'); const headers={'content-type':'application/octet-stream'}; if(!opciones.api){const {data:{session}}=await sb.auth.getSession(); headers.authorization=`Bearer ${session?.access_token}`;} const response=await transport('/api/admin/builder/archivo?slug='+encodeURIComponent(slug)+'&nombre='+encodeURIComponent(file.name),{method:'POST',headers,body:file}); const data=await response.json(); if(!response.ok) throw new Error(data.error); deliveryEntries(key).push(data); render();
+        // Se guarda de inmediato: así el archivo no se pierde si se cierra la página sin presionar "Siguiente".
+        try { await saveFicha(); notify('Archivo subido y guardado: "'+data.nombre+'".'); } catch (err) { notify('Archivo subido. Falta guardar: '+err.message); }
+        return; }
       if (e.target.name === 'bonusType') { capture(); render(); return; }
       if (e.target.dataset.path && e.target.matches('[data-medium-select]')) { setPath(e.target.dataset.path, selectedMedium(e.target.value, getPath(e.target.dataset.path))); render(); return; }
       if (e.target.dataset.active != null) producto.secciones[+e.target.dataset.active].activa = e.target.checked;
