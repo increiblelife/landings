@@ -45,15 +45,20 @@ function renderPrices() {
   const cur = currency(), p = PRICES[cur];
   const bonusTotal = p.bonuses.reduce((a, b) => a + b, 0);
   $$('[data-price]').forEach((el) => (el.textContent = money(p.price, cur)));
-  $$('[data-compare],[data-compare-text]').forEach((el) => (el.textContent = money(p.compare, cur)));
-  $('[data-save]').textContent = TEXTOS.ahorras + ' ' + money(p.compare - p.price, cur);
+  // Sin precio anterior (o si no es mayor que el precio) no se muestra tachado ni "Ahorras".
+  const hayOferta = p.compare > p.price, referencia = hayOferta ? p.compare : p.price;
+  const mostrar = (el, si) => { if (el) el.style.display = si ? '' : 'none'; };
+  $$('[data-compare],[data-compare-text]').forEach((el) => { el.textContent = money(referencia, cur); mostrar(el, hayOferta); });
+  mostrar($('[data-compare-text]')?.closest('.price-note'), hayOferta);
+  $('[data-save]').textContent = TEXTOS.ahorras + ' ' + money(p.compare - p.price, cur); mostrar($('[data-save]'), hayOferta);
   if ($('[data-bonus-total]')) $('[data-bonus-total]').textContent = money(bonusTotal, cur);
   $('[data-pay-text]').textContent = cur === 'CLP' ? TEXTOS.pagoCLP : TEXTOS.pagoUSD;
   $('[data-currency-switch]').textContent = cur === 'CLP' ? TEXTOS.monedaCLP : TEXTOS.monedaUSD;
   // oferta: valor de cada pieza y valor total
-  $$('[data-val=guia]').forEach(el => el.textContent = money(p.compare, cur));
+  $$('[data-val=guia]').forEach(el => el.textContent = money(referencia, cur));
   $$('[data-bonus-id]').forEach(el => el.textContent = money(Number(el.dataset[cur.toLowerCase()]), cur));
-  $('[data-total-value]').textContent = money(p.compare + bonusTotal, cur);
+  const totalEl = $('[data-total-value]');
+  if (totalEl) { totalEl.textContent = money(referencia + bonusTotal, cur); mostrar(totalEl.closest('p'), referencia + bonusTotal > p.price); }
 }
 $('[data-currency-switch]').addEventListener('click', () => { country = country === 'CL' ? 'OTRO' : 'CL'; store.set(`${STORE_PREFIX}_country`, country); renderPrices(); });
 

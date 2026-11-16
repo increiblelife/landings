@@ -34,6 +34,18 @@ Estados: **Corregido** (arreglado y vuelto a probar) · **Abierto** (falta) · *
 | 23 | Landing · celular | Dos botones "Comprar" a la vez (cabecera y barra fija). | Abrir la landing a 390 px y bajar. | Por verificar: corregido con CSS, falta verlo en pantalla |
 | 24 | Landing · franja superior | Quedaban separadores sueltos ("Despacho a domicilio dentro de Chile · ·") cuando el texto tenía una sola parte. | Landing creada por la IA con un aviso corto. | Corregido |
 | 25 | Constructor · validación | Los valores estándar se aplicaban después de validar, así que la landing igual fallaba. | Crear una landing con IA. | Corregido: se completan antes de validar |
+| 26 | Constructor · editar | Editar una landing obligaba a recorrer formularios, y la subida del producto final seguía siendo difícil de encontrar. | "Editar" en una landing. | Corregido: "Editar con la IA" abre un chat con la landing al lado. La IA pide el producto final dentro de la conversación |
+| 27 | Landing · precio | Sin precio anterior, la portada mostraba "$0 · Ahorras $-16.990" y una nota con "$0". | Crear una landing sin precio tachado. | Corregido: el tachado, el ahorro y la nota se ocultan |
+
+### Prueba completa de un producto digital creado y editado conversando (16-11-2026)
+
+Landing de ensayo `portafolio-listo` ("Portafolio Listo", una plantilla HTML para fotógrafos, marcada como dato de prueba):
+
+- Creación: con una sola descripción larga, la IA separó para quién es, qué resuelve, qué incluye, el precio y la firma (41 s) y preguntó solo lo que faltaba. Escribió la landing en 3 minutos y medio, al primer intento.
+- Edición por chat: al abrir, la IA avisó que faltaba el producto final y ofreció subirlo ahí mismo. Subí un archivo, quedó guardado en Supabase y asociado a la landing.
+- "Cambia el precio a 16990": pidió confirmación y lo aplicó en segundos; la API pasó a cobrar $16.990.
+- "Haz el titular más directo…": la IA lo cambió en 50 s ("Tu portafolio de fotografía" → "Sitio web listo para fotógrafos"). "Deshacer" lo devolvió al original sin tocar el precio.
+- Compra de prueba: orden por $16.990, pagada, y descarga del archivo desde Supabase con enlace firmado.
 
 ### Prueba completa de un producto físico creado conversando (16-11-2026)
 
@@ -49,8 +61,9 @@ Landing de ensayo `cuello-en-calma-2` ("Cuello en Calma", marcada como dato de p
 - **Productos físicos:** el panel todavía no muestra el enlace del proveedor ni el costo en la orden (están guardados en la ficha, en privado). Falta el seguimiento automático con el transportista.
 - **Reintento de creación:** si la creación falla y se empieza una conversación nueva con el mismo nombre, queda una landing vacía con el nombre anterior.
 - **Por ver en pantalla (el panel de vista previa estaba oculto durante la prueba):** los botones de despacho del panel, el formulario de dirección en la landing, la landing en celular y la subida de fotos y el dictado en el chat.
-- **Creación con producto digital por chat:** se probó completa con un producto físico; el camino digital comparte el mismo código, pero no se corrió de punta a punta.
-- **Tiempo de creación:** unos 7 minutos con imagen. La validación fallaba en el primer intento; con la corrección 25 debería bajar a 3 o 4 minutos.
+- **Vista de celular:** el panel de vista previa usado para probar no desplaza la página en tamaño celular, así que el arreglo de los dos botones "Comprar" (n.º 23) sigue sin verse en pantalla.
+- **En el editor conversacional no se probaron:** subir fotos y ubicarlas con la IA, crear la imagen de portada desde ahí, el dictado, agregar un enlace como producto, quitar un entregable, exportar el ZIP y los archivos de bonos.
+- **Edición conversacional de Temple:** no se abrió, para no modificar esa landing.
 - **Imágenes en el chat:** la IA recibe las fotos subidas y las usa, pero todavía no las "mira" para describirlas.
 - **Selector de imágenes:** muestra una lista larga de nombres de archivo en vez de miniaturas.
 - **Paso "Textos":** sigue siendo un formulario muy largo para quien lo abra en modo avanzado.

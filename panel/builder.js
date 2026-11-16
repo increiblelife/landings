@@ -1,4 +1,5 @@
 import { crearAsistente } from './asistente.js';
+import { crearConversacion } from './conversacion.js';
 const COLORS = {
   primary: '#0F2C32', accent: '#D4874A', bg2: '#9CC3A6',
   text: '#EDE7DC', muted: '#A3B6B8', secondary: '#14363D'
@@ -294,8 +295,8 @@ export function iniciarBuilder(opciones = {}) {
           let exists = false;
           try { exists = (await fetch('/l/' + encodeURIComponent(s) + '/', { method: 'HEAD' })).ok; } catch {}
           const status = exists ? 'Construida' : d.producto ? 'Textos listos' : 'Ficha';
-          return `<tr><td><strong>${esc(d.ficha?.nombre || d.producto?.nombre || s)}</strong>${adsForm(s, d.producto)}</td><td><span class="list-slug">${esc(s)}</span></td><td>${status}</td><td>${esc(new Date(d.modificado).toLocaleString('es-CL'))}</td><td><div class="row-actions"><a class="b-secondary" href="/l/${esc(s)}/" target="_blank" rel="noopener">Ver</a><button class="b-secondary" type="button" data-edit="${esc(s)}">Editar</button><button class="b-secondary" type="button" data-chat-landing="${esc(s)}">Pedir cambios a la IA</button><button class="b-secondary" type="button" data-copy-landing="${esc(s)}">Duplicar</button>${s !== 'metodo-temple' ? `<button class="b-secondary" type="button" data-archive="${esc(s)}">Archivar</button>` : ''}<button class="b-secondary" type="button" data-export="${esc(s)}">Exportar ZIP</button></div></td></tr>`;
-        } catch { return `<tr><td>${esc(s)}</td><td>${esc(s)}</td><td>Ficha</td><td>Sin revisión</td><td><button class="b-secondary" type="button" data-edit="${esc(s)}">Editar</button><button class="b-secondary" type="button" data-chat-landing="${esc(s)}">Pedir cambios a la IA</button></td></tr>`; }
+          return `<tr><td><strong>${esc(d.ficha?.nombre || d.producto?.nombre || s)}</strong>${adsForm(s, d.producto)}</td><td><span class="list-slug">${esc(s)}</span></td><td>${status}</td><td>${esc(new Date(d.modificado).toLocaleString('es-CL'))}</td><td><div class="row-actions"><a class="b-secondary" href="/l/${esc(s)}/" target="_blank" rel="noopener">Ver</a><button class="b-secondary" type="button" data-edit="${esc(s)}">Editar con la IA</button><button class="b-secondary" type="button" data-edit-form="${esc(s)}">Formularios</button><button class="b-secondary" type="button" data-copy-landing="${esc(s)}">Duplicar</button>${s !== 'metodo-temple' ? `<button class="b-secondary" type="button" data-archive="${esc(s)}">Archivar</button>` : ''}<button class="b-secondary" type="button" data-export="${esc(s)}">Exportar ZIP</button></div></td></tr>`;
+        } catch { return `<tr><td>${esc(s)}</td><td>${esc(s)}</td><td>Ficha</td><td>Sin revisión</td><td><button class="b-secondary" type="button" data-edit="${esc(s)}">Editar con la IA</button><button class="b-secondary" type="button" data-edit-form="${esc(s)}">Formularios</button></td></tr>`; }
       }));
       const target = root.querySelector('[data-list-content]');
       if (target) target.innerHTML = rows.length ? `<div class="landing-table"><table><thead><tr><th>Producto</th><th>Slug</th><th>Estado</th><th>Última modificación</th><th><span class="vh">Acciones</span></th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : '<div class="empty-state">Aún no tienes landings. Crea una para empezar.</div>';
@@ -364,6 +365,31 @@ export function iniciarBuilder(opciones = {}) {
     }
     const sample = root.querySelector('[data-font-sample]');
     if (sample) sample.style.fontFamily = `"${root.querySelector('[name=fuente]').value}", sans-serif`;
+  }
+  // Sube un archivo binario (producto final o imagen) con la sesión de la administradora.
+  async function subirBinario(ruta, file) {
+    const headers = { 'content-type': file.type || 'application/octet-stream' };
+    if (!opciones.api) { const { data: { session } } = await sb.auth.getSession(); headers.authorization = `Bearer ${session?.access_token}`; }
+    const response = await transport('/api/admin/builder' + ruta, { method: 'POST', headers, body: file });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || 'No se pudo subir el archivo');
+    return data;
+  }
+  async function descargarZip(s) {
+    const headers = {};
+    if (!opciones.api) { const { data: { session } } = await sb.auth.getSession(); headers.authorization = 'Bearer ' + session?.access_token; }
+    const response = await transport('/api/admin/builder/exportar?slug=' + encodeURIComponent(s), { headers });
+    if (!response.ok) throw new Error((await response.json()).error || 'No se pudo exportar');
+    const url = URL.createObjectURL(await response.blob()), a = document.createElement('a');
+    a.href = url; a.download = s + '.zip'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  // Editar conversando: el chat con la IA es la forma principal. Los formularios quedan como "modo avanzado".
+  let conversacion = null;
+  async function abrirConversacion(s, recienCreada = false) {
+    conversacion?.cerrar(); editing = false; chatOpen = false;
+    conversacion = await crearConversacion({ root, request, subirBinario, descargarZip, slug: s, recienCreada,
+      volver: () => { conversacion = null; editing = false; list(); },
+      modoAvanzado: (x) => { conversacion = null; load(x); } });
   }
   async function upload(file) {
     if (!slug) throw new Error('Completa la dirección de la landing antes de subir medios.');
@@ -526,13 +552,14 @@ export function iniciarBuilder(opciones = {}) {
         limpiar(); editing = false;
         crearAsistente({ root, request, paletas: PALETTES, clavesColor: Object.keys(COLORS),
           subirMedio: async (file, s) => { slug = s; return upload(file); },
-          alTerminar: async (s) => { await load(s); chatOpen = true; step = 4; render(); },
+          alTerminar: (s) => abrirConversacion(s, true),
           modoAvanzado: () => { limpiar(); editing = true; render(); },
           volver: () => { limpiar(); editing = false; list(); } });
         return;
       }
-      if (b.dataset.chatLanding) { await load(b.dataset.chatLanding); chatOpen = true; return render(); }
-      if (b.dataset.edit) return await load(b.dataset.edit);
+      if (b.dataset.chatLanding) return abrirConversacion(b.dataset.chatLanding);
+      if (b.dataset.edit) return abrirConversacion(b.dataset.edit);
+      if (b.dataset.editForm) return await load(b.dataset.editForm);
       if (b.hasAttribute('data-chat-open')) { capture(); chatOpen = true; render(); root.querySelector('[data-chat-input]')?.focus(); return; }
       if (b.hasAttribute('data-chat-close')) { chatOpen = false; return render(); }
       if (b.dataset.chatChip) { root.querySelector('[data-chat-input]').value = b.dataset.chatChip; root.querySelector('[data-chat-input]').focus(); return; }

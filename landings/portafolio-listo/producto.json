@@ -1,0 +1,556 @@
+{
+  "plantilla": "p4-infoproducto",
+  "slug": "portafolio-listo",
+  "nombre": "Portafolio Listo",
+  "nombreLegal": "Portafolio Listo",
+  "marca": "Estudio Claro",
+  "marcaLogo": "ESTUDIO CLARO",
+  "tipo": "digital",
+  "meta": {
+    "title": "Portafolio Listo | Estudio Claro",
+    "description": "Plantilla HTML para fotógrafos que empiezan, con galería, página de contacto y guía en PDF.",
+    "themeColor": "#252D35",
+    "og": {}
+  },
+  "colores": {
+    "primary": "#252D35",
+    "accent": "#D09365",
+    "bg2": "#C9D3D7",
+    "text": "#F4F4F1",
+    "muted": "#91A0A7",
+    "secondary": "#414E58"
+  },
+  "fuentes": [],
+  "precios": {
+    "CLP": {
+      "price": 16990,
+      "compare_at": 0
+    },
+    "USD": {
+      "price": 1800,
+      "compare_at": 0
+    }
+  },
+  "bonos": [],
+  "pasarelas": {
+    "CL": [],
+    "internacional": []
+  },
+  "vendedor": {
+    "nombre": "",
+    "rut": "",
+    "domicilio": "",
+    "correo": "",
+    "privacidad": "",
+    "fecha": "",
+    "anio": "",
+    "garantia": ""
+  },
+  "imagenes": [],
+  "videos": [],
+  "secciones": [
+    {
+      "tipo": "masthead",
+      "activa": true,
+      "texto": "Una plantilla para mostrar tu trabajo",
+      "boton": "Comprar",
+      "navPasos": "Cómo funciona",
+      "navContenido": "Qué incluye",
+      "navFaq": "Preguntas"
+    },
+    {
+      "tipo": "hero",
+      "activa": true,
+      "titulo": "Tu portafolio de fotografía",
+      "bajada": "Una plantilla HTML para fotógrafos que empiezan y quieren tener su propio sitio web.",
+      "imagen": "",
+      "alt": "",
+      "boton": "Comprar Portafolio Listo",
+      "beneficios": [
+        "Galería para tus fotos",
+        "Página de contacto",
+        "Guía en PDF para editarla sin programar"
+      ]
+    },
+    {
+      "tipo": "pains",
+      "activa": true,
+      "titulo": "Dale a tus fotos un lugar propio",
+      "bajada": "Si muestras tu trabajo solo en Instagram, un sitio te permite reunirlo en otro lugar.",
+      "items": [
+        {
+          "titulo": "Tu trabajo en una galería",
+          "texto": "Reúne tus fotos en una página que puedes mostrar a posibles clientes.",
+          "imagen": "",
+          "alt": ""
+        },
+        {
+          "titulo": "Un espacio para contactarte",
+          "texto": "La plantilla incluye una página de contacto junto a tu portafolio.",
+          "imagen": "",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "tipo": "pasos",
+      "activa": true,
+      "titulo": "Cómo funciona",
+      "bajada": "La plantilla viene lista para abrir en el navegador.",
+      "items": [
+        {
+          "titulo": "Abre la plantilla",
+          "texto": "Abre los archivos HTML en tu navegador para ver el portafolio.",
+          "imagen": "",
+          "alt": ""
+        },
+        {
+          "titulo": "Cambia fotos y textos",
+          "texto": "Sigue la guía en PDF para reemplazar el contenido sin saber programar.",
+          "imagen": "",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "tipo": "bloque-propio",
+      "activa": false,
+      "titulo": "Bloque interactivo",
+      "bajada": "Explica cómo usarlo.",
+      "valorInicial": 5,
+      "min": 0,
+      "max": 10,
+      "textoInicial": "Escribe aquí la indicación inicial",
+      "etiqueta": "Nivel"
+    },
+    {
+      "tipo": "fases-rutas",
+      "activa": false,
+      "titulo": "Etapas del método",
+      "bajada": "Resume el recorrido.",
+      "fases": [
+        {
+          "titulo": "Etapa uno",
+          "etiqueta": "Nombre",
+          "texto": "Describe la etapa."
+        }
+      ],
+      "tituloRutas": "Elige una ruta",
+      "rutas": [
+        {
+          "titulo": "Ruta A",
+          "texto": "Describe esta ruta."
+        }
+      ]
+    },
+    {
+      "tipo": "galeria",
+      "activa": false,
+      "titulo": "Mira el producto",
+      "items": [
+        {
+          "titulo": "Imagen uno",
+          "texto": "Escribe aquí una descripción.",
+          "imagen": "",
+          "alt": ""
+        }
+      ]
+    },
+    {
+      "tipo": "capitulos",
+      "activa": false,
+      "titulo": "Qué incluye",
+      "bajada": "Presenta el contenido.",
+      "items": [
+        {
+          "titulo": "Capítulo uno",
+          "texto": "Describe el capítulo."
+        }
+      ]
+    },
+    {
+      "tipo": "para-quien",
+      "activa": true,
+      "titulo": "¿Es para ti?",
+      "si": [
+        {
+          "texto": "Eres fotógrafo independiente y estás empezando."
+        },
+        {
+          "texto": "Todavía no tienes sitio web y quieres mostrar tus fotos en un portafolio."
+        }
+      ],
+      "no": [
+        {
+          "texto": "Buscas un sitio hecho a medida o funciones distintas de las descritas."
+        }
+      ],
+      "tituloNo": "Puede que no sea para ti si…"
+    },
+    {
+      "tipo": "oferta",
+      "activa": true,
+      "titulo": "Qué incluye Portafolio Listo",
+      "bajada": "Una plantilla digital para preparar tu portafolio.",
+      "items": [
+        {
+          "titulo": "Plantilla HTML",
+          "texto": "Incluye una galería para mostrar tus fotos y una página de contacto.",
+          "imagen": "",
+          "alt": ""
+        },
+        {
+          "titulo": "Guía en PDF",
+          "texto": "Te explica cómo cambiar las fotos y los textos sin saber programar.",
+          "imagen": "",
+          "alt": ""
+        }
+      ],
+      "totalLabel": "Precio",
+      "hoyLabel": "Precio"
+    },
+    {
+      "tipo": "autor",
+      "activa": true,
+      "titulo": "Creado por Estudio Claro",
+      "texto": [
+        "Estudio Claro creó Portafolio Listo para fotógrafos que recién empiezan."
+      ],
+      "firma": "Estudio Claro",
+      "imagen": "",
+      "alt": ""
+    },
+    {
+      "tipo": "garantia",
+      "activa": true,
+      "titulo": "Garantía de 7 días",
+      "dias": 7,
+      "texto": "Portafolio Listo cuenta con una garantía de 7 días. Revisa sus condiciones antes de comprar."
+    },
+    {
+      "tipo": "faq",
+      "activa": true,
+      "titulo": "Preguntas frecuentes",
+      "preguntas": [
+        {
+          "pregunta": "¿Necesito saber programar?",
+          "respuesta": "No. La guía en PDF explica cómo cambiar las fotos y los textos sin saber programar."
+        },
+        {
+          "pregunta": "¿Qué incluye la plantilla?",
+          "respuesta": "Incluye una galería, una página de contacto y una guía en PDF para cambiar fotos y textos."
+        },
+        {
+          "pregunta": "¿Cómo puedo verla?",
+          "respuesta": "La plantilla está lista para abrir en el navegador."
+        },
+        {
+          "pregunta": "¿Tiene garantía?",
+          "respuesta": "Sí, tiene una garantía de 7 días. Consulta sus condiciones antes de comprar."
+        }
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "activa": true,
+      "titulo": "Prepara tu portafolio",
+      "bajada": "Elige tus fotos y cambia el contenido de la plantilla con ayuda de la guía.",
+      "boton": "Comprar Portafolio Listo"
+    },
+    {
+      "tipo": "footer",
+      "activa": true,
+      "columnas": [
+        {
+          "titulo": "Información",
+          "items": [
+            {
+              "texto": "Términos y condiciones",
+              "url": "legal/terminos.html"
+            },
+            {
+              "texto": "Privacidad",
+              "url": "legal/privacidad.html"
+            },
+            {
+              "texto": "Garantía",
+              "url": "legal/garantia.html"
+            }
+          ]
+        }
+      ],
+      "autor": "Estudio Claro"
+    },
+    {
+      "tipo": "barra-fija",
+      "activa": true,
+      "titulo": "Portafolio Listo",
+      "boton": "Comprar"
+    },
+    {
+      "tipo": "checkout",
+      "activa": true,
+      "titulo": "Tus datos para el acceso",
+      "terminos": "Al continuar aceptas los términos y condiciones.",
+      "boton": "Ir a pagar",
+      "legalGarantia": "Garantía de {dias} días según sus"
+    },
+    {
+      "tipo": "video",
+      "activa": false,
+      "titulo": "",
+      "bajada": "",
+      "medio": "",
+      "texto": "",
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "texto-imagen",
+      "activa": false,
+      "titulo": "",
+      "texto": "",
+      "vinetas": [],
+      "medio": "",
+      "boton": "",
+      "accion": "comprar",
+      "url": "",
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "comparacion",
+      "activa": false,
+      "titulo": "",
+      "columnaA": {
+        "titulo": "",
+        "items": []
+      },
+      "columnaB": {
+        "titulo": "",
+        "items": []
+      },
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "tabla",
+      "activa": false,
+      "titulo": "",
+      "encabezados": [],
+      "filas": [],
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "llamada",
+      "activa": false,
+      "titulo": "",
+      "texto": "",
+      "boton": "",
+      "accion": "comprar",
+      "url": "",
+      "medio": "",
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "testimonios",
+      "activa": false,
+      "titulo": "",
+      "items": [],
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    },
+    {
+      "tipo": "imagen-completa",
+      "activa": false,
+      "medio": "",
+      "leyenda": "",
+      "diseno": {
+        "fondo": "",
+        "posicionMedio": ""
+      }
+    }
+  ],
+  "textos": {
+    "ahorras": "Ahorras",
+    "bonoSingular": "+ Bono incluido:",
+    "bonoPlural": "+ Bonos incluidos:",
+    "valor": "valor",
+    "pagoCLP": "Elige un medio de pago",
+    "pagoUSD": "Elige un medio de pago",
+    "monedaCLP": "¿Estás fuera de Chile? Ver precio en dólares",
+    "monedaUSD": "¿Estás en Chile? Ver precio en pesos",
+    "gratis": "Gratis",
+    "agregalo": "Agrégalo por",
+    "incluido": "Incluido",
+    "total": "Total",
+    "pais": "País",
+    "nombre": "Nombre y apellido",
+    "correo": "Correo",
+    "telefono": "Teléfono",
+    "rut": "RUT",
+    "opcional": "(opcional)",
+    "cerrar": "Cerrar",
+    "conectorLegal": "y la",
+    "garantiaLegal": "Garantía de {dias} días según sus",
+    "errorNombre": "Escribe tu nombre.",
+    "errorCorreo": "Revisa tu correo: ahí te llega el acceso.",
+    "errorPago": "Elige un medio de pago.",
+    "cargando": "Preparando tu pago…",
+    "errorCarga": "No pudimos cargar los medios de pago. Revisa tu conexión.",
+    "errorOrden": "No pudimos crear tu orden",
+    "agregar": "Agregar",
+    "por": "por"
+  },
+  "entrega": {
+    "principal": [
+      {
+        "id": "6dcf2b1b-de11-4eac-bbee-6742851d79bc",
+        "nombre": "Portafolio Listo - plantilla.zip",
+        "tipo": "archivo",
+        "ruta": "privado/6dcf2b1b-de11-4eac-bbee-6742851d79bc.zip"
+      }
+    ]
+  },
+  "correos": {
+    "acceso": {
+      "asunto": "Tu acceso a {{producto}}",
+      "titulo": "Tu compra está disponible, {{nombre}}",
+      "texto": "Tu pago está confirmado. En el enlace encontrarás los contenidos de tu compra.",
+      "boton": "Ver mi compra",
+      "pie": "{{soporte}}"
+    },
+    "transferencia": {
+      "asunto": "Datos para tu transferencia · orden n.º {{orden}}",
+      "titulo": "Datos de pago para tu orden",
+      "texto": "Transfiere {{total}} con los datos indicados abajo e incluye el número de orden {{orden}}. El acceso se envía cuando se confirme el pago.\n\n{{banco}}",
+      "boton": "",
+      "pie": "{{soporte}}"
+    },
+    "confirmacion": {
+      "asunto": "Confirmación de tu orden n.º {{orden}}",
+      "titulo": "Recibimos tu orden, {{nombre}}",
+      "texto": "Tu orden de {{producto}} fue registrada. Puedes consultar su estado con el número {{orden}}.",
+      "boton": "",
+      "pie": "{{soporte}}"
+    }
+  },
+  "paginas": {
+    "gracias": {
+      "tituloInicial": "Revisando tu pago…",
+      "orden": "Orden",
+      "medioPago": "Medio de pago",
+      "noEncontradaTitulo": "No encontramos tu orden",
+      "noEncontradaTexto": "Si pagaste, ten a mano el correo que usaste en la compra para consultar tu orden.",
+      "pagadoTitulo": "Listo, {{nombre}}. Ya puedes empezar",
+      "pagadoTexto": "Tu pago está confirmado. También te enviamos el acceso a {{correo}}, para que lo tengas siempre a mano.",
+      "pagadoBoton": "Ver mi compra",
+      "rechazadoTitulo": "El pago no se completó",
+      "rechazadoTexto": "No se hizo ningún cobro. Puedes intentarlo de nuevo con el mismo u otro medio de pago.",
+      "rechazadoBoton": "Intentar de nuevo",
+      "transferenciaTitulo": "Gracias, {{nombre}}. Falta la transferencia",
+      "transferenciaTexto": "Transfiere {{total}} a los datos de abajo e indica tu número de orden en el comentario. Apenas la confirmemos, te llega el acceso a {{correo}}.",
+      "esperaTexto": "Esto toma unos segundos.",
+      "pendienteTitulo": "Tu pago está pendiente",
+      "pendienteTexto": "Apenas la plataforma de pago lo confirme, te llega el acceso por correo.",
+      "tituloPagina": "Gracias por tu compra",
+      "marca": "Estudio Claro",
+      "numeroOrden": "n.º",
+      "comentario": "Comentario"
+    },
+    "acceso": {
+      "tituloInicial": "Abriendo tu compra…",
+      "invalidoTitulo": "Este enlace no es válido",
+      "invalidoTexto": "Revisa el enlace en el correo de tu compra.",
+      "validoTitulo": "Bienvenido, {{nombre}}",
+      "validoTexto": "Aquí encontrarás los contenidos de tu compra.",
+      "tituloPagina": "Tu compra | Portafolio Listo",
+      "compraTitulo": "Tu compra",
+      "descargar": "Descargar",
+      "abrir": "Abrir"
+    },
+    "pagoDemo": {
+      "avisoTitulo": "Modo demostración.",
+      "avisoTexto": "Esta pantalla reemplaza a la pasarela real mientras no esté conectada. No se cobra nada.",
+      "pagarCon": "Pagar con",
+      "orden": "Orden n.º",
+      "aprobado": "Simular pago aprobado",
+      "rechazado": "Simular pago rechazado",
+      "noEncontrada": "No encontramos esta orden.",
+      "incluido": "Incluido",
+      "tituloPagina": "Pago de prueba"
+    }
+  },
+  "legales": {
+    "terminos": {
+      "titulo": "Términos y condiciones",
+      "actualizado": "",
+      "secciones": [
+        {
+          "titulo": "Datos pendientes",
+          "texto": "<p>Los datos del vendedor y las condiciones de compra, entrega y uso están pendientes de confirmación.</p>"
+        },
+        {
+          "titulo": "Producto",
+          "texto": "<p>{{producto.nombre}} es una plantilla HTML de portafolio con galería, página de contacto y guía en PDF.</p>"
+        }
+      ]
+    },
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "actualizado": "",
+      "secciones": [
+        {
+          "titulo": "Datos pendientes",
+          "texto": "<p>La identidad y los datos de contacto del responsable y las condiciones de tratamiento de datos personales están pendientes de confirmación.</p>"
+        }
+      ]
+    },
+    "garantia": {
+      "titulo": "Garantía",
+      "actualizado": "",
+      "secciones": [
+        {
+          "titulo": "Garantía de {{garantia.dias}} días",
+          "texto": "<p>Las condiciones y el procedimiento para solicitar la garantía están pendientes de confirmación.</p>"
+        }
+      ]
+    }
+  },
+  "seguimiento": {
+    "meta": {
+      "pixelId": "",
+      "activo": false
+    },
+    "google": {
+      "id": "",
+      "conversionLabel": "",
+      "activo": false
+    },
+    "tiktok": {
+      "pixelId": "",
+      "activo": false
+    }
+  },
+  "api": {
+    "base": ""
+  },
+  "url": "",
+  "garantia": {
+    "dias": 7
+  }
+}

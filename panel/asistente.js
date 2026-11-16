@@ -170,7 +170,7 @@ export function crearAsistente({ root, request, subirMedio, paletas, clavesColor
         try { const c = await request('/cambios', 'POST', { slug, instruccion: 'Crea la imagen de portada' }); await esperarTrabajo(c.id, 'Creando imagen'); } catch (e) { f.avisoImagen = e.message; }
       }
       quitarEspera(); ocupado = false; paso = { id: 'listo', chipsAhora: [], listo: true };
-      mensajes.push({ rol: 'ia', html: `<p><strong>¡Tu landing está lista!</strong> Así quedó. ${f.avisoImagen ? 'No pude crear la imagen de portada (' + esc(f.avisoImagen) + '); puedes pedírmela de nuevo en "Pedir cambios".' : ''}</p><iframe class="as-vista" title="Vista previa de la landing" src="/l/${esc(slug)}/?t=${Date.now()}"></iframe><p>${fisico() ? '' : 'Te falta subir el producto final (el archivo que recibe quien compra): está en "Editar" → paso 2. '}Ahora puedes pedirme cambios conversando o abrirla para revisarla.</p>` });
+      mensajes.push({ rol: 'ia', html: `<p><strong>¡Tu landing está lista!</strong> Así quedó. ${f.avisoImagen ? 'No pude crear la imagen de portada (' + esc(f.avisoImagen) + '); puedes pedírmela de nuevo en "Pedir cambios".' : ''}</p><iframe class="as-vista" title="Vista previa de la landing" src="/l/${esc(slug)}/?t=${Date.now()}"></iframe><p>${fisico() ? '' : 'En el paso siguiente te pido el producto final (el archivo que recibe quien compra). '}Después puedes pedirme cambios conversando.</p>` });
       pintar();
     } catch (e) {
       quitarEspera(); ocupado = false; paso = { id: 'resumen', chipsAhora: [], final: true };
@@ -212,7 +212,7 @@ export function crearAsistente({ root, request, subirMedio, paletas, clavesColor
     const chips = paso?.chipsAhora || [];
     const muestras = paso?.paletas ? `<div class="as-paletas">${Object.entries(paletas).map(([n, c]) => `<button type="button" data-as-chip="${esc(n)}" title="${esc(n)}"><span>${c.slice(0, 4).map((x) => `<i style="background:${esc(x)}"></i>`).join('')}</span>${esc(n)}</button>`).join('')}</div>` : '';
     const acciones = paso?.final ? '<div class="as-chips"><button type="button" class="b-primary" data-as-crear>Crear mi landing</button><button type="button" class="b-secondary" data-as-reiniciar>Empezar de nuevo</button></div>'
-      : paso?.listo ? `<div class="as-chips"><button type="button" class="b-primary" data-as-abrir>Pedir cambios o editar</button><a class="b-secondary" href="/l/${esc(slug)}/" target="_blank" rel="noopener">Abrir en pestaña nueva</a></div>`
+      : paso?.listo ? `<div class="as-chips"><button type="button" class="b-primary" data-as-abrir>${fisico() ? 'Seguir: ajustar la landing' : 'Seguir: subir el producto final'}</button><a class="b-secondary" href="/l/${esc(slug)}/" target="_blank" rel="noopener">Abrir en pestaña nueva</a></div>`
       : `${muestras}<div class="as-chips">${chips.map((c) => `<button type="button" class="b-secondary" data-as-chip="${esc(c)}">${esc(c)}</button>`).join('')}${paso?.fotos ? '<label class="b-secondary">Subir fotos<input type="file" accept="image/*" multiple hidden data-as-fotos></label>' : ''}</div>`;
     const escribir = paso && !paso.final && !paso.listo && paso.id !== 'creando' && !paso.soloChips;
     root.innerHTML = `<div class="asistente" data-as-zona>

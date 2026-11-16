@@ -1,0 +1,47 @@
+{
+  "slug": "portafolio-listo",
+  "nombre": "Portafolio Listo",
+  "url": "",
+  "plantilla": "p4-infoproducto",
+  "tipo": "digital",
+  "queEs": "Una plantilla HTML de portafolio para fotógrafos que recién empiezan.",
+  "paraQuien": "Fotógrafos independientes que no tienen sitio web.",
+  "problema": "Pierden clientes por mostrar su trabajo solo en Instagram.",
+  "comoFunciona": "Viene lista para abrir en el navegador e incluye una galería, una página de contacto y una guía en PDF para cambiar las fotos y los textos sin saber programar.",
+  "autor": "Estudio Claro",
+  "tono": "directo",
+  "pais": "Chile",
+  "precios": {
+    "CLP": {
+      "price": 16990,
+      "compare_at": 0
+    },
+    "USD": {
+      "price": 1800,
+      "compare_at": 0
+    }
+  },
+  "garantia": {
+    "dias": 7
+  },
+  "bonos": [],
+  "imagenes": [],
+  "entrega": {
+    "principal": [
+      {
+        "id": "6dcf2b1b-de11-4eac-bbee-6742851d79bc",
+        "nombre": "Portafolio Listo - plantilla.zip",
+        "tipo": "archivo",
+        "ruta": "privado/6dcf2b1b-de11-4eac-bbee-6742851d79bc.zip"
+      }
+    ]
+  },
+  "colores": {
+    "primary": "#252D35",
+    "accent": "#D09365",
+    "bg2": "#C9D3D7",
+    "text": "#F4F4F1",
+    "muted": "#91A0A7",
+    "secondary": "#414E58"
+  }
+}

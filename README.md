@@ -107,3 +107,11 @@ Para producción queda pendiente trasladar los archivos a un bucket privado de S
 - `npm run qa` inicia el servidor local con una puerta de prueba. La clave queda en `.qa/token` y se entra con `/panel/?qa=<clave>`. Solo funciona en este computador y nunca en modo real.
 - `npm run qa:borrar` elimina el usuario de prueba. Hazlo antes de poner el panel en línea.
 - Los hallazgos de cada revisión se anotan en `QA.md`.
+
+## Editar una landing conversando
+
+- En **Landings**, el botón **Editar con la IA** abre un chat con la landing al lado (vista de escritorio o celular).
+- La IA hace al instante lo simple: subir el producto final (botón o arrastrando el archivo), cambiar el precio (pide confirmación), el envío, agregar un enlace como producto, deshacer el último cambio y exportar el ZIP.
+- Lo demás se lo pides con tus palabras ("haz el titular más directo", "agrega una pregunta frecuente", "crea la imagen de portada") y lo trabaja el modelo de IA en 1 a 3 minutos.
+- Si la landing es digital y no tiene producto final, la IA lo pide al abrir.
+- El botón **Formularios** abre el modo avanzado de antes.

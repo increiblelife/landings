@@ -1,0 +1,17 @@
+[
+  {
+    "rol": "usuario",
+    "texto": "Haz el titular más directo, que diga claramente que es un sitio web listo para fotógrafos"
+  },
+  {
+    "rol": "ia",
+    "texto": "Cambié el titular principal para indicar que es un sitio web listo para fotógrafos.",
+    "version": "2026-11-16T06-15-08.701Z.json",
+    "deshecho": true
+  },
+  {
+    "rol": "ia",
+    "texto": "Se deshizo el cambio.",
+    "deshecho": true
+  }
+]
