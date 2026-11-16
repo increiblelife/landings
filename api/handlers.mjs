@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { createHash } from 'node:crypto';
 import { templates, sendEmail, loadLanding } from './email.mjs';
 import { gateways, decide } from './pasarelas/index.mjs';
+import { signedDeliveryUrl } from './almacen.mjs';
 
 const env = (k) => (globalThis.Deno ? Deno.env.get(k) : process.env[k]);
 const db = createClient(env('SUPABASE_URL'), env('SUPABASE_SECRET_KEY'), { auth: { persistSession: false } });
@@ -335,9 +336,21 @@ export async function download(req) {
   if (!o || o.payment_status !== 'paid') return bad('Enlace inválido o pago pendiente', 404);
   const { data: p } = await db.from('products').select('slug').eq('id', o.product_id).maybeSingle();
   const matches = (await purchasedDeliveries(o)).flatMap(g => g.entregables).filter(e => e.id === id && e.tipo === 'archivo');
-  if (matches.length !== 1 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p?.slug || '') || globalThis.Deno) return bad('Archivo no encontrado', 404);
+  if (matches.length !== 1 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p?.slug || '')) return bad('Archivo no encontrado', 404);
   const entry = matches[0];
   if (!/^privado\/[a-zA-Z0-9-]+\.[a-zA-Z0-9]+$/.test(entry.ruta || '')) return bad('Archivo no encontrado', 404);
+  const extension = entry.ruta.split('.').pop();
+  const name = String(entry.nombre || 'archivo').replace(/[\r\n/\\]/g, ' ').trim();
+  const filename = name.toLowerCase().endsWith('.' + extension.toLowerCase()) ? name : `${name}.${extension}`;
+  // Entrega desde el depósito privado de Supabase: enlace firmado que vence en un minuto.
+  // Se pide de nuevo en cada descarga, así que al reembolsar la orden deja de funcionar.
+  const signed = await signedDeliveryUrl(p.slug, entry.ruta, filename).catch(() => null);
+  if (signed) {
+    await db.from('order_events').insert({ order_id: o.id, type: 'download', data: { id } });
+    return new Response(null, { status: 302, headers: { location: signed, 'cache-control': 'no-store' } });
+  }
+  // Respaldo solo en el computador local: un archivo que aún no se ha subido al depósito.
+  if (globalThis.Deno || isLive()) return bad('Archivo no encontrado', 404);
   const { realpath, stat } = await import('node:fs/promises');
   const { join, dirname, resolve } = await import('node:path');
   const { fileURLToPath } = await import('node:url');
@@ -346,9 +359,6 @@ export async function download(req) {
   try { const root = await realpath(base); if (root !== resolve(base)) throw new Error(); file = await realpath(join(base, entry.ruta.slice(8))); if (dirname(file) !== root || !(await stat(file)).isFile()) throw new Error(); } catch { return bad('Archivo no encontrado', 404); }
   const { createReadStream } = await import('node:fs');
   const { Readable } = await import('node:stream');
-  const extension = entry.ruta.split('.').pop();
-  const name = String(entry.nombre || 'archivo').replace(/[\r\n/\\]/g, ' ').trim();
-  const filename = name.toLowerCase().endsWith('.' + extension.toLowerCase()) ? name : `${name}.${extension}`;
   await db.from('order_events').insert({ order_id: o.id, type: 'download', data: { id } });
   return new Response(Readable.toWeb(createReadStream(file)), { headers: { 'content-type': 'application/octet-stream', 'content-disposition': `attachment; filename="descarga.${extension}"; filename*=UTF-8''${encodeURIComponent(filename)}`, 'cache-control': 'no-store' } });
 }

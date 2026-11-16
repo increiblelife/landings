@@ -7,6 +7,7 @@ import { Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { templates, sendEmail } from '../api/email.mjs';
 import { fileURLToPath } from 'node:url';
+import { uploadDelivery, MAX_BYTES } from '../api/almacen.mjs';
 import * as ia from './ia/index.mjs';
 import { ejecutar as ejecutarCodex } from './ia/codex-local.mjs';
 
@@ -468,6 +469,10 @@ export function createBuilderHandler(authorize) { return async function(req) {
       if ((await lstat(privateDir)).isSymbolicLink()) throw new Error('Carpeta no permitida');
       const id=randomUUID(), ruta=`privado/${id}.${ext}`, target=join(dir,ruta); let size=0;
       try { await pipeline(Readable.fromWeb(req.body), new Transform({transform(chunk, encoding, callback) { size+=chunk.length; callback(size>limit ? new Error('El archivo supera los 500 MB') : null, chunk); }}), createWriteStream(target,{flags:'wx'})); if (!size) throw new Error('Archivo vacío'); }
+      catch (error) { await unlink(target).catch(()=>{}); throw error; }
+      // El archivo queda en el depósito privado de Supabase (de ahí lo entrega la API). La copia local es un respaldo.
+      if (size > MAX_BYTES) { await unlink(target).catch(()=>{}); throw new Error('El archivo supera los 50 MB que permite el almacenamiento. Comprímelo o divídelo.'); }
+      try { await uploadDelivery(url.searchParams.get('slug'), ruta, await readFile(target)); }
       catch (error) { await unlink(target).catch(()=>{}); throw error; }
       return json({id,nombre:name,tipo:'archivo',ruta});
     }

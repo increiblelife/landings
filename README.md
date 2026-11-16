@@ -86,3 +86,10 @@ Para producción queda pendiente trasladar los archivos a un bucket privado de S
 - El proyecto está en git. Nunca se guardan: `.env*`, `config/ia.local.json`, `.outbox/`, `landings/*/privado/`, `landings/*/historial/` ni `node_modules/`.
 - En un computador nuevo, activa el control previo a cada commit con `git config core.hooksPath .githooks`. Detiene el commit si aparece una clave.
 - El servidor local solo escucha en este computador (`127.0.0.1`). Las reglas de qué archivos entrega están en `server/rutas.mjs`.
+
+## Archivos que se entregan (Supabase Storage)
+
+- Los archivos que recibe quien paga viven en el depósito privado `entregas` de Supabase. El constructor los sube ahí al cargarlos (máximo 50 MB por archivo) y deja una copia local en `landings/<slug>/privado/`.
+- La descarga entrega un enlace firmado que vence en un minuto. Se pide de nuevo cada vez, así que una orden reembolsada deja de descargar.
+- `npm run entregas:subir` sube los archivos de `privado/` que todavía no estén en Supabase.
+- Pruebas de punta a punta contra la base de pruebas: `npm run test:pago` (Mercado Pago simulado) y `npm run test:entrega` (entrega digital).

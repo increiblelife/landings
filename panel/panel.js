@@ -87,13 +87,24 @@ async function loadVisits() {
   return rows;
 }
 
+// Trae todas las órdenes del periodo, de a 1.000 (Supabase entrega como máximo 1.000 por consulta).
+// Así los totales de arriba cuentan todas las ventas y no solo las últimas 1.000.
+async function loadOrders() {
+  const rows = [];
+  for (let offset = 0; offset < 50000; offset += 1000) {
+    const { data, error } = await scoped(modeQuery('orders').order('created_at', { ascending: false }).order('id')).range(offset, offset + 999);
+    if (error) throw error;
+    rows.push(...data);
+    if (data.length < 1000) break;
+  }
+  return rows;
+}
+
 // ---------------------------------------------------------------- datos
+const MAX_FILAS = 500;
 async function refresh() {
   const version = ++refreshVersion;
-  const [{ data: orders }, visits] = await Promise.all([
-    scoped(modeQuery('orders').order('created_at', { ascending: false }).limit(1000)),
-    loadVisits(),
-  ]);
+  const [orders, visits] = await Promise.all([loadOrders(), loadVisits()]);
   if (version !== refreshVersion) return;
   state.orders = orders || [];
   renderKpis(state.orders, visits || []);
@@ -152,7 +163,8 @@ function renderCampaigns(orders) {
 function renderOrders() {
   const list = state.orders.filter((o) => !state.status || o.payment_status === state.status);
   $('[data-orders-empty]').hidden = list.length > 0;
-  $('[data-orders]').innerHTML = list.map((o) => `
+  const resto = list.length > MAX_FILAS ? `<tr><td colspan="10" class="empty">Se muestran las ${MAX_FILAS} órdenes más recientes de ${list.length.toLocaleString('es-CL')}. Los totales de arriba cuentan todas. Acorta el periodo para ver las demás.</td></tr>` : '';
+  $('[data-orders]').innerHTML = list.slice(0, MAX_FILAS).map((o) => `
     <tr>
       <td>${o.order_number}${(o.items || []).filter(i => i.tipo === 'adicional').length ? ` +${(o.items || []).filter(i => i.tipo === 'adicional').length}` : ''}</td>
       <td>${fdate(o.created_at)}</td>
@@ -164,7 +176,7 @@ function renderOrders() {
       <td><span class="pill ${o.fulfillment_status}">${LABEL[o.fulfillment_status]}</span></td>
       <td>${esc(o.utm_source || 'directo')}<small>${esc([o.utm_campaign, o.utm_content].filter(Boolean).join(' · '))}</small></td>
       <td><button class="rowbtn" type="button" data-open="${o.id}">Ver</button></td>
-    </tr>`).join('');
+    </tr>`).join('') + resto;
 }
 
 // ---------------------------------------------------------------- detalle de orden
