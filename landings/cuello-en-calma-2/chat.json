@@ -1,0 +1,11 @@
+[
+  {
+    "rol": "usuario",
+    "texto": "Crea la imagen de portada"
+  },
+  {
+    "rol": "ia",
+    "texto": "Preparé la descripción accesible de la imagen de portada. El servidor generará y añadirá la imagen.",
+    "version": "2026-11-16T01-40-06.036Z.json"
+  }
+]

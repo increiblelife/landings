@@ -1,0 +1,1 @@
+Preparé la descripción accesible de la imagen de portada. El servidor generará y añadirá la imagen.

@@ -93,3 +93,17 @@ Para producción queda pendiente trasladar los archivos a un bucket privado de S
 - La descarga entrega un enlace firmado que vence en un minuto. Se pide de nuevo cada vez, así que una orden reembolsada deja de descargar.
 - `npm run entregas:subir` sube los archivos de `privado/` que todavía no estén en Supabase.
 - Pruebas de punta a punta contra la base de pruebas: `npm run test:pago` (Mercado Pago simulado) y `npm run test:entrega` (entrega digital).
+
+## Crear una landing conversando
+
+- En el panel, **Landings → Nueva landing** abre un chat. La IA pregunta una cosa a la vez: si es producto digital o físico, de qué se trata, nombre, para quién, precio, garantía, tono y colores. Se puede pedir "Sugiéreme" (nombres, precios) o responder "Decídelo tú".
+- Acepta fotos (botón o arrastrar) y dictado por micrófono (Chrome o Edge).
+- Para productos físicos (dropshipping) pregunta el costo, el enlace del proveedor y el envío, y calcula la ganancia por venta. El costo y el proveedor quedan en privado: no se envían a la IA ni aparecen en la landing.
+- Al final la IA escribe los textos, arma la landing y, si se pidió, crea la imagen de portada. "Prefiero llenar el formulario" abre el modo anterior.
+- Las landings cuyo slug empieza con `zz-` o `prueba-` nacen como datos de prueba.
+
+## Modo prueba para revisar el panel
+
+- `npm run qa` inicia el servidor local con una puerta de prueba. La clave queda en `.qa/token` y se entra con `/panel/?qa=<clave>`. Solo funciona en este computador y nunca en modo real.
+- `npm run qa:borrar` elimina el usuario de prueba. Hazlo antes de poner el panel en línea.
+- Los hallazgos de cada revisión se anotan en `QA.md`.

@@ -1,0 +1,357 @@
+{
+  "plantilla": "p4-infoproducto",
+  "slug": "cuello-en-calma-2",
+  "nombre": "Cuello en Calma",
+  "nombreLegal": "Cuello en Calma",
+  "marca": "Cuello en Calma",
+  "marcaLogo": "CUELLO EN CALMA",
+  "tipo": "physical",
+  "meta": {
+    "title": "Cuello en Calma | Masajeador de cuello",
+    "description": "Masajeador de cuello eléctrico y recargable con calor para descansar después de trabajar frente al computador.",
+    "themeColor": "#153B50",
+    "og": {}
+  },
+  "colores": {
+    "primary": "#153B50",
+    "accent": "#E9A35B",
+    "bg2": "#B9D8D8",
+    "text": "#F7F5EF",
+    "muted": "#77939B",
+    "secondary": "#22566A"
+  },
+  "fuentes": [],
+  "precios": {
+    "CLP": {
+      "price": 23990,
+      "compare_at": 33990
+    },
+    "USD": {
+      "price": 2500,
+      "compare_at": 3600
+    }
+  },
+  "bonos": [],
+  "pasarelas": {
+    "CL": [],
+    "internacional": []
+  },
+  "vendedor": {
+    "nombre": "",
+    "rut": "",
+    "domicilio": "",
+    "correo": "",
+    "privacidad": "",
+    "garantia": ""
+  },
+  "imagenes": [],
+  "videos": [],
+  "secciones": [
+    {
+      "tipo": "masthead",
+      "activa": true,
+      "texto": "Despacho a domicilio dentro de Chile",
+      "boton": "Comprar",
+      "navPasos": "Cómo funciona",
+      "navContenido": "El producto",
+      "navFaq": "Preguntas"
+    },
+    {
+      "tipo": "hero",
+      "activa": true,
+      "titulo": "Un descanso para tu cuello",
+      "bajada": "Cuello en Calma es un masajeador eléctrico y recargable con calor, pensado para acompañar tu descanso después de trabajar frente al computador.",
+      "imagen": "img/gen/0f26b50e-3090-4eac-a606-7a555f3a278a.jpg",
+      "alt": "Masajeador eléctrico de cuello recargable con calor",
+      "boton": "Comprar masajeador",
+      "beneficios": [
+        "Masaje eléctrico con calor",
+        "Recargable y sin cable durante el uso",
+        "Despacho a domicilio en Chile"
+      ]
+    },
+    {
+      "tipo": "pains",
+      "activa": true,
+      "titulo": "Cuando termina la jornada",
+      "bajada": "Después de varias horas frente a la pantalla, el cuello puede sentirse tenso y rígido.",
+      "items": [
+        {
+          "titulo": "Muchas horas sentado",
+          "texto": "El tiempo frente al computador se acumula durante la jornada."
+        },
+        {
+          "titulo": "Un momento para descansar",
+          "texto": "Al terminar, puedes darte un espacio de relajación con masaje y calor."
+        }
+      ]
+    },
+    {
+      "tipo": "pasos",
+      "activa": true,
+      "titulo": "Cómo se usa",
+      "bajada": "Prepara el masajeador para acompañar tu descanso.",
+      "items": [
+        {
+          "titulo": "Carga el masajeador",
+          "texto": "Es recargable, así que puedes usarlo sin estar conectado a la corriente."
+        },
+        {
+          "titulo": "Colócalo alrededor del cuello",
+          "texto": "El masaje eléctrico y el calor acompañan tu momento de relajación."
+        }
+      ]
+    },
+    {
+      "tipo": "capitulos",
+      "activa": true,
+      "titulo": "Tu masajeador",
+      "bajada": "Un producto físico para usar alrededor del cuello.",
+      "items": [
+        {
+          "titulo": "Masaje eléctrico y calor",
+          "texto": "Combina ambas funciones para acompañar un momento de descanso."
+        },
+        {
+          "titulo": "Uso sin cable",
+          "texto": "Una vez cargado, puedes usarlo sin conectarlo a la corriente."
+        }
+      ]
+    },
+    {
+      "tipo": "para-quien",
+      "activa": true,
+      "titulo": "Para tu pausa después del trabajo",
+      "si": [
+        {
+          "texto": "Pasas varias horas frente al computador y buscas un momento de descanso al terminar la jornada."
+        }
+      ],
+      "no": [
+        {
+          "texto": "Buscas un tratamiento médico para el dolor o una lesión."
+        }
+      ],
+      "tituloNo": "Ten en cuenta"
+    },
+    {
+      "tipo": "oferta",
+      "activa": true,
+      "titulo": "Tu compra",
+      "bajada": "Recibe Cuello en Calma en tu domicilio dentro de Chile.",
+      "items": [
+        {
+          "titulo": "Masajeador de cuello",
+          "texto": "Eléctrico, recargable y con calor.",
+          "imagen": "",
+          "alt": ""
+        }
+      ],
+      "totalLabel": "Precio habitual",
+      "hoyLabel": "Precio"
+    },
+    {
+      "tipo": "garantia",
+      "activa": true,
+      "titulo": "Garantía de 10 días",
+      "dias": 10,
+      "texto": "Cuello en Calma cuenta con una garantía de 10 días. Las condiciones están pendientes de confirmación."
+    },
+    {
+      "tipo": "faq",
+      "activa": true,
+      "titulo": "Preguntas frecuentes",
+      "preguntas": [
+        {
+          "pregunta": "¿Cómo funciona?",
+          "respuesta": "Se coloca alrededor del cuello y combina masaje eléctrico con calor para acompañar un momento de relajación."
+        },
+        {
+          "pregunta": "¿Debo usarlo conectado a la corriente?",
+          "respuesta": "No. Es recargable y se puede usar sin estar conectado."
+        },
+        {
+          "pregunta": "¿Dónde hacen despachos?",
+          "respuesta": "Se despacha a domicilio dentro de Chile. El costo de envío es de $2.990."
+        },
+        {
+          "pregunta": "¿Cuánto dura la garantía?",
+          "respuesta": "La garantía indicada es de 10 días. Sus condiciones están pendientes de confirmación."
+        }
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "activa": true,
+      "titulo": "Dale una pausa a tu cuello",
+      "bajada": "Lleva el masajeador a casa y reserva un momento para descansar al terminar la jornada.",
+      "boton": "Comprar masajeador"
+    },
+    {
+      "tipo": "footer",
+      "activa": true,
+      "columnas": [
+        {
+          "titulo": "Información",
+          "items": [
+            {
+              "texto": "Términos y condiciones",
+              "url": "legal/terminos.html"
+            },
+            {
+              "texto": "Privacidad",
+              "url": "legal/privacidad.html"
+            },
+            {
+              "texto": "Garantía",
+              "url": "legal/garantia.html"
+            }
+          ]
+        }
+      ],
+      "autor": "Cuello en Calma"
+    },
+    {
+      "tipo": "barra-fija",
+      "activa": true,
+      "titulo": "Cuello en Calma",
+      "boton": "Comprar"
+    },
+    {
+      "tipo": "checkout",
+      "activa": true,
+      "titulo": "Datos para tu pedido",
+      "terminos": "Al continuar aceptas los términos y condiciones y la política de privacidad.",
+      "hint": "Aquí te llega la confirmación del pedido.",
+      "boton": "Ir a pagar",
+      "legalGarantia": "Garantía de {dias} días según sus"
+    }
+  ],
+  "textos": {
+    "ahorras": "Ahorras",
+    "bonoSingular": "+ Bono incluido:",
+    "bonoPlural": "+ Bonos incluidos:",
+    "valor": "valor",
+    "pagoCLP": "Elige tu medio de pago",
+    "pagoUSD": "Elige tu medio de pago",
+    "monedaCLP": "¿Estás fuera de Chile? Ver precio en dólares",
+    "monedaUSD": "¿Estás en Chile? Ver precio en pesos",
+    "gratis": "Gratis",
+    "agregalo": "Agrégalo por",
+    "incluido": "Incluido",
+    "total": "Total",
+    "pais": "País",
+    "nombre": "Nombre y apellido",
+    "correo": "Correo",
+    "telefono": "Teléfono",
+    "rut": "RUT",
+    "opcional": "(opcional)",
+    "cerrar": "Cerrar",
+    "conectorLegal": "y la",
+    "garantiaLegal": "Garantía de {dias} días según sus",
+    "errorNombre": "Escribe tu nombre.",
+    "errorCorreo": "Revisa tu correo: ahí te llega la confirmación del pedido.",
+    "errorPago": "Elige un medio de pago.",
+    "cargando": "Preparando tu pago…",
+    "errorCarga": "No pudimos cargar los medios de pago. Revisa tu conexión.",
+    "errorOrden": "No pudimos crear tu orden",
+    "agregar": "Agregar",
+    "por": "por"
+  },
+  "entrega": {
+    "principal": []
+  },
+  "correos": {
+    "acceso": {
+      "asunto": "Tu pedido de {{producto}}",
+      "titulo": "Gracias, {{nombre}}",
+      "texto": "Recibimos tu pedido.",
+      "boton": "",
+      "pie": "{{soporte}}"
+    },
+    "transferencia": {
+      "asunto": "Datos para tu transferencia · orden n.º {{orden}}",
+      "titulo": "Gracias, {{nombre}}. Falta la transferencia",
+      "texto": "Transfiere {{total}} a la cuenta indicada e incluye Orden {{orden}} en el comentario. Te avisaremos cuando se confirme el pago.\n\n{{banco}}",
+      "boton": "",
+      "pie": "{{soporte}}"
+    },
+    "confirmacion": {
+      "asunto": "Confirmación de tu pedido · orden n.º {{orden}}",
+      "titulo": "Gracias, {{nombre}}. Tu compra está confirmada",
+      "texto": "Recibimos tu pago y prepararemos tu pedido para despacho a domicilio.",
+      "boton": "",
+      "pie": "{{soporte}}"
+    }
+  },
+  "paginas": {
+    "gracias": {
+      "tituloInicial": "Revisando tu pago…",
+      "noEncontradaTitulo": "No encontramos tu orden",
+      "noEncontradaTexto": "Contacta al vendedor con el correo de tu compra.",
+      "pagadoTitulo": "Gracias por tu compra, {{nombre}}",
+      "pagadoTexto": "Tu pago está confirmado. Recibirás la confirmación de tu pedido en {{correo}}.",
+      "pagadoBoton": "",
+      "transferenciaTitulo": "Falta la transferencia",
+      "transferenciaTexto": "Transfiere {{total}} a los datos indicados e incluye tu número de orden en el comentario.",
+      "pendienteTitulo": "Tu pago está pendiente",
+      "pendienteTexto": "Te avisaremos por correo cuando se confirme el pago.",
+      "marca": "Cuello en Calma",
+      "imagen": ""
+    },
+    "acceso": {
+      "tituloInicial": "Revisando tu compra…",
+      "invalidoTitulo": "No encontramos tu compra",
+      "invalidoTexto": "Contacta al vendedor con el correo de tu compra.",
+      "validoTitulo": "Tu compra",
+      "validoTexto": "Tu pedido es un producto físico con despacho a domicilio en Chile.",
+      "tituloPagina": "Tu compra",
+      "compraTitulo": "Tu compra",
+      "descargar": "",
+      "abrir": ""
+    }
+  },
+  "url": "",
+  "envio": {
+    "CLP": 2990
+  },
+  "garantia": {
+    "dias": 10
+  },
+  "legales": {
+    "terminos": {
+      "titulo": "Términos y condiciones",
+      "actualizado": "",
+      "secciones": [
+        {
+          "titulo": "Vendedor",
+          "texto": "Datos del vendedor pendientes de confirmación: {{vendedor.nombre}}, {{vendedor.rut}}, {{vendedor.domicilio}} y {{vendedor.correo}}."
+        },
+        {
+          "titulo": "Producto y despacho",
+          "texto": "{{producto.nombre}} es un masajeador de cuello físico. Se despacha a domicilio dentro de Chile por $2.990. El plazo de entrega está pendiente de confirmación."
+        }
+      ]
+    },
+    "privacidad": {
+      "titulo": "Política de privacidad",
+      "actualizado": "",
+      "secciones": [
+        {
+          "titulo": "Datos del pedido",
+          "texto": "Los datos ingresados en la compra se utilizan para gestionar el pago, el despacho y la atención del pedido. Las condiciones de tratamiento están pendientes de confirmación."
+        }
+      ]
+    },
+    "garantia": {
+      "titulo": "Garantía",
+      "actualizado": "",
+      "secciones": [
+        {
+          "titulo": "Garantía del producto",
+          "texto": "El producto cuenta con una garantía de {{garantia.dias}} días. Sus condiciones y el canal de contacto están pendientes de confirmación. Los derechos legales del consumidor se mantienen."
+        }
+      ]
+    }
+  }
+}

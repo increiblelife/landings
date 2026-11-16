@@ -48,13 +48,6 @@ for (const [i, b] of p.bonos.entries()) {
   if (b.imagen) await existsMedium(b.imagen, `bonos[${i}].imagen`);
 }
 const aliases = { problema:'pains', 'como-funciona':'pasos', escala:'bloque-propio', fases:'fases-rutas', ilustraciones:'galeria', contenido:'capitulos', bonos:'oferta', 'barra-fija':'barra-fija', announce:'masthead' };
-const esquema = JSON.parse(await readFile(join(template, 'esquema.json'), 'utf8'));
-const { validarSecciones } = await import(pathToFileURL(join(template, 'validar-esquema.mjs')));
-const errores = await validarSecciones(p.secciones, esquema, aliases, existsMedium);
-if (errores.length) fail(errores.join('; '));
-const readTemplate = (name) => readFile(join(template, name), 'utf8').catch(() => fail(`falta el archivo de plantilla ${name}`));
-const renderers = new Map();
-const rendered = [];
 // Toda landing necesita el formulario de compra: sin él, los botones "Comprar" no hacen nada.
 // Si la ficha no lo trae (pasa cuando la IA escribe la landing y lo omite), se agrega uno estándar.
 if (!p.secciones.some(s => s.tipo === 'checkout' && s.activa !== false)) {
@@ -74,6 +67,13 @@ for (const s of p.secciones) {
     if (s[k] == null || (Array.isArray(v) ? !Array.isArray(s[k]) || !s[k].length : typeof v === 'string' && v && s[k] === '')) s[k] = structuredClone(v);
   }
 }
+const esquema = JSON.parse(await readFile(join(template, 'esquema.json'), 'utf8'));
+const { validarSecciones } = await import(pathToFileURL(join(template, 'validar-esquema.mjs')));
+const errores = await validarSecciones(p.secciones, esquema, aliases, existsMedium);
+if (errores.length) fail(errores.join('; '));
+const readTemplate = (name) => readFile(join(template, name), 'utf8').catch(() => fail(`falta el archivo de plantilla ${name}`));
+const renderers = new Map();
+const rendered = [];
 for (const s of p.secciones) {
   if (s.activa === false) continue;
   const tipo = aliases[s.tipo] || s.tipo;

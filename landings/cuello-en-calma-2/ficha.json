@@ -1,13 +1,13 @@
 {
-  "slug": "cuello-en-calma",
+  "slug": "cuello-en-calma-2",
   "nombre": "Cuello en Calma",
   "url": "",
   "plantilla": "p4-infoproducto",
   "tipo": "physical",
   "queEs": "Un masajeador de cuello eléctrico y recargable, con calor, para aliviar la tensión después de trabajar frente al computador.",
-  "paraQuien": "Para personas que pasan varias horas frente al computador y buscan un momento de descanso al terminar la jornada.",
-  "problema": "La tensión y la sensación de rigidez en el cuello que pueden aparecer después de trabajar sentado por horas.",
-  "comoFunciona": "Se coloca en el cuello y utiliza masaje eléctrico y calor para acompañar un momento de relajación. Es recargable.",
+  "paraQuien": "Personas que pasan varias horas frente al computador y buscan un momento de descanso al terminar la jornada.",
+  "problema": "La tensión y la sensación de rigidez en el cuello después de pasar mucho tiempo sentado frente a una pantalla.",
+  "comoFunciona": "Se coloca alrededor del cuello y combina masaje eléctrico con calor para acompañar un momento de relajación. Es recargable, por lo que se puede usar sin estar conectado a la corriente.",
   "autor": "Cuello en Calma",
   "tono": "cercano",
   "pais": "Chile",
@@ -43,5 +43,6 @@
   "privado": {
     "costoCLP": 8500,
     "proveedorUrl": ""
-  }
+  },
+  "fuentes": []
 }

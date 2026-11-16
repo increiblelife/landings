@@ -27,10 +27,30 @@ Estados: **Corregido** (arreglado y vuelto a probar) · **Abierto** (falta) · *
 | 17 | Plantilla | No había forma de vender productos físicos: el checkout no pedía dirección ni cobraba envío. | Crear un producto físico. | Corregido: dirección, comuna, región, teléfono obligatorio y costo de envío. **Por verificar** con una compra completa |
 | 18 | Constructor | Crear una landing obligaba a llenar formularios largos (290 campos en "Textos"). | "Nueva landing". | Corregido en lo principal: ahora se crea conversando. Los formularios quedan como alternativa |
 
+| 19 | Constructor · IA | Si la IA olvidaba un dato de relleno (enlaces del pie, texto legal del formulario), se descartaba la landing completa tras 4 minutos de trabajo. | Crear una landing con IA; error "Sección (footer).columnas: falta columnas". | Corregido: esos datos se completan con valores estándar |
+| 20 | Constructor · IA | La respuesta de la IA fallaba con "Unexpected token" por una marca invisible (BOM) al inicio del archivo. | Pedir a la IA que decida campos. | Corregido |
+| 21 | Página de gracias | Con un producto físico pagado la página daba error (buscaba un enlace de acceso que no existe). Con una orden reembolsada se quedaba "esperando el pago". | Pagar un producto físico; abrir `gracias.html` de una orden reembolsada. | Corregido: muestra el estado del pedido o el reembolso |
+| 22 | Panel · despacho | No había cómo gestionar el envío de un producto físico. | Abrir una orden de producto físico. | Corregido: pedido al proveedor, número de seguimiento (con correo al cliente) y entregado. **Por verificar** en pantalla |
+| 23 | Landing · celular | Dos botones "Comprar" a la vez (cabecera y barra fija). | Abrir la landing a 390 px y bajar. | Por verificar: corregido con CSS, falta verlo en pantalla |
+| 24 | Landing · franja superior | Quedaban separadores sueltos ("Despacho a domicilio dentro de Chile · ·") cuando el texto tenía una sola parte. | Landing creada por la IA con un aviso corto. | Corregido |
+| 25 | Constructor · validación | Los valores estándar se aplicaban después de validar, así que la landing igual fallaba. | Crear una landing con IA. | Corregido: se completan antes de validar |
+
+### Prueba completa de un producto físico creado conversando (16-11-2026)
+
+Landing de ensayo `cuello-en-calma-2` ("Cuello en Calma", marcada como dato de prueba), creada desde "Nueva landing" con el chat:
+
+- La IA sugirió nombres (33 s), decidió público, problema, contenido y tono, escribió la landing y creó la imagen de portada (unos 7 minutos en total).
+- Los textos hablan de un producto físico con despacho, sin testimonios inventados ni promesas médicas, y sin mencionar el costo ni el proveedor.
+- Compra por API: sin dirección → rechaza; sin teléfono → rechaza; completa → orden por $26.980 ($23.990 + $2.990 de envío).
+- Despacho: no deja despachar sin pago; pedido al proveedor → enviado con seguimiento (correo al cliente) → entregado. La página del pedido muestra el seguimiento.
+
 ## Abiertos conocidos
 
-- **Celular (390 px):** se ven dos botones "Comprar" a la vez (cabecera y barra fija).
-- **Productos físicos:** falta la gestión del pedido al proveedor en el panel (marcar como pedido, número de seguimiento), la página pública "Sigue tu pedido" y los correos de despacho.
+- **Productos físicos:** el panel todavía no muestra el enlace del proveedor ni el costo en la orden (están guardados en la ficha, en privado). Falta el seguimiento automático con el transportista.
+- **Reintento de creación:** si la creación falla y se empieza una conversación nueva con el mismo nombre, queda una landing vacía con el nombre anterior.
+- **Por ver en pantalla (el panel de vista previa estaba oculto durante la prueba):** los botones de despacho del panel, el formulario de dirección en la landing, la landing en celular y la subida de fotos y el dictado en el chat.
+- **Creación con producto digital por chat:** se probó completa con un producto físico; el camino digital comparte el mismo código, pero no se corrió de punta a punta.
+- **Tiempo de creación:** unos 7 minutos con imagen. La validación fallaba en el primer intento; con la corrección 25 debería bajar a 3 o 4 minutos.
 - **Imágenes en el chat:** la IA recibe las fotos subidas y las usa, pero todavía no las "mira" para describirlas.
 - **Selector de imágenes:** muestra una lista larga de nombres de archivo en vez de miniaturas.
 - **Paso "Textos":** sigue siendo un formulario muy largo para quien lo abra en modo avanzado.

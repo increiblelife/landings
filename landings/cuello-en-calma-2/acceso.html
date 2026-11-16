@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu compra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>:root{}
+
+  .acc { min-height: 100svh; background: var(--accent); color: var(--accent-ink); display: grid; align-content: center; gap: 18px; padding: 48px var(--margin); }
+  .acc h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); max-width: 18ch; }
+  .acc p { max-width: 52ch; }
+</style>
+</head>
+<body>
+<main class="acc">
+  <h1 data-title>Revisando tu compra…</h1>
+  <p data-lead></p>
+  <section data-compra hidden><h2 data-compra-titulo></h2><div data-items></div></section>
+</main>
+<script type="module">
+  const api = path => "" + path;
+  const cfg = {"tituloInicial":"Revisando tu compra…","invalidoTitulo":"No encontramos tu compra","invalidoTexto":"Contacta al vendedor con el correo de tu compra.","validoTitulo":"Tu compra","validoTexto":"Tu pedido es un producto físico con despacho a domicilio en Chile.","tituloPagina":"Tu compra","compraTitulo":"Tu compra","descargar":"","abrir":""};
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = (s,d) => s.replace(/\{\{nombre\}\}/g,d.name || '').replace(/\{\{correo\}\}/g,d.email || '').replace(/\{\{total\}\}/g,()=>money(d.total,d.currency));
+  const vista = ['localhost','127.0.0.1','::1'].includes(location.hostname) ? new URLSearchParams(location.search).get('vista') : null;
+  const ejemplo = {name:'Ana',email:'ana@ejemplo.com',order_number:'1234',product_name:'Producto',total:10000,currency:'CLP',gateway_label:'Transferencia',gateway:'transfer',payment_status: vista === 'pagado' ? 'paid' : vista === 'rechazado' ? 'failed' : 'pending',access_url:'acceso.html',bank:[['Banco','Ejemplo']]};
+  const consultar = async url => vista ? {ok: !['invalido','no-encontrada'].includes(vista), json: async () => ejemplo} : fetch(url);
+  const t = new URLSearchParams(location.search).get('t');
+  const r = await consultar(api('/api/access?t=' + encodeURIComponent(t)));
+  const $ = (s) => document.querySelector(s);
+  if (!r.ok) { $('[data-title]').textContent = cfg.invalidoTitulo; $('[data-lead]').textContent = cfg.invalidoTexto; }
+  else {
+    const d = await r.json();
+    $('[data-title]').textContent = fmt(cfg.validoTitulo, d);
+    $('[data-lead]').textContent = cfg.validoTexto;
+    $('[data-compra]').hidden = false;
+    $('[data-compra-titulo]').textContent = cfg.compraTitulo;
+    const container = $('[data-items]');
+    for (const item of d.items || []) {
+      const section = document.createElement('section');
+      const title = document.createElement('h3'); title.textContent = item.nombre; section.append(title);
+      for (const entry of item.entregables || []) {
+        const row = document.createElement('p');
+        const name = document.createElement('strong'); name.textContent = entry.nombre; row.append(name, ' ');
+        if (entry.descripcion) { const description = document.createElement('span'); description.textContent = entry.descripcion + ' '; row.append(description); }
+        const link = document.createElement('a'); link.textContent = entry.tipo === 'archivo' ? cfg.descargar : cfg.abrir;
+        link.href = entry.tipo === 'archivo' ? api('/api/access/descargar?t=' + encodeURIComponent(t) + '&id=' + encodeURIComponent(entry.id)) : entry.url;
+        if (entry.tipo === 'enlace') { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+        row.append(link); section.append(row);
+      }
+      container.append(section);
+    }
+  }
+</script>
+</body>
+</html>
