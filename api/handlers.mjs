@@ -1,7 +1,7 @@
 // API del sistema central. Cada manejador recibe un Request estándar y devuelve un Response,
 // así el mismo código corre en el servidor local (Node) y después en Supabase Edge Functions (Deno).
 import { createClient } from '@supabase/supabase-js';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { templates, sendEmail, loadLanding } from './email.mjs';
 import { gateways, decide } from './pasarelas/index.mjs';
 import { signedDeliveryUrl } from './almacen.mjs';
@@ -421,7 +421,34 @@ export async function adminOrder(req) {
   return json({ ok: true });
 }
 
+// ---- Modo prueba (solo en el computador local, para revisar el panel y el constructor sin la contraseña de la dueña).
+// Solo existe si el servidor se inició con "npm run qa" (que crea una clave de un solo uso en .qa/token)
+// y nunca en modo real. Entra con un usuario de prueba que no tiene contraseña utilizable:
+// la única forma de abrir su sesión es con la clave secreta del servidor.
+const QA_EMAIL = 'qa-panel@ejemplo.cl';
+const qaEnabled = () => !globalThis.Deno && !isLive() && (env('QA_TOKEN') || '').length >= 32;
+export async function qaSession(req) {
+  if (!qaEnabled()) return bad('No encontrado', 404);
+  const b = await req.json().catch(() => ({}));
+  const a = Buffer.from(String(b.token || '')), e = Buffer.from(env('QA_TOKEN'));
+  if (a.length !== e.length || !timingSafeEqual(a, e)) return bad('No autorizado', 403);
+  const { data: list, error: e1 } = await db.auth.admin.listUsers({ page: 1, perPage: 200 });
+  if (e1) return bad(e1.message, 500);
+  let user = list.users.find((u) => u.email?.toLowerCase() === QA_EMAIL);
+  if (!user) {
+    const { data, error } = await db.auth.admin.createUser({ email: QA_EMAIL, password: randomBytes(48).toString('base64url'), email_confirm: true, user_metadata: { qa: true } });
+    if (error) return bad(error.message, 500);
+    user = data.user;
+  }
+  const { error: e2 } = await db.from('admin_users').upsert({ user_id: user.id }, { onConflict: 'user_id' });
+  if (e2) return bad(e2.message, 500);
+  const { data: link, error: e3 } = await db.auth.admin.generateLink({ type: 'magiclink', email: QA_EMAIL });
+  if (e3) return bad(e3.message, 500);
+  return json({ token_hash: link.properties.hashed_token, email: QA_EMAIL });
+}
+
 export const routes = {
+  'POST /api/qa/session': qaSession,
   'POST /api/admin/order': adminOrder,
   'GET /api/product': product,
   'POST /api/visit': visit,

@@ -1,4 +1,4 @@
-{
+﻿{
   "version": "0.0.1",
   "configurations": [
     {
@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["--env-file=.env.local", "server/dev.mjs"],
       "port": 4321
+    },
+    {
+      "name": "landings-qa",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--env-file=.env.local", "scripts/qa-servidor.mjs"],
+      "port": 4330
     }
   ]
 }

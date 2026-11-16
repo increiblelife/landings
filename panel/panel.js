@@ -18,12 +18,24 @@ const PAUSE_DAYS = 7;
 const state = { test: localStorage.getItem('panel-datos') === 'test', days: 30, status: '', productId: '', products: [], orders: [] };
 
 // ---------------------------------------------------------------- sesión
+// Modo prueba (solo local, servidor iniciado con "npm run qa"): /panel/?qa=<clave> abre la sesión del usuario de prueba.
+async function entrarModoPrueba() {
+  const clave = new URLSearchParams(location.search).get('qa');
+  if (!clave) return;
+  history.replaceState(null, '', location.pathname);
+  const r = await fetch('/api/qa/session', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: clave }) });
+  if (!r.ok) return;
+  const { token_hash } = await r.json();
+  await sb.auth.verifyOtp({ token_hash, type: 'magiclink' });
+}
+
 async function boot() {
+  await entrarModoPrueba();
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return show('login');
   const { data: admin } = await sb.from('admin_users').select('user_id').eq('user_id', session.user.id).maybeSingle();
   if (!admin) { await sb.auth.signOut(); show('login'); $('[data-login-error]').textContent = 'Este usuario no es administrador.'; return; }
-  $('[data-who]').textContent = session.user.email;
+  $('[data-who]').textContent = session.user.user_metadata?.qa ? 'MODO PRUEBA (Claude)' : session.user.email;
   show('app');
   if (!window.builderIniciado) { window.builderIniciado = true; iniciarBuilder(sb); }
   await loadProducts();

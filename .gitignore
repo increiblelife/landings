@@ -19,3 +19,6 @@ landings/**/historial/
 .taste-skill/
 .claude/settings.local.json
 *.log
+
+# Clave de un solo uso del modo prueba local (npm run qa)
+.qa/
