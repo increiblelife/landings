@@ -29,19 +29,6 @@
   },
   "bonos": [
     {
-      "id": "audios",
-      "nombre": "Audios guiados",
-      "descripcion": "Las series en audio, para entrenar con los ojos cerrados y sin mirar la pantalla.",
-      "imagen": "img/app/bono-audios.svg",
-      "tipo": "incluido",
-      "activo": true,
-      "valor": {
-        "CLP": 9990,
-        "USD": 1100
-      },
-      "entrega": []
-    },
-    {
       "id": "pareja",
       "nombre": "Temple para dos",
       "descripcion": "Una guía para tu pareja: qué estás entrenando, cómo acompañarte y qué gana ella o él.",
@@ -56,7 +43,14 @@
         "CLP": 7990,
         "USD": 900
       },
-      "entrega": []
+      "entrega": [
+        {
+          "id": "3324b088-3f55-4448-bd12-5dea89a957ae",
+          "nombre": "Temple para dos · guía para la pareja (PDF)",
+          "tipo": "archivo",
+          "ruta": "privado/3324b088-3f55-4448-bd12-5dea89a957ae.pdf"
+        }
+      ]
     },
     {
       "id": "registro",
@@ -73,7 +67,14 @@
         "CLP": 4990,
         "USD": 500
       },
-      "entrega": []
+      "entrega": [
+        {
+          "id": "4b00c38b-b694-4788-824b-df063dbb9d6f",
+          "nombre": "Registro imprimible de 12 semanas (PDF)",
+          "tipo": "archivo",
+          "ruta": "privado/4b00c38b-b694-4788-824b-df063dbb9d6f.pdf"
+        }
+      ]
     }
   ],
   "garantia": {
@@ -82,23 +83,19 @@
   },
   "pasarelas": {
     "CL": [
-      "mercadopago",
-      "transfer"
+      "mercadopago"
     ],
-    "internacional": [
-      "stripe",
-      "transfer"
-    ]
+    "internacional": []
   },
   "vendedor": {
-    "nombre": "[nombre completo o razón social]",
+    "nombre": "La mano dominante",
     "rut": "[RUT]",
     "domicilio": "[dirección, comuna, región]",
-    "correo": "[hola@tudominio.com]",
-    "privacidad": "[privacidad@tudominio.com]",
-    "fecha": "[fecha de publicación]",
-    "anio": "[año]",
-    "garantia": "[hola@tudominio.com]"
+    "correo": "temple@lamanodominante.com",
+    "privacidad": "temple@lamanodominante.com",
+    "fecha": "16 de noviembre de 2026",
+    "anio": "2026",
+    "garantia": "temple@lamanodominante.com"
   },
   "imagenes": [
     "img/app/hoy-semana3.jpg",
@@ -151,7 +148,7 @@
       "beneficios": [
         "Acceso inmediato: te llega al correo apenas pagas",
         "Garantía de {dias} días",
-        "Pago seguro con Mercado Pago o transferencia"
+        "Pago seguro con Mercado Pago"
       ],
       "boton": "Comprar y empezar hoy",
       "notaPrecio": "Precio de lanzamiento. Después vuelve a",
@@ -601,7 +598,7 @@
         },
         {
           "pregunta": "¿Puedo comprar desde fuera de Chile?",
-          "respuesta": "Sí. Al pagar eliges tu país: desde Chile pagas en pesos y desde otros países en dólares, con el medio de pago que corresponda."
+          "respuesta": "Por ahora vendemos solo en Chile y el pago es en pesos chilenos, con Mercado Pago. Si estás en otro país, escríbenos a temple@lamanodominante.com y te avisamos cuando esté disponible."
         }
       ]
     },
@@ -644,8 +641,8 @@
               "url": "#preguntas"
             },
             {
-              "texto": "hola@metodotemple.com",
-              "url": "mailto:hola@metodotemple.com"
+              "texto": "temple@lamanodominante.com",
+              "url": "mailto:temple@lamanodominante.com"
             }
           ]
         },
@@ -715,7 +712,7 @@
         },
         {
           "titulo": "2. Qué compras",
-          "texto": "<p>{{producto.nombre}} es un producto digital: una guía web interactiva de entrenamiento de 12 semanas, que se abre en el navegador del celular o del computador y funciona sin conexión una vez descargada. Incluye temporizador para las series, registro de avances y una escala de excitación del 0 al 10.</p>\n  <p>Con la compra también recibes, sin costo adicional, los siguientes bonos:</p>\n  <ul>\n    <li>Audios guiados de las series.</li>\n    <li>Guía para la pareja (PDF).</li>\n    <li>Registro imprimible de 12 semanas (PDF).</li>\n  </ul>\n  <p>Para usarla necesitas un dispositivo con un navegador actualizado (Chrome, Safari, Edge o Firefox) y espacio para descargar los archivos.</p>"
+          "texto": "<p>{{producto.nombre}} es un producto digital: una guía web interactiva de entrenamiento de 12 semanas, que se abre en el navegador del celular o del computador y funciona sin conexión una vez descargada. Incluye temporizador para las series, registro de avances y una escala de excitación del 0 al 10.</p>\n  <p>Al comprar puedes agregar, con un costo adicional que se muestra antes de pagar, estos complementos:</p>\n  <ul>\n    <li>Temple para dos: guía para la pareja (PDF).</li>\n    <li>Registro imprimible de 12 semanas (PDF).</li>\n  </ul>\n  <p>Para usarla necesitas un dispositivo con un navegador actualizado (Chrome, Safari, Edge o Firefox) y espacio para descargar los archivos.</p>"
         },
         {
           "titulo": "3. Para quién es",
@@ -723,11 +720,11 @@
         },
         {
           "titulo": "4. Precio y pago",
-          "texto": "<p>El precio es el que aparece en la página al momento de la compra. Para compras desde Chile se cobra en pesos chilenos (CLP) y para compras desde otros países, en dólares estadounidenses (USD). Los precios incluyen los impuestos que correspondan.</p>\n  <p>El precio tachado corresponde al precio normal del producto, que vuelve a aplicarse al terminar el periodo de lanzamiento.</p>\n  <p>El pago se hace a través de plataformas de pago externas (como Mercado Pago o una pasarela de tarjetas internacional) o por transferencia bancaria. Los datos de tu tarjeta los ingresa y procesa directamente la plataforma de pago: este sitio no los recibe ni los guarda.</p>\n  <p>El comprobante de tu compra es el correo de confirmación, con tu número de orden, el detalle y el monto pagado.</p>"
+          "texto": "<p>El precio es el que aparece en la página al momento de la compra. Se cobra en pesos chilenos (CLP). Por ahora vendemos solo dentro de Chile. Los precios incluyen los impuestos que correspondan.</p>\n  <p>El precio tachado corresponde al precio normal del producto, que vuelve a aplicarse al terminar el periodo de lanzamiento.</p>\n  <p>El pago se hace a través de Mercado Pago, una plataforma de pago externa. Los datos de tu tarjeta los ingresa y procesa directamente la plataforma de pago: este sitio no los recibe ni los guarda.</p>\n  <p>El comprobante de tu compra es el correo de confirmación, con tu número de orden, el detalle y el monto pagado.</p>"
         },
         {
           "titulo": "5. Entrega",
-          "texto": "<p>La entrega es digital e inmediata. Apenas la plataforma de pago confirma el pago, verás tu enlace de acceso en la pantalla y lo recibirás en el correo que indicaste. Si pagas por transferencia, el acceso se envía cuando confirmamos el depósito, normalmente dentro de 1 día hábil.</p>\n  <p>Si no recibes el correo dentro de 24 horas, revisa tu carpeta de spam o promociones y escríbenos: te lo reenviamos.</p>"
+          "texto": "<p>La entrega es digital e inmediata. Apenas la plataforma de pago confirma el pago, verás tu enlace de acceso en la pantalla y lo recibirás en el correo que indicaste.</p>\n  <p>Si no recibes el correo dentro de 24 horas, revisa tu carpeta de spam o promociones y escríbenos: te lo reenviamos.</p>"
         },
         {
           "titulo": "6. Derecho a retracto",
@@ -739,7 +736,7 @@
         },
         {
           "titulo": "8. Licencia de uso",
-          "texto": "<p>Al comprar recibes una licencia personal, para uso individual y no transferible. El contenido de {{producto.nombre}} (textos, ilustraciones, audios, diseño y la guía web) está protegido por la Ley 17.336 de Propiedad Intelectual. No está permitido copiarlo, revenderlo, compartirlo públicamente ni distribuir tu enlace de acceso.</p>"
+          "texto": "<p>Al comprar recibes una licencia personal, para uso individual y no transferible. El contenido de {{producto.nombre}} (textos, ilustraciones, diseño y la guía web) está protegido por la Ley 17.336 de Propiedad Intelectual. No está permitido copiarlo, revenderlo, compartirlo públicamente ni distribuir tu enlace de acceso.</p>"
         },
         {
           "titulo": "9. Resultados",
@@ -769,7 +766,7 @@
         },
         {
           "titulo": "1. Responsable",
-          "texto": "<div class=\"box\">\n    <p>Responsable del tratamiento: {{vendedor.nombre}}, RUT {{vendedor.rut}}<br>\n    Domicilio: {{vendedor.domicilio}}<br>\n    Correo para temas de privacidad: <mark>[privacidad@tudominio.com]</mark></p>\n  </div>"
+          "texto": "<div class=\"box\">\n    <p>Responsable del tratamiento: {{vendedor.nombre}}, RUT {{vendedor.rut}}<br>\n    Domicilio: {{vendedor.domicilio}}<br>\n    Correo para temas de privacidad: temple@lamanodominante.com</p>\n  </div>"
         },
         {
           "titulo": "2. Qué datos tratamos",
@@ -781,7 +778,7 @@
         },
         {
           "titulo": "4. Con quién se comparten",
-          "texto": "<p>Usamos proveedores que tratan los datos por encargo nuestro y solo para prestarnos su servicio:</p>\n  <ul>\n    <li><strong>Supabase</strong>: base de datos donde se guardan las órdenes. Servidores en São Paulo, Brasil.</li>\n    <li><strong>Plataformas de pago</strong> (Mercado Pago y <mark>[pasarela internacional]</mark>): procesan el pago con sus propias políticas de privacidad.</li>\n    <li><strong>Envío de correos</strong> (<mark>[Resend u otro proveedor]</mark>): envía los correos de acceso y de compra. Servidores en Estados Unidos.</li>\n    <li><strong>Alojamiento del sitio</strong> (<mark>[Hostinger / HostGator]</mark>).</li>\n  </ul>\n  <p>Algunos de estos proveedores están fuera de Chile, por lo que tus datos pueden transferirse a otros países. Elegimos proveedores que ofrecen medidas de seguridad adecuadas. Fuera de ellos, solo entregamos datos si una autoridad competente lo exige conforme a la ley.</p>"
+          "texto": "<p>Usamos proveedores que tratan los datos por encargo nuestro y solo para prestarnos su servicio:</p>\n  <ul>\n    <li><strong>Supabase</strong>: base de datos donde se guardan las órdenes. Servidores en São Paulo, Brasil.</li>\n    <li><strong>Plataformas de pago</strong> (Mercado Pago): procesa el pago con su propia política de privacidad.</li>\n    <li><strong>Envío de correos</strong> (Resend): envía los correos de acceso y de compra. Servidores en Estados Unidos.</li>\n    <li><strong>Alojamiento del sitio</strong> (Hostinger).</li>\n  </ul>\n  <p>Algunos de estos proveedores están fuera de Chile, por lo que tus datos pueden transferirse a otros países. Elegimos proveedores que ofrecen medidas de seguridad adecuadas. Fuera de ellos, solo entregamos datos si una autoridad competente lo exige conforme a la ley.</p>"
         },
         {
           "titulo": "5. Qué se guarda en tu navegador",
@@ -793,7 +790,7 @@
         },
         {
           "titulo": "7. Tus derechos",
-          "texto": "<p>Puedes pedirnos en cualquier momento:</p>\n  <ul>\n    <li><strong>Acceso</strong>: saber qué datos tuyos tenemos.</li>\n    <li><strong>Rectificación</strong>: corregirlos si están mal.</li>\n    <li><strong>Supresión</strong>: que los borremos, salvo los que la ley nos obliga a conservar.</li>\n    <li><strong>Oposición</strong>: que dejemos de usarlos para alguna finalidad, como las novedades.</li>\n    <li><strong>Portabilidad</strong>: recibirlos en un formato que puedas llevar a otro servicio.</li>\n    <li><strong>Bloqueo</strong>: que suspendamos temporalmente su uso mientras revisamos una solicitud.</li>\n  </ul>\n  <p>Escríbenos a <mark>[privacidad@tudominio.com]</mark> desde el correo con que compraste. Respondemos dentro de los plazos que establece la ley. Si no quedas conforme, puedes recurrir a la autoridad de protección de datos personales que corresponda según la Ley 19.628 y la Ley 21.719.</p>"
+          "texto": "<p>Puedes pedirnos en cualquier momento:</p>\n  <ul>\n    <li><strong>Acceso</strong>: saber qué datos tuyos tenemos.</li>\n    <li><strong>Rectificación</strong>: corregirlos si están mal.</li>\n    <li><strong>Supresión</strong>: que los borremos, salvo los que la ley nos obliga a conservar.</li>\n    <li><strong>Oposición</strong>: que dejemos de usarlos para alguna finalidad, como las novedades.</li>\n    <li><strong>Portabilidad</strong>: recibirlos en un formato que puedas llevar a otro servicio.</li>\n    <li><strong>Bloqueo</strong>: que suspendamos temporalmente su uso mientras revisamos una solicitud.</li>\n  </ul>\n  <p>Escríbenos a temple@lamanodominante.com desde el correo con que compraste. Respondemos dentro de los plazos que establece la ley. Si no quedas conforme, puedes recurrir a la autoridad de protección de datos personales que corresponda según la Ley 19.628 y la Ley 21.719.</p>"
         },
         {
           "titulo": "8. Seguridad",
@@ -827,7 +824,7 @@
         },
         {
           "titulo": "Cómo pedir el reembolso",
-          "texto": "<ol>\n    <li>Escribe a {{vendedor.correo}} desde el correo con que compraste.</li>\n    <li>Indica tu número de orden (aparece en el correo de compra) y si te acoges al retracto o a la garantía.</li>\n    <li>Si pagaste por transferencia, indícanos los datos de la cuenta donde quieres recibir la devolución (titular, RUT, banco, tipo y número de cuenta).</li>\n  </ol>\n  <p>Respondemos dentro de 2 días hábiles. Una vez aprobado, devolvemos el dinero <strong>por el mismo medio de pago</strong> dentro de <mark>[10]</mark> días hábiles. El tiempo en que se refleja en tu tarjeta o cuenta depende de tu banco o de la plataforma de pago.</p>\n  <p>Al reembolsarse la compra, el acceso a la guía y a los bonos queda sin efecto.</p>"
+          "texto": "<ol>\n    <li>Escribe a {{vendedor.correo}} desde el correo con que compraste.</li>\n    <li>Indica tu número de orden (aparece en el correo de compra) y si te acoges al retracto o a la garantía.</li>\n  </ol>\n  <p>Respondemos dentro de 2 días hábiles. Una vez aprobado, devolvemos el dinero <strong>por el mismo medio de pago</strong> dentro de <mark>[10]</mark> días hábiles. El tiempo en que se refleja en tu tarjeta o cuenta depende de tu banco o de la plataforma de pago.</p>\n  <p>Al reembolsarse la compra, el acceso a la guía y a los bonos queda sin efecto.</p>"
         },
         {
           "titulo": "Problemas con el acceso",
@@ -845,7 +842,7 @@
     "bonoSingular": "+ Bono incluido:",
     "bonoPlural": "+ Bonos incluidos:",
     "valor": "valor",
-    "pagoCLP": "Pago seguro con Mercado Pago o transferencia",
+    "pagoCLP": "Pago seguro con Mercado Pago",
     "pagoUSD": "Pago seguro con tarjeta internacional o transferencia",
     "monedaCLP": "¿Estás fuera de Chile? Ver precio en dólares",
     "monedaUSD": "¿Estás en Chile? Ver precio en pesos",
@@ -877,7 +874,7 @@
       "orden": "Orden",
       "medioPago": "Medio de pago",
       "noEncontradaTitulo": "No encontramos tu orden",
-      "noEncontradaTexto": "Si pagaste, escríbenos a hola@metodotemple.com con tu correo y lo revisamos.",
+      "noEncontradaTexto": "Si pagaste, escríbenos a temple@lamanodominante.com con tu correo y lo revisamos.",
       "pagadoTitulo": "Listo, {{nombre}}. Ya puedes empezar",
       "pagadoTexto": "Tu pago está confirmado. También te enviamos el acceso a {{correo}}, para que lo tengas siempre a mano.",
       "pagadoBoton": "Abrir mi guía",
@@ -898,7 +895,7 @@
     "acceso": {
       "tituloInicial": "Abriendo tu guía…",
       "invalidoTitulo": "Este enlace no es válido",
-      "invalidoTexto": "Revisa el correo de tu compra o escríbenos a hola@metodotemple.com.",
+      "invalidoTexto": "Revisa el correo de tu compra o escríbenos a temple@lamanodominante.com.",
       "validoTitulo": "Bienvenido, {{nombre}}",
       "validoTexto": "Aquí encontrarás los contenidos de tu compra.",
       "tituloPagina": "Tu guía Temple",
@@ -919,7 +916,20 @@
     }
   },
   "entrega": {
-    "principal": []
+    "principal": [
+      {
+        "id": "daaa6773-b7b0-47a1-9ae5-232e1f9f81b7",
+        "nombre": "Método Temple · guía de 12 semanas (ZIP)",
+        "tipo": "archivo",
+        "ruta": "privado/daaa6773-b7b0-47a1-9ae5-232e1f9f81b7.zip"
+      },
+      {
+        "id": "30518ff0-cea9-49ba-8cf9-dc91fcd8853d",
+        "nombre": "Cómo abrir tu guía (PDF)",
+        "tipo": "archivo",
+        "ruta": "privado/30518ff0-cea9-49ba-8cf9-dc91fcd8853d.pdf"
+      }
+    ]
   },
   "correos": {
     "acceso": {

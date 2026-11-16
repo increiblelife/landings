@@ -38,7 +38,9 @@ const guessCountry = () => {
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   return tz.startsWith('America/Santiago') || tz === 'America/Punta_Arenas' || tz === 'Pacific/Easter' ? 'CL' : 'OTRO';
 };
-let country = store.get(`${STORE_PREFIX}_country`) || guessCountry();
+// Si la landing solo vende en Chile, no se ofrece otro país ni precio en dólares.
+const SOLO_CL = TEXTOS.soloChile === true;
+let country = SOLO_CL ? 'CL' : (store.get(`${STORE_PREFIX}_country`) || guessCountry());
 const currency = () => (country === 'CL' ? 'CLP' : 'USD');
 
 function renderPrices() {
@@ -113,7 +115,8 @@ const COUNTRIES = [['CL', 'Chile'], ['AR', 'Argentina'], ['BO', 'Bolivia'], ['BR
   ['ES', 'España'], ['US', 'Estados Unidos'], ['GT', 'Guatemala'], ['HN', 'Honduras'], ['MX', 'México'], ['NI', 'Nicaragua'], ['PA', 'Panamá'], ['PY', 'Paraguay'],
   ['PE', 'Perú'], ['PR', 'Puerto Rico'], ['DO', 'República Dominicana'], ['UY', 'Uruguay'], ['VE', 'Venezuela'], ['XX', 'Otro país']];
 const sel = $('[data-co-country]');
-sel.innerHTML = COUNTRIES.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+sel.innerHTML = (SOLO_CL ? [['CL', 'Chile']] : COUNTRIES).map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+if (SOLO_CL) { sel.closest('.field').style.display = 'none'; const cambio = $('[data-currency-switch]'); if (cambio) cambio.style.display = 'none'; }
 
 let checkoutProduct;
 const escapeText = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

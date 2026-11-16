@@ -61,7 +61,7 @@
       "activa": true,
       "titulo": "Un descanso para tu cuello",
       "bajada": "Cuello en Calma es un masajeador eléctrico y recargable con calor, pensado para acompañar tu descanso después de trabajar frente al computador.",
-      "imagen": "img/gen/0f26b50e-3090-4eac-a606-7a555f3a278a.jpg",
+      "imagen": "img/gen/39e2be15-f62d-43e0-b74c-6694a1a16226.jpg",
       "alt": "Masajeador eléctrico de cuello recargable con calor",
       "boton": "Comprar masajeador",
       "beneficios": [
@@ -71,20 +71,12 @@
       ]
     },
     {
-      "tipo": "pains",
+      "tipo": "llamada",
       "activa": true,
-      "titulo": "Cuando termina la jornada",
-      "bajada": "Después de varias horas frente a la pantalla, el cuello puede sentirse tenso y rígido.",
-      "items": [
-        {
-          "titulo": "Muchas horas sentado",
-          "texto": "El tiempo frente al computador se acumula durante la jornada."
-        },
-        {
-          "titulo": "Un momento para descansar",
-          "texto": "Al terminar, puedes darte un espacio de relajación con masaje y calor."
-        }
-      ]
+      "titulo": "Una pausa después de la jornada",
+      "bajada": "Después de varias horas frente al computador, tu cuello puede sentirse tenso y rígido.",
+      "texto": "Al terminar de trabajar, date un momento para descansar con masaje y calor.",
+      "boton": "Comprar masajeador"
     },
     {
       "tipo": "pasos",
@@ -94,11 +86,15 @@
       "items": [
         {
           "titulo": "Carga el masajeador",
-          "texto": "Es recargable, así que puedes usarlo sin estar conectado a la corriente."
+          "texto": "Es recargable, así que puedes usarlo sin estar conectado a la corriente.",
+          "imagen": "",
+          "alt": "Masajeador de cuello conectado a su cable de carga."
         },
         {
           "titulo": "Colócalo alrededor del cuello",
-          "texto": "El masaje eléctrico y el calor acompañan tu momento de relajación."
+          "texto": "El masaje eléctrico y el calor acompañan tu momento de relajación.",
+          "imagen": "",
+          "alt": "Persona colocando el masajeador alrededor de su cuello."
         }
       ]
     },
@@ -143,8 +139,8 @@
         {
           "titulo": "Masajeador de cuello",
           "texto": "Eléctrico, recargable y con calor.",
-          "imagen": "",
-          "alt": ""
+          "imagen": "img/gen/39e2be15-f62d-43e0-b74c-6694a1a16226.jpg",
+          "alt": "Persona descansando con el masajeador alrededor del cuello."
         }
       ],
       "totalLabel": "Precio habitual",

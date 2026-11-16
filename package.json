@@ -15,6 +15,7 @@
     "check": "node --env-file=.env.local scripts/check-supabase.mjs",
     "migrate": "node --env-file=.env.local scripts/migrate.mjs",
     "entregas:subir": "node --env-file=.env.local scripts/subir-entregas.mjs",
+    "test:compra": "node --env-file=.env.local pruebas/integracion/compra-temple.mjs",
     "test:entrega": "node --env-file=.env.local pruebas/integracion/entrega.mjs",
     "demo:cargar": "node --env-file=.env.local scripts/datos-prueba.mjs cargar",
     "demo:borrar": "node --env-file=.env.local scripts/datos-prueba.mjs borrar"

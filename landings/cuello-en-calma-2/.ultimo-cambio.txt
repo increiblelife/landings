@@ -1,1 +1,1 @@
-Preparé la descripción accesible de la imagen de portada. El servidor generará y añadirá la imagen.
+Añadí en Tu compra la imagen de portada existente, donde se ve el masajeador. Las imágenes de los dos pasos de uso siguen pendientes de generación por el servidor.
