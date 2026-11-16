@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gracias por tu compra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>:root{}
+
+  .thanks { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+  .thanks__text { padding: clamp(32px, 6vw, 88px) var(--margin); display: grid; align-content: center; gap: 20px; max-width: 620px; }
+  .thanks__text h1 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); }
+  .thanks__box { background: var(--surface); padding: 20px 22px; display: grid; gap: 8px; }
+  .thanks__box .row { display: flex; justify-content: space-between; gap: 12px; }
+  .thanks__pic { background: var(--accent); position: relative; overflow: hidden; }
+  .thanks__pic img, .thanks__pic video { position: absolute; width: 120%; max-width: none; aspect-ratio: 1; object-fit: cover; border-radius: 50%; left: -10%; bottom: -30%; }
+  .steps { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+  @media (max-width: 860px) { .thanks { grid-template-columns: 1fr; } .thanks__pic { min-height: 320px; } }
+</style>
+<script>﻿// Configuración generada por el constructor; no contiene datos personales.
+(() => {
+ const cfg = {"meta":null,"google":null,"tiktok":null};
+ let debug = new URLSearchParams(location.search).get('debug_pixeles') === '1';
+ try { if (debug) sessionStorage.setItem('debug_pixeles','1'); else debug=sessionStorage.getItem('debug_pixeles') === '1'; } catch {} 
+ const log = (name, data={}) => { if (!debug) return; console.log('[Píxeles]',name,data); const show=()=>{let box=document.getElementById('pixel-debug'); if(!box){box=document.createElement('aside');box.id='pixel-debug';box.style.cssText='position:fixed;z-index:99999;bottom:8px;right:8px;background:#111;color:white;padding:10px;font:12px sans-serif;max-height:180px;overflow:auto';document.body.append(box)} const line=document.createElement('div');line.textContent=name+' '+JSON.stringify(data);box.append(line)}; if(document.body) show(); else addEventListener('DOMContentLoaded',show,{once:true}) };
+ if(cfg.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',cfg.meta);fbq('track','PageView');log('Meta PageView')}
+ if(cfg.google){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(cfg.google.id);document.head.append(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',cfg.google.id);log('Google page_view')}
+ if(cfg.tiktok){!function(w,d,t){w.TiktokAnalyticsObject=t;var q=w[t]=w[t]||[];q.methods=['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'];q.setAndDefer=function(o,m){o[m]=function(){o.push([m].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<q.methods.length;i++)q.setAndDefer(q,q.methods[i]);q.instance=function(id){var x=q._i[id]||[];for(var j=0;j<q.methods.length;j++)q.setAndDefer(x,q.methods[j]);return x};q.load=function(id){var u='https://analytics.tiktok.com/i18n/pixel/events.js',s=d.createElement('script');q._i=q._i||{};q._i[id]=[];q._i[id]._u=u;q._t=q._t||{};q._t[id]=+new Date;q._o=q._o||{};q._o[id]={};s.async=true;s.src=u+'?sdkid='+id+'&lib='+t;var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x)};q.load(cfg.tiktok);q.page()}(window,document,'ttq');log('TikTok pageview')}
+ window.pixelEvent=(kind,data={})=>{const names={view:['ViewContent','view_item','ViewContent'],checkout:['InitiateCheckout','begin_checkout','InitiateCheckout'],purchase:['Purchase','purchase','CompletePayment']}[kind];if(!names)return;const p=kind==='purchase'?{value:data.value,currency:data.currency}:{};if(cfg.meta){fbq('track',names[0],p,...(data.event_id?[{eventID:String(data.event_id)}]:[]));log('Meta '+names[0],p)}if(cfg.google){const g={...p,...(data.event_id?{transaction_id:String(data.event_id),event_id:String(data.event_id)}:{})};gtag('event',names[1],g);log('Google '+names[1],g);if(kind==='purchase'&&cfg.google.label&&cfg.google.id.startsWith('AW-')){gtag('event','conversion',{...g,send_to:cfg.google.id+'/'+cfg.google.label});log('Google conversion',g)}}if(cfg.tiktok){ttq.track(names[2],p,...(data.event_id?[{event_id:String(data.event_id)}]:[]));log('TikTok '+names[2],p)} return Boolean(cfg.meta||cfg.google||cfg.tiktok)};
+})();
+</script>
+</head>
+<body>
+<main class="thanks">
+  <section class="thanks__text" aria-live="polite">
+    <a class="wordmark" href="./"><svg viewBox="0 0 30 18" width="30" height="18" aria-hidden="true"><path d="M3 17a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="5"/></svg>Temple</a>
+    <h1 data-title>Revisando tu pago…</h1>
+    <p data-lead></p>
+    <div class="thanks__box" data-box hidden>
+      <div class="row"><span>Orden</span><b data-num></b></div>
+      <div class="row"><span data-product></span><b data-total></b></div>
+      <div class="row"><span>Medio de pago</span><span data-gw></span></div>
+    </div>
+    <div data-actions></div>
+  </section>
+  <div class="thanks__pic" aria-hidden="true"></div>
+</main>
+<script type="module">
+  const api = path => (['localhost', '127.0.0.1'].includes(location.hostname) ? '' : "https://api.lamanodominante.com") + path; // en este computador se usa la API local
+  const cfg = {"tituloInicial":"Revisando tu pago…","orden":"Orden","medioPago":"Medio de pago","noEncontradaTitulo":"No encontramos tu orden","noEncontradaTexto":"Si pagaste, escríbenos a temple@lamanodominante.com con tu correo y lo revisamos.","pagadoTitulo":"Listo, {{nombre}}. Ya puedes empezar","pagadoTexto":"Tu pago está confirmado. También te enviamos el acceso a {{correo}}, para que lo tengas siempre a mano.","pagadoBoton":"Abrir mi guía","rechazadoTitulo":"El pago no se completó","rechazadoTexto":"No se hizo ningún cobro. Puedes intentarlo de nuevo con el mismo u otro medio de pago.","rechazadoBoton":"Intentar de nuevo","transferenciaTitulo":"Gracias, {{nombre}}. Falta la transferencia","transferenciaTexto":"Transfiere {{total}} a los datos de abajo e indica tu número de orden en el comentario. Apenas la confirmemos, te llega el acceso a {{correo}}.","esperaTexto":"Esto toma unos segundos.","pendienteTitulo":"Tu pago está pendiente","pendienteTexto":"Apenas la plataforma de pago lo confirme, te llega el acceso por correo.","tituloPagina":"Gracias por tu compra","marca":"Temple","numeroOrden":"n.º","comentario":"Comentario","imagen":""};
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt = (s,d) => s.replace(/\{\{nombre\}\}/g,d.name || '').replace(/\{\{correo\}\}/g,d.email || '').replace(/\{\{total\}\}/g,()=>money(d.total,d.currency));
+  const vista = ['localhost','127.0.0.1','::1'].includes(location.hostname) ? new URLSearchParams(location.search).get('vista') : null;
+  const ejemplo = {name:'Ana',email:'ana@ejemplo.com',order_number:'1234',product_name:'Producto',total:10000,currency:'CLP',gateway_label:'Transferencia',gateway: vista === 'transferencia' ? 'transfer' : 'demo',payment_status: vista === 'pagado' ? 'paid' : vista === 'rechazado' ? 'failed' : 'pending',access_url:'acceso.html',bank:[['Banco','Ejemplo']]};
+  const consultar = async url => vista ? {ok: !['invalido','no-encontrada'].includes(vista), json: async () => ejemplo} : fetch(url);
+  const o = new URLSearchParams(location.search).get('o');
+  const $ = (s) => document.querySelector(s);
+  const money = (v, c) => c === 'CLP' ? '$' + v.toLocaleString('es-CL') : 'US$' + (v / 100).toFixed(2).replace(/\.00$/, '');
+  let tries = 0;
+  async function load() {
+    const r = await consultar(api('/api/order?o=' + encodeURIComponent(o)));
+    if (!r.ok) { $('[data-title]').textContent = cfg.noEncontradaTitulo; $('[data-lead]').textContent = cfg.noEncontradaTexto; return; }
+    const d = await r.json();
+    $('[data-box]').hidden = false;
+    $('[data-num]').textContent = cfg.numeroOrden + ' ' + d.order_number;
+    $('[data-product]').textContent = d.product_name;
+    $('[data-total]').textContent = money(d.total, d.currency);
+    $('[data-gw]').textContent = d.gateway_label;
+    if (d.payment_status === 'paid') {
+      if (!vista && d.order_number) { const key='pixel_purchase_'+String(d.order_number); try { if (!localStorage.getItem(key)) { if (window.pixelEvent?.('purchase',{value:d.currency === 'USD' ? d.total/100 : d.total,currency:d.currency,event_id:d.order_number})) localStorage.setItem(key,'1'); } } catch {} }
+      if (d.product_type === 'physical') {
+        // Producto físico: esta misma página sirve para seguir el pedido.
+        const s = d.shipment, estado = d.fulfillment_status;
+        const pasos = [['Pago confirmado', true], ['Preparando tu pedido', estado !== 'unfulfilled'], ['En camino', !!s || ['shipped', 'in_transit', 'out_for_delivery', 'delivered'].includes(estado)], ['Entregado', estado === 'delivered']];
+        $('[data-title]').textContent = estado === 'delivered' ? 'Tu pedido fue entregado' : s ? 'Tu pedido va en camino' : 'Gracias, ' + d.name + '. Tu pedido está confirmado';
+        $('[data-lead]').textContent = s ? 'Lo despachamos con ' + (s.carrier || 'el transportista') + '. Número de seguimiento: ' + s.tracking_number + '.' : 'Lo estamos preparando. Cuando salga, te enviamos el número de seguimiento a ' + d.email + '. Puedes volver a esta página para ver cómo va.';
+        $('[data-actions]').innerHTML = `<ul class="steps" style="list-style:none;padding:0">${pasos.map(([t, ok]) => `<li>${ok ? '✓' : '○'} ${ok ? '<b>' + esc(t) + '</b>' : esc(t)}</li>`).join('')}</ul>${s?.tracking_url ? `<a class="btn" href="${esc(s.tracking_url)}" target="_blank" rel="noopener">Ver seguimiento</a>` : ''}`;
+        return;
+      }
+      $('[data-title]').textContent = fmt(cfg.pagadoTitulo, d);
+      $('[data-lead]').textContent = fmt(cfg.pagadoTexto, d);
+      $('[data-actions]').innerHTML = `<a class="btn" href="acceso.html?t=${encodeURIComponent(d.access_token || (d.access_url || '').split('t=')[1] || '')}">${esc(cfg.pagadoBoton)}</a>`;
+    } else if (d.payment_status === 'refunded') {
+      $('[data-title]').textContent = 'Esta compra fue reembolsada';
+      $('[data-lead]').textContent = 'Devolvimos el dinero de esta orden. Si tienes dudas, responde el correo de tu compra.';
+    } else if (d.payment_status === 'failed') {
+      $('[data-title]').textContent = cfg.rechazadoTitulo;
+      $('[data-lead]').textContent = cfg.rechazadoTexto;
+      $('[data-actions]').innerHTML = `<a class="btn" href="./#comprar">${esc(cfg.rechazadoBoton)}</a>`;
+    } else if (d.gateway === 'transfer') {
+      $('[data-title]').textContent = fmt(cfg.transferenciaTitulo, d);
+      $('[data-lead]').textContent = fmt(cfg.transferenciaTexto, d);
+
+      $('[data-actions]').innerHTML = `<ul class="steps" style="list-style:none;padding:0">${(d.bank || []).map(([k, v]) => `<li>${k}: <b>${esc(v)}</b></li>`).join('')}<li>${esc(cfg.comentario)}: <b>${esc(cfg.orden)} ${d.order_number}</b></li></ul>`;
+    } else if (!vista && tries++ < 10) {
+      $('[data-lead]').textContent = cfg.esperaTexto; setTimeout(load, 2000);
+    } else {
+      $('[data-title]').textContent = cfg.pendienteTitulo;
+      $('[data-lead]').textContent = cfg.pendienteTexto;
+    }
+  }
+  load();
+</script>
+</body>
+</html>
