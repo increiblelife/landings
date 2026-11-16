@@ -142,7 +142,7 @@ export function crearAsistente({ root, request, subirMedio, paletas, clavesColor
       if (delegados.size) {
         avance('Decidiendo lo que me dejaste a mí…');
         const { campos } = await request('/asistente', 'POST', { accion: 'completar', tipo: f.tipo, campos: [...delegados], ficha: f });
-        Object.assign(f, campos);
+        Object.assign(f, campos); delegados.clear();
       }
       f.autor ||= f.nombre; f.tono ||= 'cercano';
       const existentes = (await request('/landings')).landings;

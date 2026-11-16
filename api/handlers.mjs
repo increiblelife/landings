@@ -37,6 +37,17 @@ async function notify(orderId, kind, req) {
     await db.from('order_events').insert({ order_id: o.id, type: 'email_failed', message: `No se pudo enviar el correo (${kind})`, data: { error: e.message } });
   }
 }
+// Correo de despacho con el número de seguimiento.
+async function notifyShipped(o, envio, req) {
+  const { data: product } = await db.from('products').select('slug').eq('id', o.product_id).maybeSingle();
+  const t = templates.shipped({ ...o, envio }, siteUrl(req), await loadLanding(product?.slug));
+  try {
+    const r = await sendEmail({ to: o.email, subject: t.subject, html: t.html, tag: 'shipped' });
+    await db.from('order_events').insert({ order_id: o.id, type: 'email_sent', public: true, message: `Enviado con ${envio.carrier || 'transportista'} · seguimiento ${envio.tracking_number}`, data: { kind: 'shipped', id: r.id } });
+  } catch (e) {
+    await db.from('order_events').insert({ order_id: o.id, type: 'email_failed', message: 'No se pudo enviar el correo de despacho', data: { error: e.message } });
+  }
+}
 const paidEmail = (o) => (o.product_type === 'digital' ? 'access' : 'confirmation');
 
 // Cambia el estado del pago solo si la orden está en uno de los estados permitidos.
@@ -275,6 +286,11 @@ async function orderByCode(code) {
   return data;
 }
 
+async function latestShipment(orderId) {
+  const { data } = await db.from('shipments').select('carrier, tracking_number, tracking_url, shipped_at, delivered_at').eq('order_id', orderId).order('created_at', { ascending: false }).limit(1);
+  return data?.[0] || null;
+}
+
 // GET /api/order?o=… — estado de una orden (para la página de pago y la de gracias).
 export async function orderStatus(req) {
   let o = await orderByCode(new URL(req.url).searchParams.get('o'));
@@ -285,6 +301,8 @@ export async function orderStatus(req) {
     order_number: o.order_number, product_name: o.product_name, product_type: o.product_type,
     total: o.total, currency: o.currency, items: (o.items || []).map(({ nombre, tipo, precio }) => ({ nombre, tipo, precio })), gateway: o.gateway, gateway_label: GATEWAY_LABEL[o.gateway],
     payment_status: o.payment_status, name: o.name.split(' ')[0], email: o.email,
+    // "Sigue tu pedido" (productos físicos): estado del despacho y seguimiento.
+    ...(o.product_type === 'physical' ? { fulfillment_status: o.fulfillment_status, shipment: await latestShipment(o.id) } : {}),
     access_url: o.payment_status === 'paid' && o.product_type === 'digital' ? `${product?.slug ? '/l/' + encodeURIComponent(product.slug) : ''}/acceso.html?t=${o.download_token}` : null,
     bank: o.gateway === 'transfer' && o.payment_status === 'pending'
       ? [['Banco', 'BANK_NAME'], ['Tipo de cuenta', 'BANK_ACCOUNT_TYPE'], ['Número', 'BANK_ACCOUNT_NUMBER'], ['Titular', 'BANK_HOLDER'], ['RUT', 'BANK_RUT'], ['Correo', 'BANK_EMAIL']]
@@ -419,6 +437,24 @@ export async function adminOrder(req) {
       const changed = await transition(o.id, ['paid'], { payment_status: 'refunded', refunded_at: new Date().toISOString() });
       if (changed) await db.from('order_events').insert({ order_id: o.id, type: 'refunded', message: `Reembolsada por ${user.email}${realPayment ? ' (dinero devuelto en la pasarela)' : ' (devuelve el dinero a mano)'}. Acceso cortado.` });
       return json({ ok: true, money_returned: !!realPayment });
+    } else if (['ordered', 'shipped', 'delivered'].includes(b.action)) {
+      // Despacho de productos físicos (dropshipping): pedido al proveedor → enviado con seguimiento → entregado.
+      if (o.product_type !== 'physical') return bad('Esta orden no tiene despacho');
+      if (o.payment_status !== 'paid') return bad('Primero debe estar pagada');
+      if (b.action === 'ordered') {
+        await db.from('orders').update({ fulfillment_status: 'preparing' }).eq('id', o.id);
+        await db.from('order_events').insert({ order_id: o.id, type: 'supplier', message: `Pedido al proveedor${clean(b.nota, 200) ? ' · ' + clean(b.nota, 200) : ''}` });
+      } else if (b.action === 'shipped') {
+        const envio = { carrier: clean(b.carrier, 80), tracking_number: clean(b.tracking_number, 80), tracking_url: /^https?:\/\//i.test(b.tracking_url || '') ? clean(b.tracking_url, 500) : null };
+        if (!envio.tracking_number) return bad('Falta el número de seguimiento');
+        const { error } = await db.from('shipments').insert({ order_id: o.id, ...envio, status: 'shipped' });
+        if (error) return bad(error.message, 500);
+        await db.from('orders').update({ fulfillment_status: 'shipped' }).eq('id', o.id);
+        await notifyShipped(o, envio, req);
+      } else {
+        await db.from('orders').update({ fulfillment_status: 'delivered', delivered_at: new Date().toISOString() }).eq('id', o.id);
+        await db.from('shipments').update({ status: 'delivered', delivered_at: new Date().toISOString() }).eq('order_id', o.id);
+      }
     } else if (b.action === 'resend') {
       if (o.payment_status !== 'paid') return bad('Solo se reenvía el correo de órdenes pagadas');
       await notify(o.id, paidEmail(o), req);

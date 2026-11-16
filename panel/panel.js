@@ -210,6 +210,7 @@ async function openOrder(id) {
   ];
   // Pago hecho en Mercado Pago: el reembolso devuelve el dinero allá. En los demás casos solo cambia el estado.
   const viaPasarela = o.gateway === 'mercadopago' && o.gateway_payment_id && !String(o.gateway_payment_id).startsWith('demo-');
+  const fisicoPagado = o.product_type === 'physical' && o.payment_status === 'paid';
   $('[data-detail-body]').innerHTML = `
     <h2>Orden n.º ${o.order_number}</h2>
     <dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
@@ -219,6 +220,9 @@ async function openOrder(id) {
       ${['pending', 'failed'].includes(o.payment_status) ? '<button class="btn btn--small" data-act="paid">Marcar como pagada y enviar acceso</button>' : ''}
       ${o.payment_status === 'paid' ? `<button class="btn btn--small" data-act="resend">Reenviar correo ${o.product_type === 'digital' ? 'de acceso' : 'de confirmación'}</button>` : ''}
       ${o.payment_status === 'paid' ? `<button class="rowbtn" data-act="refunded">${viaPasarela ? 'Reembolsar ' + money(o.total, o.currency) : 'Marcar como reembolsada'}</button>` : ''}
+      ${fisicoPagado && o.fulfillment_status === 'unfulfilled' ? '<button class="btn btn--small" data-act="ordered">Ya lo pedí al proveedor</button>' : ''}
+      ${fisicoPagado && ['unfulfilled', 'preparing'].includes(o.fulfillment_status) ? '<button class="btn btn--small" data-act="shipped">Agregar número de seguimiento</button>' : ''}
+      ${fisicoPagado && ['shipped', 'in_transit', 'out_for_delivery'].includes(o.fulfillment_status) ? '<button class="btn btn--small" data-act="delivered">Marcar como entregado</button>' : ''}
       <button class="rowbtn" data-act="close">Cerrar</button>
     </div>
     <p class="error" data-act-msg role="status"></p>`;
@@ -227,10 +231,20 @@ async function openOrder(id) {
     if (b.dataset.act === 'refunded' && !confirm(viaPasarela
       ? `¿Devolver ${money(o.total, o.currency)} al comprador por Mercado Pago?\n\nEl dinero se devuelve ahora y la persona pierde el acceso. No se puede deshacer.`
       : '¿Marcar esta orden como reembolsada?\n\nLa persona pierde el acceso. El dinero lo devuelves tú a mano (por ejemplo, con una transferencia).')) return;
+    // Despacho: al agregar el seguimiento, el cliente recibe un correo con el número.
+    const extra = {};
+    if (b.dataset.act === 'ordered') extra.nota = prompt('Número o nota del pedido al proveedor (opcional):') || '';
+    if (b.dataset.act === 'shipped') {
+      extra.tracking_number = (prompt('Número de seguimiento:') || '').trim();
+      if (!extra.tracking_number) return;
+      extra.carrier = (prompt('Empresa de transporte (por ejemplo: Correos de Chile, Starken, Blue Express, Chilexpress):') || '').trim();
+      extra.tracking_url = (prompt('Enlace de seguimiento, si tienes (opcional):') || '').trim();
+      if (!confirm(`Se enviará un correo a ${o.email} con el seguimiento ${extra.tracking_number}. ¿Continuar?`)) return;
+    }
     b.disabled = true;
     const { data: { session } } = await sb.auth.getSession();
     const r = await fetch('/api/admin/order', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${session?.access_token}` },
-      body: JSON.stringify({ id: o.id, action: b.dataset.act }) });
+      body: JSON.stringify({ id: o.id, action: b.dataset.act, ...extra }) });
     const out = await r.json().catch(() => ({}));
     b.disabled = false;
     if (!r.ok) { $('[data-act-msg]', dlg).textContent = out.error || 'No se pudo completar la acción.'; return; }

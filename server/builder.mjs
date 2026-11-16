@@ -28,7 +28,8 @@ async function folder(slug, create = false) {
   if (info || create) { const base = await realpath(LANDINGS); const actual = await realpath(dir); if (actual !== join(base, slug)) throw new Error('Carpeta no permitida'); }
   return dir;
 }
-const readJson = async p => JSON.parse(await readFile(p, 'utf8'));
+// Tolera la marca invisible de inicio de archivo (BOM) que algunos programas de Windows agregan al guardar.
+const readJson = async p => JSON.parse((await readFile(p, 'utf8')).replace(/^﻿/, ''));
 function sectionText(section) {
   if (!section) return '';
   const parts = [];
@@ -320,7 +321,8 @@ async function review(dir) {
 }
 // ---- Asistente de creación: la IA ayuda a llenar la ficha conversando (panel/asistente.js).
 // Pide a la IA una respuesta en JSON. Con Codex local la escribe en un archivo temporal; con una API responde directo.
-const limpiarJson = t => JSON.parse(String(t).replace(/^\s*```(?:json)?\s*/i,'').replace(/\s*```\s*$/,''));
+// Quita la marca invisible de inicio de archivo (BOM) y las cercas de código que a veces agrega la IA.
+const limpiarJson = t => JSON.parse(String(t).replace(/^﻿/,'').replace(/^\s*```(?:json)?\s*/i,'').replace(/\s*```\s*$/,''));
 async function iaJson(instruccion) {
   const settings=(await ia.config()).textos;
   const reglas='Escribe en español de Chile, natural y sin exagerar. Nunca inventes testimonios, cifras de clientes, reseñas ni promesas médicas.';

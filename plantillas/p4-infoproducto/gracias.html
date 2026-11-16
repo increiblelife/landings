@@ -58,9 +58,21 @@
     $('[data-gw]').textContent = d.gateway_label;
     if (d.payment_status === 'paid') {
       if (!vista && d.order_number) { const key='pixel_purchase_'+String(d.order_number); try { if (!localStorage.getItem(key)) { if (window.pixelEvent?.('purchase',{value:d.currency === 'USD' ? d.total/100 : d.total,currency:d.currency,event_id:d.order_number})) localStorage.setItem(key,'1'); } } catch {} }
+      if (d.product_type === 'physical') {
+        // Producto físico: esta misma página sirve para seguir el pedido.
+        const s = d.shipment, estado = d.fulfillment_status;
+        const pasos = [['Pago confirmado', true], ['Preparando tu pedido', estado !== 'unfulfilled'], ['En camino', !!s || ['shipped', 'in_transit', 'out_for_delivery', 'delivered'].includes(estado)], ['Entregado', estado === 'delivered']];
+        $('[data-title]').textContent = estado === 'delivered' ? 'Tu pedido fue entregado' : s ? 'Tu pedido va en camino' : 'Gracias, ' + d.name + '. Tu pedido está confirmado';
+        $('[data-lead]').textContent = s ? 'Lo despachamos con ' + (s.carrier || 'el transportista') + '. Número de seguimiento: ' + s.tracking_number + '.' : 'Lo estamos preparando. Cuando salga, te enviamos el número de seguimiento a ' + d.email + '. Puedes volver a esta página para ver cómo va.';
+        $('[data-actions]').innerHTML = `<ul class="steps" style="list-style:none;padding:0">${pasos.map(([t, ok]) => `<li>${ok ? '✓' : '○'} ${ok ? '<b>' + esc(t) + '</b>' : esc(t)}</li>`).join('')}</ul>${s?.tracking_url ? `<a class="btn" href="${esc(s.tracking_url)}" target="_blank" rel="noopener">Ver seguimiento</a>` : ''}`;
+        return;
+      }
       $('[data-title]').textContent = fmt(cfg.pagadoTitulo, d);
       $('[data-lead]').textContent = fmt(cfg.pagadoTexto, d);
       $('[data-actions]').innerHTML = `<a class="btn" href="${d.access_url.replace('/acceso.html', 'acceso.html')}">${esc(cfg.pagadoBoton)}</a>`;
+    } else if (d.payment_status === 'refunded') {
+      $('[data-title]').textContent = 'Esta compra fue reembolsada';
+      $('[data-lead]').textContent = 'Devolvimos el dinero de esta orden. Si tienes dudas, responde el correo de tu compra.';
     } else if (d.payment_status === 'failed') {
       $('[data-title]').textContent = cfg.rechazadoTitulo;
       $('[data-lead]').textContent = cfg.rechazadoTexto;

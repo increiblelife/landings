@@ -12,7 +12,7 @@ if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail('indica un slug vál
 const out = join(ROOT, 'landings', slug);
 const dataPath = process.argv[3] === '--validar' ? join(out, '.producto-candidato.json') : join(out, 'producto.json');
 let p;
-try { p = JSON.parse(await readFile(dataPath, 'utf8')); } catch (e) { fail(e.code === 'ENOENT' ? `falta ${dataPath}` : `producto.json no es JSON válido: ${e.message}`); }
+try { p = JSON.parse((await readFile(dataPath, 'utf8')).replace(/^﻿/, '')); } catch (e) { fail(e.code === 'ENOENT' ? `falta ${dataPath}` : `producto.json no es JSON válido: ${e.message}`); }
 for (const field of ['slug','nombre','meta','precios','secciones','pasarelas','vendedor']) if (p[field] == null) fail(`falta el campo obligatorio "${field}" en producto.json`);
 if (p.slug !== slug) fail(`el slug de producto.json ("${p.slug}") debe coincidir con "${slug}"`);
 if (!p.precios.CLP?.price || !p.precios.USD?.price) fail('precios debe incluir CLP.price y USD.price mayores que cero');
@@ -59,6 +59,20 @@ const rendered = [];
 // Si la ficha no lo trae (pasa cuando la IA escribe la landing y lo omite), se agrega uno estándar.
 if (!p.secciones.some(s => s.tipo === 'checkout' && s.activa !== false)) {
   p.secciones.push({ tipo: 'checkout', activa: true, titulo: p.tipo === 'physical' ? 'Tus datos para el envío' : 'Tus datos para el acceso', boton: 'Ir a pagar', ...(p.tipo === 'physical' ? { hint: 'Aquí te llega la confirmación del pedido.' } : {}) });
+}
+// Las partes fijas de la página (pie y formulario de compra) se completan con valores estándar cuando
+// la ficha no los trae. Así una landing escrita por la IA no falla por un dato de relleno que olvidó.
+const ENLACES_LEGALES = [{ texto: 'Términos y condiciones', url: 'legal/terminos.html' }, { texto: 'Privacidad', url: 'legal/privacidad.html' }, { texto: 'Garantía', url: 'legal/garantia.html' }];
+const DEFECTOS = {
+  footer: { columnas: [{ titulo: 'Información', items: ENLACES_LEGALES }], autor: '' },
+  checkout: { terminos: 'Al continuar aceptas los términos y condiciones.', boton: 'Ir a pagar', legalGarantia: 'Garantía de {dias} días según sus' },
+  'barra-fija': { boton: 'Comprar' },
+};
+if (!p.secciones.some(s => s.tipo === 'footer' && s.activa !== false)) p.secciones.push({ tipo: 'footer', activa: true });
+for (const s of p.secciones) {
+  for (const [k, v] of Object.entries(DEFECTOS[s.tipo] || {})) {
+    if (s[k] == null || (Array.isArray(v) ? !Array.isArray(s[k]) || !s[k].length : typeof v === 'string' && v && s[k] === '')) s[k] = structuredClone(v);
+  }
 }
 for (const s of p.secciones) {
   if (s.activa === false) continue;

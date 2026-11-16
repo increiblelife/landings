@@ -393,3 +393,6 @@ figcaption { font-size: .9375rem; color: var(--muted); }
 .co__ship { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 14px; }
 .co__ship legend { font-weight: 600; font-size: 1rem; padding: 0; margin-bottom: 4px; }
 .co__ship select { width: 100%; }
+
+/* Celular: cuando aparece la barra fija de compra, se oculta el botón de la cabecera para no mostrar dos "Comprar" a la vez. */
+@media (max-width: 760px) { body:has(.sticky.show) .masthead [data-buy] { display: none; } }
