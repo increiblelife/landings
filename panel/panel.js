@@ -200,7 +200,7 @@ async function openOrder(id) {
   const o = state.orders.find((x) => x.id === id);
   const { data: events } = await sb.from('order_events').select('type, message, created_at').eq('order_id', id).order('created_at');
   const rows = [
-    ['Orden', `n.º ${o.order_number}`], ['Producto', o.product_name], ...(o.items || []).map(i => [i.tipo === 'adicional' ? 'Adicional' : i.tipo === 'incluido' ? 'Incluido' : 'Artículo', `${i.nombre} · ${i.tipo === 'incluido' ? 'Gratis' : money(i.precio, o.currency)}`]), ['Total', money(o.total, o.currency)],
+    ['Orden', `n.º ${o.order_number}`], ['Producto', o.product_name], ...(o.items || []).map(i => [i.tipo === 'adicional' ? 'Adicional' : i.tipo === 'incluido' ? 'Incluido' : i.tipo === 'envio' ? 'Despacho' : 'Artículo', `${i.nombre} · ${i.tipo === 'incluido' ? 'Gratis' : money(i.precio, o.currency)}`]), ['Total', money(o.total, o.currency)],
     ['Pago', `${LABEL[o.payment_status]} · ${LABEL[o.gateway] || o.gateway}${o.gateway_payment_id ? ' · ' + o.gateway_payment_id : ''}`],
     ['Cliente', o.name], ['Correo', o.email], ['Teléfono', o.phone || '—'], ['RUT', o.tax_id || '—'], ['País', o.country],
     ...(o.product_type === 'physical' ? [['Dirección', [o.ship_address1, o.ship_address2, o.ship_city, o.ship_region, o.ship_postal_code].filter(Boolean).join(', ')], ['Notas', o.ship_notes || '—']] : [['Accesos a la guía', o.download_count]]),

@@ -55,6 +55,11 @@ if (errores.length) fail(errores.join('; '));
 const readTemplate = (name) => readFile(join(template, name), 'utf8').catch(() => fail(`falta el archivo de plantilla ${name}`));
 const renderers = new Map();
 const rendered = [];
+// Toda landing necesita el formulario de compra: sin él, los botones "Comprar" no hacen nada.
+// Si la ficha no lo trae (pasa cuando la IA escribe la landing y lo omite), se agrega uno estándar.
+if (!p.secciones.some(s => s.tipo === 'checkout' && s.activa !== false)) {
+  p.secciones.push({ tipo: 'checkout', activa: true, titulo: p.tipo === 'physical' ? 'Tus datos para el envío' : 'Tus datos para el acceso', boton: 'Ir a pagar', ...(p.tipo === 'physical' ? { hint: 'Aquí te llega la confirmación del pedido.' } : {}) });
+}
 for (const s of p.secciones) {
   if (s.activa === false) continue;
   const tipo = aliases[s.tipo] || s.tipo;

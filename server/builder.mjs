@@ -124,7 +124,7 @@ async function applyChange(job, slug, instruction) {
   let resumen = '';
   try {
     job.progreso = 'Trabajando…';
-    const prompt = `Lee y aplica skills/humanizar-textos/SKILL.md. Modifica exclusivamente landings/${slug}/producto.json; No generes imágenes; el servidor se ocupa de ellas. Solo puedes modificar además .ultimo-cambio.txt para el resumen.\nInstrucción: ${instruction}\nFicha: ${JSON.stringify(ficha)}\nProducto actual: ${JSON.stringify(product)}\nCAMPOS.md:\n${fields}`;
+    const prompt = `Lee y aplica skills/humanizar-textos/SKILL.md. Modifica exclusivamente landings/${slug}/producto.json; No generes imágenes; el servidor se ocupa de ellas. Solo puedes modificar además .ultimo-cambio.txt para el resumen.\nInstrucción: ${instruction}\nFicha: ${JSON.stringify(publica(ficha))}\nProducto actual: ${JSON.stringify(product)}\nCAMPOS.md:\n${fields}`;
     const settings = (await ia.config()).textos;
     if (settings.proveedor === 'codex') {
       const context = JSON.stringify(chat.slice(-10));
@@ -279,7 +279,7 @@ async function generateImage(job, slug, path, description, finish = true) {
   job.progreso = 'Creando imagen';
   const settings = (await ia.config()).imagenes;
   if (settings.proveedor === 'codex') {
-    const result = await codexRun(`Usa la herramienta de generación de imágenes para crear esta imagen: ${description}. Contexto: ${JSON.stringify(ficha)}. Sección: ${JSON.stringify(slot)}. Mantén la paleta ${JSON.stringify(ficha.colores)} y el tono ${ficha.tono}. Guarda la imagen PNG en landings/${slug}/img/gen/${name}. No modifiques otros archivos.`, settings);
+    const result = await codexRun(`Usa la herramienta de generación de imágenes para crear esta imagen: ${description}. Contexto: ${JSON.stringify(publica(ficha))}. Sección: ${JSON.stringify(slot)}. Mantén la paleta ${JSON.stringify(ficha.colores)} y el tono ${ficha.tono}. Guarda la imagen PNG en landings/${slug}/img/gen/${name}. No modifiques otros archivos.`, settings);
     if (result.code) throw new Error(result.out || 'Falló Codex');
   } else {
     await writeFile(target, await ia.image(settings, description));
@@ -318,8 +318,54 @@ async function review(dir) {
   const report = { texto: r.out, nota: Number(r.out.match(/Nota: (\d+)\/100/)?.[1] ?? 0), avisos: r.out.split(/\r?\n/).filter(x => x.startsWith('$')).map(x => { const [path, problema, sugerencia] = x.split(' | '); return {path, problema, sugerencia}; }) };
   await save(join(dir,'revision.json'), report); return report;
 }
+// ---- Asistente de creación: la IA ayuda a llenar la ficha conversando (panel/asistente.js).
+// Pide a la IA una respuesta en JSON. Con Codex local la escribe en un archivo temporal; con una API responde directo.
+const limpiarJson = t => JSON.parse(String(t).replace(/^\s*```(?:json)?\s*/i,'').replace(/\s*```\s*$/,''));
+async function iaJson(instruccion) {
+  const settings=(await ia.config()).textos;
+  const reglas='Escribe en español de Chile, natural y sin exagerar. Nunca inventes testimonios, cifras de clientes, reseñas ni promesas médicas.';
+  if (process.env.BUILDER_FAKE==='1') return null;
+  if (settings.proveedor!=='codex') return limpiarJson(await ia.text(settings, `${instruccion}\n${reglas}\nResponde únicamente con JSON válido.`));
+  const tmp=join(ROOT,'.tmp-ia'); await mkdir(tmp,{recursive:true});
+  const name=randomUUID()+'.json', target=join(tmp,name);
+  try {
+    const r=await codexRun(`${instruccion}\n${reglas}\nEscribe tu respuesta como JSON válido en el archivo .tmp-ia/${name}. No modifiques ningún otro archivo, no generes imágenes y no leas otros archivos del proyecto.`, {...settings, esfuerzo:'low'});
+    if (r.code) throw new Error('La IA no pudo responder');
+    return limpiarJson(await readFile(target,'utf8'));
+  } finally { await unlink(target).catch(()=>{}); }
+}
+// La ficha sin los datos privados del negocio (costo, proveedor), para todo lo que se le pasa a la IA.
+const publica = f => { const { privado, ...resto } = f || {}; return resto; };
+const corto = (v,max=600) => String(v ?? '').trim().slice(0,max);
+async function asistente(b) {
+  const tipo=b.tipo==='physical' ? 'un producto físico que se vende por dropshipping en Chile' : 'un producto digital (infoproducto) que se vende en Chile';
+  if (b.accion==='nombres') {
+    const r=await iaJson(`Propón 5 nombres comerciales cortos (máximo 4 palabras) para ${tipo}. Descripción dada por la dueña: "${corto(b.descripcion,1500)}". Deben ser distintos entre sí, fáciles de recordar y sin marcas registradas conocidas. Formato: {"opciones":["...","...","...","...","..."]}`);
+    const opciones=(r?.opciones || []).map(o=>corto(o,60)).filter(Boolean).slice(0,5);
+    return { opciones: opciones.length ? opciones : ['Producto de ejemplo'] };
+  }
+  if (b.accion==='interpretar') {
+    const r=await iaJson(`La dueña describió con sus palabras ${tipo}. Extrae solo lo que ella dijo, sin inventar ni completar. Usa "" o 0 cuando no lo haya dicho. Texto: "${corto(b.texto,4000)}". Formato: {"nombre":"","queEs":"resumen en una o dos frases","paraQuien":"","problema":"","comoFunciona":"qué incluye o cómo funciona","autor":"","precioCLP":0,"costoCLP":0}`);
+    const campos={}; for (const k of ['nombre','queEs','paraQuien','problema','comoFunciona','autor']) if (corto(r?.[k])) campos[k]=corto(r[k],800);
+    for (const k of ['precioCLP','costoCLP']) if (Number.isSafeInteger(r?.[k]) && r[k]>0) campos[k]=r[k];
+    return { campos };
+  }
+  if (b.accion==='completar') {
+    const f=b.ficha || {}, faltan=(b.campos || []).filter(k=>['paraQuien','problema','comoFunciona','tono','autor'].includes(k));
+    if (!faltan.length) return { campos:{} };
+    const r=await iaJson(`La dueña te pidió decidir tú estos datos de ${tipo}: ${faltan.join(', ')}. Lo que se sabe: ${JSON.stringify({nombre:corto(f.nombre,120),queEs:corto(f.queEs,1500),paraQuien:corto(f.paraQuien),problema:corto(f.problema),comoFunciona:corto(f.comoFunciona)})}. Propón valores razonables y concretos, de una o dos frases cada uno. "tono" debe ser uno de: cercano, directo, sobrio, cálido. "autor" es el nombre de marca con que se firma. Formato: {${faltan.map(k=>`"${k}":""`).join(',')}}`);
+    const campos={}; for (const k of faltan) if (corto(r?.[k])) campos[k]=corto(r[k],800);
+    if (campos.tono && !['cercano','directo','sobrio','cálido'].includes(campos.tono)) campos.tono='cercano';
+    return { campos };
+  }
+  throw new Error('Acción desconocida');
+}
+
 async function build(slug) {
   const dir=await folder(slug,true); await noLinks(dir); const p=await readJson(join(dir,'producto.json')); if(p.plantilla!=='p4-infoproducto') throw new Error('Plantilla inválida');
+  // El tipo de producto (digital o físico) y el envío vienen de la ficha: la IA no los decide.
+  const f=await readJson(join(dir,'ficha.json')).catch(()=>null);
+  if (f?.tipo && (p.tipo!==f.tipo || JSON.stringify(p.envio ?? null)!==JSON.stringify(f.envio ?? null))) { p.tipo=f.tipo; if (f.envio) p.envio=f.envio; else delete p.envio; await save(join(dir,'producto.json'),p); }
   const r=await run(process.execPath, [join(ROOT,'scripts/construir-landing.mjs'),slug]);
   // Cada vez que la landing se construye, su producto queda al día en la base: de ahí salen los precios que se cobran.
   if (r.code===0) await syncProduct(slug,p).catch(e=>{ r.out+=`\nAviso: la landing se construyó, pero no se pudo registrar el producto para vender (${e.message}).`; r.sinRegistrar=true; });
@@ -337,7 +383,7 @@ async function syncProduct(slug,p,status='active') {
   const row={ slug, name:String(p.nombre || slug).slice(0,200), type:p.tipo==='physical' ? 'physical' : 'digital', status, template:p.tipo==='physical' ? 'P1' : 'P4', currency:'CLP',
     price, compare_at_price:Number.isSafeInteger(compare) && compare>price ? compare : null, prices:p.precios, bonuses:p.bonos || [],
     gateways_cl:p.pasarelas?.CL?.length ? p.pasarelas.CL : ['mercadopago','transfer'], gateways_intl:p.pasarelas?.internacional?.length ? p.pasarelas.internacional : ['transfer'],
-    content:{ tagline:p.tagline || '', guarantee_days:p.garantia?.dias || 0 } };
+    content:{ tagline:p.tagline || '', guarantee_days:p.garantia?.dias || 0, ...(p.tipo==='physical' ? { shipping:{ CLP:Number.isSafeInteger(p.envio?.CLP) && p.envio.CLP>0 ? p.envio.CLP : 0 } } : {}) } };
   const { data:existing, error:e1 }=await dbClient.from('products').select('id').eq('slug',slug).maybeSingle();
   if (e1) throw new Error(e1.message);
   const { error }=existing ? await dbClient.from('products').update(row).eq('id',existing.id) : await dbClient.from('products').insert({ ...row, is_test:/^(zz-|prueba-)/.test(slug) });
@@ -373,6 +419,9 @@ async function apiProduct(job, slug, ficha, original, instruction, conversation,
 async function work(job, slug, section) {
   const dir = await folder(slug, true); await noLinks(dir);
   const ficha = await readJson(join(dir, 'ficha.json'));
+  // Datos privados del negocio (costo, proveedor): la IA no los ve, así no terminan escritos en la landing.
+  delete ficha.privado;
+  if (ficha.tipo === 'physical') ficha.notaParaLaIA = 'Es un producto FÍSICO que se despacha a domicilio dentro de Chile. No hables de descargas ni de acceso digital: habla del producto, de lo que trae y del despacho. En el checkout, el texto de ayuda del correo debe decir que ahí llega la confirmación del pedido.';
   const originalBytes = await readFile(join(dir, 'producto.json')).catch(() => null);
   const original = originalBytes ? JSON.parse(originalBytes) : null;
   if (section != null && (!original || !original.secciones?.[section])) throw new Error('Sección inválida');
@@ -393,7 +442,7 @@ async function work(job, slug, section) {
         const example = await readFile(join(TEMPLATE, 'ejemplo.json'), 'utf8');
         let errors = '';
         for (let attempt = 0; attempt < 2; attempt++) {
-          const prompt = 'Lee skills/humanizar-textos/SKILL.md y los skills humanizer y humanizar-texto-es instalados si existen. Modifica únicamente landings/' + slug + '/producto.json. ' + instruction + '\nFicha: ' + JSON.stringify(ficha) + '\nProducto: ' + JSON.stringify(original) + '\nCAMPOS: ' + fields + '\nEjemplo: ' + example + '\nErrores: ' + errors;
+          const prompt = 'Lee skills/humanizar-textos/SKILL.md y los skills humanizer y humanizar-texto-es instalados si existen. Modifica únicamente landings/' + slug + '/producto.json. ' + instruction + '\nFicha: ' + JSON.stringify(publica(ficha)) + '\nProducto: ' + JSON.stringify(original) + '\nCAMPOS: ' + fields + '\nEjemplo: ' + example + '\nErrores: ' + errors;
           const result = await codexRun(prompt, settings); if (result.code) throw new Error(result.out || 'Falló Codex');
           try { if (section != null) { const updated = await readJson(join(dir, 'producto.json')); if (!updated.secciones?.[section]) throw new Error('Falta la sección'); original.secciones[section] = updated.secciones[section]; await save(join(dir, 'producto.json'), original); } const check = await build(slug); if (check.code) throw new Error(check.out); break; } catch (error) { errors = error.message; if (attempt === 1) throw error; }
         }
@@ -459,6 +508,7 @@ export function createBuilderHandler(authorize) { return async function(req) {
       }
       return json({ ok: true });
     }
+    if (req.method==='POST' && route==='/asistente') return json(await asistente(await req.json()));
     if (req.method==='GET' && route==='/esquema') return json(await readJson(join(TEMPLATE,'esquema.json')));
     if (req.method==='GET' && route==='/archivadas') { const entries=await readdir(ARCHIVE,{withFileTypes:true}).catch(()=>[]); const result=[]; for(const e of entries) { if(!e.isDirectory()) continue; try { const dir=await archived(e.name), p=await readJson(join(dir,'producto.json')), st=await stat(join(dir,'producto.json')); result.push({id:e.name,slug:p.slug,nombre:p.nombre,fecha:st.mtime.toISOString()}); } catch {} } return json({landings:result}); }
     if (req.method==='GET' && route==='/exportar') { const slug=url.searchParams.get('slug'), dir=await folder(slug); const zip=zipStore(await exportFiles(dir)); return new Response(zip,{headers:{'content-type':'application/zip','content-disposition':'attachment; filename="'+slug+'.zip"'}}); }

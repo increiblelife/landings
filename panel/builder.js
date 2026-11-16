@@ -1,3 +1,4 @@
+import { crearAsistente } from './asistente.js';
 const COLORS = {
   primary: '#0F2C32', accent: '#D4874A', bg2: '#9CC3A6',
   text: '#EDE7DC', muted: '#A3B6B8', secondary: '#14363D'
@@ -519,7 +520,17 @@ export function iniciarBuilder(opciones = {}) {
       if (b.hasAttribute('data-history')) { await refreshLanding(); historialAbierto=!historialAbierto; return render(); }
       if (b.dataset.restore) { if(!confirm('¿Restaurar esta versión? Se guardará una copia del estado actual.')) return; await request('/restaurar','POST',{slug,version:b.dataset.restore}); await refreshLanding(); render(); notify('Versión restaurada.'); return; }
       if (b.hasAttribute('data-list')) { capture(); editing = false; return render(); }
-      if (b.hasAttribute('data-new')) { chat = []; chatOpen = false; existingLanding = false; ficha = {}; producto = null; revision = null; slug = ''; step = 0; visited = 0; editing = true; slugEdited = false; built = false; return render(); }
+      if (b.hasAttribute('data-new')) {
+        // Nueva landing: se crea conversando con la IA. El formulario queda como alternativa ("Prefiero llenar el formulario").
+        const limpiar = () => { chat = []; chatOpen = false; existingLanding = false; ficha = {}; producto = null; revision = null; slug = ''; step = 0; visited = 0; slugEdited = false; built = false; };
+        limpiar(); editing = false;
+        crearAsistente({ root, request, paletas: PALETTES, clavesColor: Object.keys(COLORS),
+          subirMedio: async (file, s) => { slug = s; return upload(file); },
+          alTerminar: async (s) => { await load(s); chatOpen = true; step = 4; render(); },
+          modoAvanzado: () => { limpiar(); editing = true; render(); },
+          volver: () => { limpiar(); editing = false; list(); } });
+        return;
+      }
       if (b.dataset.chatLanding) { await load(b.dataset.chatLanding); chatOpen = true; return render(); }
       if (b.dataset.edit) return await load(b.dataset.edit);
       if (b.hasAttribute('data-chat-open')) { capture(); chatOpen = true; render(); root.querySelector('[data-chat-input]')?.focus(); return; }

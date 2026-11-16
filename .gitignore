@@ -22,3 +22,6 @@ landings/**/historial/
 
 # Clave de un solo uso del modo prueba local (npm run qa)
 .qa/
+
+# Respuestas temporales de la IA
+.tmp-ia/

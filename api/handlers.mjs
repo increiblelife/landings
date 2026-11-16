@@ -102,6 +102,8 @@ async function getProduct(slug) {
   return data;
 }
 const currencyFor = (country) => (country === 'CL' ? 'CLP' : 'USD');
+// Costo de envío de un producto físico (0 = envío gratis). Los digitales no tienen envío.
+const shippingFor = (p, cur) => { const v = p.type === 'physical' ? p.content?.shipping?.[cur] : 0; return Number.isSafeInteger(v) && v > 0 ? v : 0; };
 const gatewaysFor = (p, country) => (country === 'CL' ? p.gateways_cl : p.gateways_intl);
 
 // GET /api/product?slug=… — precio y pasarelas según el país, para el checkout.
@@ -112,7 +114,7 @@ export async function product(req) {
   const country = (url.searchParams.get('country') || 'CL').toUpperCase();
   const cur = currencyFor(country);
   return json({
-    slug: p.slug, name: p.name, type: p.type, currency: cur,
+    slug: p.slug, name: p.name, type: p.type, currency: cur, shipping: shippingFor(p, cur),
     price: p.prices[cur]?.price, compare_at: p.prices[cur]?.compare_at,
     bonuses: (p.bonuses || []).filter(b => b.activo && b.tipo === 'adicional').map(b => ({ id: b.id, nombre: b.nombre, descripcion: b.descripcion, imagen: b.imagen, tipo: b.tipo, price: b.precio?.[cur] })),
     gateways: gatewaysFor(p, country).map((g) => ({ id: g, label: GATEWAY_LABEL[g] })),
@@ -147,7 +149,9 @@ export async function checkout(req) {
 
   const ship = {};
   if (p.type === 'physical') {
+    if (country !== 'CL') return bad('Por ahora solo enviamos dentro de Chile');
     for (const k of ['ship_address1', 'ship_city', 'ship_region']) if (!clean(b[k])) return bad('Completa la dirección de envío');
+    if (!clean(b.phone, 40)) return bad('Déjanos un teléfono para coordinar la entrega');
     for (const k of ['ship_address1', 'ship_address2', 'ship_city', 'ship_region', 'ship_postal_code', 'ship_notes']) ship[k] = clean(b[k], 300);
   }
 
@@ -163,6 +167,8 @@ export async function checkout(req) {
     if (!Number.isSafeInteger(amount) || amount < 0) return bad('Precio de adicional no configurado', 500);
     items.push({ id: item.id, nombre: item.nombre, tipo: item.tipo, precio: amount, moneda: cur, entrega: item.entrega || '' });
   }
+  const shipping = shippingFor(p, cur);
+  if (shipping) items.push({ id: 'envio', nombre: 'Envío', tipo: 'envio', precio: shipping, moneda: cur });
   const total = items.reduce((sum, item) => sum + item.precio, 0);
   if (!Number.isSafeInteger(total)) return bad('Total inválido', 500);
 

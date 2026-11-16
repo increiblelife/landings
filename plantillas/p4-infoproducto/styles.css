@@ -388,3 +388,8 @@ figcaption { font-size: .9375rem; color: var(--muted); }
 /* ajustes de revisión: imagen completa con alto máximo; texto-imagen alineado arriba */
 .nueva--completa img, .nueva--completa video { max-height: 80vh; object-fit: cover; }
 .nueva__grid { align-items: start; }
+
+/* Checkout de productos físicos: dirección de envío */
+.co__ship { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 14px; }
+.co__ship legend { font-weight: 600; font-size: 1rem; padding: 0; margin-bottom: 4px; }
+.co__ship select { width: 100%; }

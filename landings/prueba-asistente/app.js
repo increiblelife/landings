@@ -115,7 +115,9 @@ const escapeText = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'
 function updateCheckoutTotal() {
   if (!checkoutProduct) return;
   const selected = [...form.querySelectorAll('[name=extra]:checked')].map(el => el.value);
-  const total = checkoutProduct.price + checkoutProduct.bonuses.filter(b => selected.includes(b.id)).reduce((n, b) => n + b.price, 0);
+  const shipping = checkoutProduct.type === 'physical' ? (checkoutProduct.shipping || 0) : 0;
+  const shipEl = $('[data-co-shipping]'); if (shipEl) shipEl.textContent = shipping ? money(shipping, checkoutProduct.currency) : (TEXTOS.envioGratis || 'Gratis');
+  const total = checkoutProduct.price + shipping + checkoutProduct.bonuses.filter(b => selected.includes(b.id)).reduce((n, b) => n + b.price, 0);
   $('[data-co-total]').textContent = money(total, checkoutProduct.currency);
   $('[data-co-submit]').textContent = TEXTOS.botonPago + ' ' + money(total, checkoutProduct.currency);
 }
@@ -166,6 +168,8 @@ form.addEventListener('submit', async (e) => {
   if (data.country === 'XX') data.country = 'ZZ';
   if (!data.name?.trim()) return (err.textContent = TEXTOS.errorNombre, $('#co-name').focus());
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email || '')) return (err.textContent = TEXTOS.errorCorreo, $('#co-email').focus());
+  // Productos fisicos: la direccion de envio es obligatoria.
+  for (const campo of form.querySelectorAll('[data-co-ship] [required]')) if (!campo.value.trim()) return (err.textContent = TEXTOS.errorDireccion || 'Completa la dirección de envío.', campo.focus());
   if (!data.gateway) return (err.textContent = TEXTOS.errorPago);
   err.textContent = ''; btn.disabled = true; const label = btn.textContent; btn.textContent = TEXTOS.cargando;
   track('checkout_submit');

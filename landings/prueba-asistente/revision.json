@@ -1,5 +1,71 @@
 {
-  "texto": "Nota: CAMPOS no expresa todos los límites de título en el formato reconocido; revisa manualmente los restantes.\nNota: 100/100 · 0 aviso(s). Heurística orientativa; revisar contexto y veracidad manualmente.\n",
-  "nota": 100,
-  "avisos": []
+  "texto": "Nota: CAMPOS no expresa todos los límites de título en el formato reconocido; revisa manualmente los restantes.\n$.legales.terminos.secciones[2].texto | frase de 33 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.terminos.secciones[6].texto | frase de 35 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.terminos.secciones[7].texto | frase de 42 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.privacidad.secciones[2].texto | frase de 50 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.privacidad.secciones[2].texto | frase de 32 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.privacidad.secciones[2].texto | frase de 35 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.privacidad.secciones[5].texto | frase de 33 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.privacidad.secciones[6].texto | frase de 27 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.privacidad.secciones[8].texto | frase de 35 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.garantia.secciones[0].texto | frase de 28 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.garantia.secciones[1].texto | frase de 28 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.legales.garantia.secciones[4].texto | frase de 27 palabras | Sugerencia: Divide la idea donde tenga sentido.\n$.correos.acceso.pie | frase de 27 palabras | Sugerencia: Divide la idea donde tenga sentido.\nNota: 74/100 · 13 aviso(s). Heurística orientativa; revisar contexto y veracidad manualmente.\n",
+  "nota": 74,
+  "avisos": [
+    {
+      "path": "$.legales.terminos.secciones[2].texto",
+      "problema": "frase de 33 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.terminos.secciones[6].texto",
+      "problema": "frase de 35 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.terminos.secciones[7].texto",
+      "problema": "frase de 42 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.privacidad.secciones[2].texto",
+      "problema": "frase de 50 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.privacidad.secciones[2].texto",
+      "problema": "frase de 32 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.privacidad.secciones[2].texto",
+      "problema": "frase de 35 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.privacidad.secciones[5].texto",
+      "problema": "frase de 33 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.privacidad.secciones[6].texto",
+      "problema": "frase de 27 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.privacidad.secciones[8].texto",
+      "problema": "frase de 35 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.garantia.secciones[0].texto",
+      "problema": "frase de 28 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.garantia.secciones[1].texto",
+      "problema": "frase de 28 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.legales.garantia.secciones[4].texto",
+      "problema": "frase de 27 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    },
+    {
+      "path": "$.correos.acceso.pie",
+      "problema": "frase de 27 palabras",
+      "sugerencia": "Sugerencia: Divide la idea donde tenga sentido."
+    }
+  ]
 }
